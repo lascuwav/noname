@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materia Lab: your brand, tested at every size</title>
+  <meta name="description" content="Materia Lab tests brand identities on the pieces people actually touch, from a shopfront sign to a 7 pt receipt line.">
+  <style>
+    :root {
+      --black: #000;
+      --white: #fff;
+      --sans: "Inter Display", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --pad: clamp(20px, 4vw, 56px);
+      --rule: 1px solid currentColor;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .wrap {
+      padding-inline: var(--pad);
+      max-width: 1600px;
+      margin-inline: auto;
+    }
+
+    /* ---------- Header ---------- */
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 20px;
+      border-bottom: var(--rule);
+    }
+
+    .wordmark {
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+      text-decoration: none;
+    }
+
+    /* ---------- Buttons ---------- */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 2px solid currentColor;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn--solid { background: var(--black); color: var(--white); border-color: var(--black); }
+    .btn--solid:hover { background: var(--white); color: var(--black); }
+    .btn--line:hover { background: var(--black); color: var(--white); }
+
+    .top .btn { min-height: 40px; padding: 0 16px; font-size: 15px; }
+
+    /* ---------- Hero ---------- */
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 24px;
+      row-gap: 28px;
+      padding-block: clamp(40px, 8vw, 104px) clamp(40px, 6vw, 80px);
+    }
+
+    .hero .mono { grid-column: 1 / -1; }
+
+    .hero h1 {
+      grid-column: 1 / span 11;
+      margin: 0;
+      font-size: clamp(44px, 8.2vw, 136px);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .hero .lede {
+      grid-column: 1 / span 5;
+      margin: 0;
+      font-size: clamp(18px, 1.5vw, 21px);
+      max-width: 34ch;
+    }
+
+    .hero .actions {
+      grid-column: 7 / -1;
+      align-self: end;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+
+    /* ---------- The ladder: one name at five sizes ---------- */
+
+    .ladder { border-top: 2px solid var(--black); }
+
+    .ladder-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px 40px;
+      padding-block: 28px;
+    }
+
+    .ladder-head h2 {
+      margin: 0;
+      font-size: clamp(28px, 3vw, 44px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+
+    .try {
+      display: grid;
+      gap: 8px;
+      width: min(100%, 420px);
+    }
+
+    .try input {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 16px;
+      border: 2px solid var(--black);
+      border-radius: 0;
+      background: var(--white);
+      color: var(--black);
+      font: 700 20px/1 var(--sans);
+      letter-spacing: -0.02em;
+    }
+
+    .try input::placeholder { color: #000; opacity: 0.35; }
+    .try input:focus-visible { outline-offset: 2px; }
+
+    .rungs {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .rung {
+      display: grid;
+      grid-template-columns: minmax(180px, 3fr) 9fr;
+      column-gap: 24px;
+      align-items: center;
+      border-top: var(--rule);
+      padding-block: 18px;
+    }
+
+    .rung:last-child { border-bottom: var(--rule); }
+
+    .rung-label { display: grid; gap: 2px; }
+    .rung-label b { font-family: var(--sans); font-size: 15px; font-weight: 700; letter-spacing: -0.01em; text-transform: none; }
+
+    .specimen {
+      container-type: inline-size;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .specimen span {
+      display: block;
+      width: max-content;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      white-space: nowrap;
+      /* Without JS: a rough fit for the default 7-letter name.
+         With JS: the script measures each name and sets an exact size. */
+      font-size: min(var(--max), calc(100cqi / (7 * 0.64)));
+    }
+
+    .rung--sign    .specimen span { --max: 240px; letter-spacing: -0.055em; }
+    .rung--poster  .specimen span { --max: 112px; }
+    .rung--label   .specimen span { --max: 40px; letter-spacing: -0.03em; }
+    .rung--card    .specimen span { --max: 20px; letter-spacing: -0.02em; }
+    .rung--receipt .specimen span { --max: 10px; letter-spacing: 0; font-weight: 700; }
+
+    .ladder-foot {
+      padding-block: 20px 0;
+      max-width: 60ch;
+    }
+
+    /* ---------- Process ---------- */
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 24px;
+      row-gap: 32px;
+      padding-block: clamp(72px, 10vw, 144px);
+    }
+
+    .process h2 {
+      grid-column: 1 / span 4;
+      margin: 0;
+      font-size: clamp(32px, 3.6vw, 56px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .steps {
+      grid-column: 6 / -1;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: step;
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      column-gap: 16px;
+      padding-block: 22px;
+      border-top: var(--rule);
+      counter-increment: step;
+    }
+
+    .steps li::before {
+      content: "0" counter(step);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding-top: 6px;
+    }
+
+    .steps h3 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .steps p { margin: 0; max-width: 52ch; }
+
+    .finding {
+      grid-column: 6 / -1;
+      margin: 0;
+      padding: 22px 24px;
+      border: 2px solid var(--black);
+      display: grid;
+      gap: 10px;
+    }
+
+    .finding p { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; }
+
+    /* ---------- Contact ---------- */
+
+    .contact {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .contact .wrap {
+      display: grid;
+      gap: 32px;
+      padding-block: clamp(72px, 10vw, 144px) 40px;
+    }
+
+    .contact h2 {
+      margin: 0;
+      font-size: clamp(48px, 10vw, 168px);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px 40px;
+    }
+
+    .contact-row p { margin: 0; font-size: 19px; max-width: 40ch; }
+
+    .contact .btn--solid { background: var(--white); color: var(--black); border-color: var(--white); }
+    .contact .btn--solid:hover { background: var(--black); color: var(--white); }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--white);
+      margin-top: clamp(40px, 6vw, 96px);
+    }
+
+    /* ---------- Small screens ---------- */
+
+    @media (max-width: 760px) {
+      .hero h1, .hero .lede, .hero .actions { grid-column: 1 / -1; }
+      .hero .actions { justify-content: flex-start; }
+
+      .rung {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+        padding-block: 16px;
+      }
+      .rung-label { grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; }
+      .rung-label .size { grid-column: 2; }
+
+      .process h2, .steps, .finding { grid-column: 1 / -1; }
+      .steps li { grid-template-columns: 40px 1fr; }
+    }
+
+    @media (max-width: 400px) {
+      .top .btn { padding: 0 12px; font-size: 14px; }
+      .hero .actions .btn { flex: 1 1 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap top">
+    <a class="wordmark" href="#" aria-label="Materia Lab, home">Materia Lab</a>
+    <a class="btn btn--solid" href="#book">Book a test</a>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <p class="mono">Identity testing studio · Madrid &amp; remote</p>
+      <h1 id="hero-title">We test your brand at every size it will live.</h1>
+      <p class="lede">Before you print 5,000 labels, we make the sign, the card and the receipt, and show you what holds and what breaks.</p>
+      <div class="actions">
+        <a class="btn btn--line" href="#ladder">Try your name ↓</a>
+        <a class="btn btn--solid" href="#book">Book a test</a>
+      </div>
+    </section>
+
+    <section class="wrap ladder" id="ladder" aria-labelledby="ladder-title">
+      <div class="ladder-head">
+        <h2 id="ladder-title">One name, five sizes.</h2>
+        <label class="try">
+          <span class="mono">Type your brand name</span>
+          <input id="name" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Materia">
+        </label>
+      </div>
+
+      <ol class="rungs">
+        <li class="rung rung--sign">
+          <div class="rung-label mono"><span>01</span><b>Shopfront sign</b><span class="size">3 m wide</span></div>
+          <div class="specimen" aria-hidden="true"><span data-specimen>Materia</span></div>
+        </li>
+        <li class="rung rung--poster">
+          <div class="rung-label mono"><span>02</span><b>Poster</b><span class="size">A1 · 594 mm</span></div>
+          <div class="specimen" aria-hidden="true"><span data-specimen>Materia</span></div>
+        </li>
+        <li class="rung rung--label">
+          <div class="rung-label mono"><span>03</span><b>Packaging label</b><span class="size">60 mm</span></div>
+          <div class="specimen" aria-hidden="true"><span data-specimen>Materia</span></div>
+        </li>
+        <li class="rung rung--card">
+          <div class="rung-label mono"><span>04</span><b>Member card</b><span class="size">85 × 54 mm</span></div>
+          <div class="specimen" aria-hidden="true"><span data-specimen>Materia</span></div>
+        </li>
+        <li class="rung rung--receipt">
+          <div class="rung-label mono"><span>05</span><b>Receipt line</b><span class="size">7 pt thermal</span></div>
+          <div class="specimen" aria-hidden="true"><span data-specimen>Materia</span></div>
+        </li>
+      </ol>
+
+      <p class="ladder-foot mono">Screen sizes are relative. In a real test, every rung is printed or built at its actual size.</p>
+    </section>
+
+    <section class="wrap process" aria-labelledby="process-title">
+      <h2 id="process-title">How a test works</h2>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Send the files</h3>
+            <p>Your logo, type and colours, plus where the brand will actually appear: the shop, the pack, the uniform.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>We make the pieces</h3>
+            <p>Labels on your stock, a card in hand, a 1:1 section of the sign. Printed, cut and looked at from the distance people will see them.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>You get one report</h3>
+            <p>What holds, what breaks and the smallest fix for each. Five working days.</p>
+          </div>
+        </li>
+      </ol>
+      <figure class="finding">
+        <figcaption class="mono">Sample finding · Rung 04, member card</figcaption>
+        <p>The “e” fills in below 8 pt on matte stock. Open the counter and add 3% tracking at card size. The mark stays the same.</p>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="contact" id="book">
+    <div class="wrap">
+      <h2>Test it before you print it.</h2>
+      <div class="contact-row">
+        <p>One brand, five sizes, one report. From €450.</p>
+        <a class="btn btn--solid" href="mailto:hola@materialab.example?subject=Book%20a%20test">Book a test →</a>
+      </div>
+      <div class="foot mono">
+        <span>Materia Lab</span>
+        <span>Concept page. Materia Lab is fictional.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var input = document.getElementById('name');
+      var specimens = Array.prototype.slice.call(document.querySelectorAll('[data-specimen]'));
+      var fallback = 'Materia';
+      // Each rung may be at most this share of the rung above, so the ladder
+      // keeps stepping down even when a long name or a narrow screen limits the sign.
+      var step = [1, 0.55, 0.6, 0.6, 0.6];
+      // Label, card and receipt keep a readable minimum on screen. No rung is
+      // ever larger than the one above it.
+      var floor = [0, 0, 14, 12, 10];
+
+      function fit() {
+        var prev = Infinity;
+        specimens.forEach(function (el, i) {
+          var box = el.parentElement;
+          var max = parseFloat(getComputedStyle(el).getPropertyValue('--max'));
+          el.style.fontSize = '100px';
+          var fits = 100 * box.clientWidth / el.getBoundingClientRect().width;
+          var size = Math.min(max, fits, prev * step[i]);
+          size = Math.min(Math.max(size, floor[i]), fits, prev);
+          el.style.fontSize = Math.floor(size * 10) / 10 + 'px';
+          prev = size;
+        });
+      }
+
+      function render() {
+        var value = input.value.trim() || fallback;
+        specimens.forEach(function (el) { el.textContent = value; });
+        fit();
+      }
+
+      input.addEventListener('input', render);
+      // Refit only when the available width changes, not when the rows get taller.
+      var lastWidth = 0;
+      function onResize() {
+        var w = specimens[0].parentElement.clientWidth;
+        if (w !== lastWidth) { lastWidth = w; fit(); }
+      }
+      if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(specimens[0].parentElement);
+      else window.addEventListener('resize', onResize);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      render();
+    })();
+  </script>
+</body>
+</html>
