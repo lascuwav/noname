@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MANTRASOCIETY v3 — The Signs · frames</title>
+<link rel="stylesheet" href="v3.css">
+<style>
+  body{background:#2a2826;padding:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+  .art{position:relative;overflow:hidden;flex:none}
+  .post{width:1080px;height:1350px;padding:64px}
+  .abs{position:absolute}
+  .wmb{position:absolute;left:64px;right:64px;bottom:64px}
+  .labels{display:flex;gap:36px}
+  .labels span{width:288px}
+  .tiles{display:grid;grid-template-columns:repeat(5,216px)}
+  .tile{width:216px;height:216px;padding:44px}
+  .tile.i{background:var(--ink);color:var(--bone)} .tile.b{background:var(--bone);color:var(--ink)} .tile.o{background:var(--orange);color:var(--ink)}
+  .pillbtn{display:inline-flex;align-items:center;gap:14px;height:64px;padding:0 34px;border-radius:999px;background:var(--orange);color:var(--ink);font:500 22px/1 var(--sans);text-decoration:none}
+  .nav a{color:inherit;text-decoration:none}
+  .row{display:grid;grid-template-columns:160px 220px 1fr 190px 170px;align-items:center;border-top:1px solid rgba(11,10,9,.18);padding:22px 0;font:500 26px/1.1 var(--sans);letter-spacing:-.01em}
+  .row .c{display:flex;align-items:center;gap:14px}
+  .row .c i{width:34px;height:34px;display:block}
+</style>
+</head>
+<body>
+
+<!-- POST · Night announcement (ink) — 18.12.26 × Frecuencia -->
+<section class="art post ink" data-name="post-night-frecuencia">
+  <div class="cat"><p>Mantrasociety × Frecuencia<br><span style="color:var(--ash)">Dinner, nostalgia,<br>after party</span></p><p>Friday<br>18.12.26</p></div>
+  <div class="abs" style="left:64px;right:64px;top:500px">
+    <div class="sig" style="--s:288px;--g:36px;color:var(--bone)"><i data-sym="wave"></i><i data-sym="disco"></i><i data-sym="moon"></i></div>
+    <div class="labels meta" style="margin-top:28px;color:var(--ash);font-size:26px"><span>Frecuencia</span><span>Nostalgia</span><span>After party</span></div>
+  </div>
+  <div class="wmb"><div class="wm"></div></div>
+</section>
+
+<!-- POST · Line-up (bone) — 06.06.26 Lula Club, Madrid -->
+<section class="art post bone" data-name="post-lineup-madrid">
+  <i class="abs" data-sym="sun" style="width:1000px;height:1000px;right:-560px;top:250px;color:var(--orange)"></i>
+  <div class="cat" style="position:relative"><p>Lula Club<br>Gran Vía 54, Madrid</p><p>Saturday<br>06.06.26<br><span style="color:#6d675f">Mantrasociety × CEL</span></p></div>
+  <div class="abs" style="left:64px;top:430px">
+    <p class="meta" style="color:#6d675f;margin-bottom:22px;font-size:26px">Line-up, A–Z</p>
+    <p style="font:500 70px/1.02 var(--sans);letter-spacing:-.025em">Bees &amp; Honey<br>Benja (NL)<br>Camet<br>Goncas<br>Mario</p>
+  </div>
+  <div class="wmb"><div class="wm" style="color:var(--ink)"></div></div>
+</section>
+
+<!-- POST · Photo in the window (ink) -->
+<section class="art post ink" data-name="post-window-photo">
+  <div class="cat"><p>The Society<br><span style="color:var(--ash)">Archive</span></p><p>2026</p></div>
+  <div class="window abs" style="left:240px;top:250px;width:600px;height:780px"><img src="../assets/photos/singer-sunglasses.jpg" alt=""></div>
+  <div class="wmb"><div class="wm"></div></div>
+</section>
+
+<!-- POST · Tiles (Wrapped 2026) -->
+<section class="art post" data-name="post-tiles-wrapped" style="padding:0;background:var(--ink)">
+  <div class="tiles" id="tiles"></div>
+  <div class="abs orange" style="left:0;right:0;bottom:0;height:270px;padding:40px 64px">
+    <div class="cat" style="font-size:25px;grid-template-columns:1.4fr 1fr"><p>Mantra Wrapped 2026<br>365 days, countless connections, one community.</p><p style="text-align:right">London, Madrid, Paris,<br>Marbella, Milano</p></div>
+    <div class="wm" style="color:var(--ink);position:absolute;left:64px;right:64px;bottom:40px"></div>
+  </div>
+</section>
+
+<!-- STORY (orange) -->
+<section class="art orange" data-name="story-frecuencia" style="width:1080px;height:1920px;padding:64px">
+  <i class="abs" data-sym="hamsa" style="width:1400px;height:1400px;left:-160px;top:-420px;color:var(--ink)"></i>
+  <div class="abs" style="left:64px;right:64px;top:1130px">
+    <div class="cat" style="font-size:40px"><p>Mantrasociety<br>× Frecuencia</p><p>Friday<br>18.12.26</p></div>
+    <div class="sig" style="--s:150px;--g:30px;margin-top:60px"><i data-sym="wave"></i><i data-sym="disco"></i><i data-sym="moon"></i></div>
+    <p class="meta" style="margin-top:40px;font-size:30px">Dinner, nostalgia, after party · Guest list ↗</p>
+  </div>
+  <div class="wmb"><div class="wm" style="color:var(--ink)"></div></div>
+</section>
+
+<!-- AVATAR + HIGHLIGHTS -->
+<section class="art" data-name="avatar" style="width:320px;height:320px;border-radius:50%;background:var(--orange);padding:62px"><i data-sym="hamsa" style="width:196px;height:196px;color:var(--ink)"></i></section>
+<section class="art" data-name="hl-madrid" style="width:200px;height:200px;border-radius:50%;background:var(--ink);padding:50px;color:var(--bone)"><i data-sym="sun" style="width:100px;height:100px"></i></section>
+<section class="art" data-name="hl-london" style="width:200px;height:200px;border-radius:50%;background:var(--ink);padding:50px;color:var(--bone)"><i data-sym="drop" style="width:100px;height:100px"></i></section>
+<section class="art" data-name="hl-paris" style="width:200px;height:200px;border-radius:50%;background:var(--ink);padding:50px;color:var(--bone)"><i data-sym="star" style="width:100px;height:100px"></i></section>
+<section class="art" data-name="hl-marbella" style="width:200px;height:200px;border-radius:50%;background:var(--ink);padding:50px;color:var(--bone)"><i data-sym="palm" style="width:100px;height:100px"></i></section>
+<section class="art" data-name="hl-milano" style="width:200px;height:200px;border-radius:50%;background:var(--ink);padding:50px;color:var(--bone)"><i data-sym="arch" style="width:100px;height:100px"></i></section>
+
+<!-- POSTER A2 · Madrid (orange) -->
+<section class="art orange" data-name="poster-madrid" style="width:1190px;height:1684px;padding:72px">
+  <i class="abs" data-sym="sun" style="width:1300px;height:1300px;right:-680px;bottom:200px;color:var(--bone)"></i>
+  <div class="cat" style="position:relative;font-size:44px"><p>Lula Club<br>Gran Vía 54, Madrid</p><p>Saturday 06.06.26<br>Mantrasociety × CEL</p></div>
+  <div class="abs" style="left:72px;top:520px">
+    <p class="meta" style="font-size:30px;margin-bottom:26px">Line-up, A–Z</p>
+    <p style="font:500 92px/1 var(--sans);letter-spacing:-.03em">Bees &amp; Honey<br>Benja (NL)<br>Camet<br>Goncas<br>Mario</p>
+  </div>
+  <div class="abs" style="left:72px;right:72px;bottom:72px">
+    <div class="sig" style="--s:96px;--g:22px;margin-bottom:44px"><i data-sym="sun"></i><i data-sym="eye"></i><i data-sym="spiral"></i></div>
+    <div class="wm" style="color:var(--ink)"></div>
+  </div>
+</section>
+
+<!-- POSTER A2 · London (ink) -->
+<section class="art ink" data-name="poster-london" style="width:1190px;height:1684px;padding:72px">
+  <i class="abs" data-sym="drop" style="width:1150px;height:1150px;left:-120px;top:170px;color:var(--orange)"></i>
+  <div class="cat" style="position:relative;font-size:44px"><p>Gallery<br>2A Kensington High St,<br>London</p><p>Saturday 21.03.26<br>22:30 — Late</p></div>
+  <p class="abs" style="left:150px;top:800px;font:500 210px/.9 var(--sans);letter-spacing:-.045em;color:var(--ink)">Marea</p>
+  <div class="abs" style="left:72px;right:72px;bottom:72px">
+    <div class="sig" style="--s:96px;--g:22px;margin-bottom:44px;color:var(--bone)"><i data-sym="drop"></i><i data-sym="wave"></i><i data-sym="moon"></i></div>
+    <div class="wm"></div>
+  </div>
+</section>
+
+<!-- WRISTBANDS (flat, two nights) -->
+<section class="art" data-name="wristbands-flat" style="width:1600px;height:420px;background:#d9d3c8;padding:70px 0">
+  <div class="ink" style="height:110px;display:flex;align-items:center;gap:26px;padding:0 40px;color:var(--bone)" id="wb1"></div>
+  <div class="orange" style="height:110px;display:flex;align-items:center;gap:26px;padding:0 40px;margin-top:60px;color:var(--ink)" id="wb2"></div>
+</section>
+
+<!-- WEBSITE · desktop -->
+<section class="art" data-name="web-desktop" style="width:1440px;background:var(--ink);color:var(--bone)">
+  <header class="nav" style="display:flex;justify-content:space-between;align-items:center;padding:30px 64px">
+    <div class="wm" style="width:300px"></div>
+    <nav class="meta" style="display:flex;gap:36px"><a href="#">Nights</a><a href="#">Cities</a><a href="#">Society</a><a href="#" style="color:var(--orange)">Guest list</a></nav>
+  </header>
+  <section style="position:relative;height:760px;padding:90px 64px;overflow:hidden">
+    <i class="abs" data-sym="disco" style="width:820px;height:820px;right:-120px;top:40px;color:#1f1c19"></i>
+    <div style="position:relative;max-width:820px">
+      <p class="meta" style="color:var(--ash)">Next night</p>
+      <p style="font:500 92px/1 var(--sans);letter-spacing:-.035em;margin-top:24px">Friday 18.12.26<br>× Frecuencia</p>
+      <p style="font:500 34px/1.1 var(--sans);letter-spacing:-.012em;color:var(--ash);margin-top:28px">Dinner, nostalgia, after party.</p>
+      <div class="sig" style="--s:120px;--g:26px;margin-top:56px"><i data-sym="wave"></i><i data-sym="disco"></i><i data-sym="moon"></i></div>
+      <a class="pillbtn" href="#" style="margin-top:60px">Join the guest list <span>↗</span></a>
+    </div>
+  </section>
+  <section class="bone" style="padding:70px 64px 80px">
+    <div class="cat" style="font-size:40px;margin-bottom:40px"><p>Nights</p><p class="meta" style="text-align:right;align-self:end;color:#6d675f">2026 — every sign tells the night</p></div>
+    <div id="rows"></div>
+  </section>
+  <section style="padding:70px 64px">
+    <div class="cat" style="font-size:40px;margin-bottom:46px"><p>Cities</p><p class="meta" style="text-align:right;align-self:end;color:var(--ash)">One sign each, first in every signature</p></div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:20px" id="cities"></div>
+  </section>
+  <footer style="padding:0 64px 56px">
+    <div class="wm"></div>
+    <div class="meta" style="display:flex;justify-content:space-between;margin-top:24px;color:var(--ash)"><span>Mantrasociety — a party series</span><span>Instagram ↗</span></div>
+  </footer>
+</section>
+
+<!-- WEBSITE · mobile -->
+<section class="art" data-name="web-mobile" style="width:390px;background:var(--ink);color:var(--bone)">
+  <header style="display:flex;justify-content:space-between;align-items:center;padding:20px">
+    <div class="wm" style="width:170px"></div><span class="meta" style="font-size:15px;color:var(--orange)">Guest list</span>
+  </header>
+  <section style="padding:40px 20px 48px;position:relative;overflow:hidden">
+    <p class="meta" style="font-size:14px;color:var(--ash)">Next night</p>
+    <p style="font:500 44px/1.02 var(--sans);letter-spacing:-.03em;margin-top:14px">Friday 18.12.26<br>× Frecuencia</p>
+    <p style="font:500 20px/1.2 var(--sans);color:var(--ash);margin-top:14px">Dinner, nostalgia, after party.</p>
+    <div class="sig" style="--s:84px;--g:18px;margin-top:34px"><i data-sym="wave"></i><i data-sym="disco"></i><i data-sym="moon"></i></div>
+    <a class="pillbtn" href="#" style="margin-top:36px;height:52px;font-size:18px;padding:0 26px">Join the guest list ↗</a>
+  </section>
+  <section class="bone" style="padding:32px 20px 20px" id="mrows"></section>
+  <footer style="padding:28px 20px 30px"><div class="wm"></div></footer>
+</section>
+
+<script src="wordmark.js"></script>
+<script>
+var NIGHTS=[
+ {d:'18.12.26',city:'—',cs:null,n:'× Frecuencia',sig:['wave','disco','moon'],next:true},
+ {d:'10.10.26',city:'—',cs:null,n:'× .Crudo',sig:['flame','eye','spiral']},
+ {d:'06.06.26',city:'Madrid',cs:'sun',n:'Lula Club × CEL',sig:['sun','eye','spiral']},
+ {d:'21.03.26',city:'London',cs:'drop',n:'Gallery — Marea',sig:['drop','wave','moon']},
+ {d:'13.03.26',city:'Madrid',cs:'sun',n:'Florida Park — Marea, 2Blonds, Bohemoon',sig:['sun','wave','eye']}];
+function S(n,st){return '<i data-sym="'+n+'"'+(st?' style="'+st+'"':'')+'></i>';}
+document.getElementById('rows').innerHTML=NIGHTS.map(function(x){return '<div class="row"><span>'+x.d+'</span><span class="c">'+(x.cs?S(x.cs):'<i></i>')+x.city+'</span><span>'+x.n+'</span><span class="sig" style="--s:40px;--g:12px">'+x.sig.map(function(s){return S(s)}).join('')+'</span><span style="text-align:right;color:'+(x.next?'#F75C09':'#6d675f')+'">'+(x.next?'Guest list ↗':'Recap →')+'</span></div>';}).join('')+'<div style="border-top:1px solid rgba(11,10,9,.18)"></div>';
+document.getElementById('mrows').innerHTML='<p style="font:500 26px/1 var(--sans);margin-bottom:18px">Nights</p>'+NIGHTS.map(function(x){return '<div style="border-top:1px solid rgba(11,10,9,.18);padding:14px 0;display:flex;justify-content:space-between;align-items:center"><div style="font:500 17px/1.25 var(--sans)">'+x.d+(x.city!=='—'?' · '+x.city:'')+'<br><span style="color:#6d675f">'+x.n+'</span></div><span class="sig" style="--s:26px;--g:6px;flex:none">'+x.sig.map(function(s){return S(s)}).join('')+'</span></div>';}).join('');
+var C=[['Madrid','sun','Puerta del Sol'],['London','drop','The rain'],['Paris','star','L’Étoile'],['Marbella','palm','Playa Padre'],['Milano','arch','The Galleria']];
+document.getElementById('cities').innerHTML=C.map(function(c,i){return '<div style="background:'+(i%2?'#ECE5D8':'#161412')+';color:'+(i%2?'#0B0A09':'#ECE5D8')+';padding:34px 30px 26px">'+S(c[1],'width:150px;height:150px')+'<p style="font:500 30px/1.1 var(--sans);margin-top:34px">'+c[0]+'</p><p class="meta" style="color:#8C857A;margin-top:6px">'+c[2]+'</p></div>';}).join('');
+var ORDER=['hamsa','eye','sun','moon','star','flame','wave','spiral','palm','drop','arch','disco'];
+var t='';for(var k=0;k<25;k++){var r=Math.floor(k/5),c=k%5;var cls=((r+c)%2)?'b':'i';if(k===12)cls='o';t+='<div class="tile '+cls+'">'+S(k===12?'hamsa':ORDER[(k*5)%12])+'</div>';}
+document.getElementById('tiles').innerHTML=t;
+function band(seq){return seq.map(function(s){return s==='WM'?'<div class="wm" style="width:560px;color:inherit;flex:none"></div>':S(s,'width:62px;height:62px;flex:none')}).join('');}
+document.getElementById('wb1').innerHTML=band(['wave','disco','moon','WM','wave','disco','moon']).replace('class="wm" style="width:560px;color:inherit','class="wm" style="width:560px;color:#F75C09')+'<span class="meta" style="font-size:20px;margin-left:12px;flex:none">18.12.26 × Frecuencia</span>';
+document.getElementById('wb2').innerHTML=band(['sun','eye','spiral','WM','sun','eye','spiral'])+'<span class="meta" style="font-size:20px;margin-left:12px;flex:none">06.06.26 Madrid</span>';
+</script>
+<script>
+// re-run fillers after dynamic markup
+(function(){var VB,D;var s=document.querySelector('.wm svg');VB=s.getAttribute('viewBox');D=s.querySelector('path').getAttribute('d');
+document.querySelectorAll('.wm').forEach(function(el){if(!el.innerHTML)el.innerHTML='<svg viewBox="'+VB+'"><path fill="currentColor" d="'+D+'"/></svg>';});})();
+</script>
+<script src="symbols.js"></script>
+</body>
+</html>
