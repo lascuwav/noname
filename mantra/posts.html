@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MANTRASOCIETY — applications at real size</title>
+<link rel="stylesheet" href="system.css">
+<style>
+  body{padding:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;background:#2a2826}
+  .art{position:relative;background:var(--ink);overflow:hidden;flex:none}
+  .post{width:1080px;height:1350px;padding:72px}
+  .story{width:1080px;height:1920px;padding:72px}
+
+  /* ---------- shared post scaffold ---------- */
+  .post .wm{width:936px}
+  .post .sub{display:flex;justify-content:space-between;margin-top:30px}
+  .foot{position:absolute;left:72px;right:72px;bottom:72px}
+  .foot .hair{margin-bottom:22px}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:end}
+
+  /* A — announcement with image */
+  .a1 .ph{position:absolute;right:72px;top:228px;width:504px;height:630px}
+  .a1 .voice{position:absolute;left:72px;top:228px;width:380px;font:300 40px/1.18 var(--display);letter-spacing:-.01em;color:var(--bone)}
+  .a1 .voice span{color:var(--ash)}
+  .a1 .date{position:absolute;left:66px;top:930px}
+
+  /* B — lineup, type only */
+  .b1 .date{margin-top:118px;margin-left:-6px}
+  .b1 .ledger{margin-top:80px}
+  .b1 .lhead{display:flex;justify-content:space-between;padding-bottom:14px;font-size:18px}
+  .b1 .row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--hair);padding:20px 0 18px}
+  .b1 .row:last-child{border-bottom:1px solid var(--hair)}
+  .b1 .name{font:300 52px/1 var(--display);letter-spacing:-.015em}
+
+  /* C — photograph, no mark */
+  .c1{padding:0}
+  .c1 .ph{position:absolute;inset:0}
+  .c1 .foot .hair{background:rgba(236,229,216,.35)}
+  .c1 .shade{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(transparent,rgba(11,10,9,.75))}
+
+  /* D — wrapped */
+  .d1 .date{margin-top:108px;font-size:240px;margin-left:-8px}
+  .d1 .voice{margin-top:46px;font:300 40px/1.18 var(--display);letter-spacing:-.01em}
+  .d1 .voice span{color:var(--ash)}
+  .d1 .ledger{position:absolute;left:72px;right:72px;bottom:72px}
+  .d1 .row{display:grid;grid-template-columns:190px 1fr;border-top:1px solid var(--hair);padding:15px 0 13px}
+
+  /* E — story: the mark becomes a spine */
+  .story .spine{position:absolute;left:72px;top:72px;bottom:72px;width:158px}
+  .story .spine .wm{position:absolute;width:1776px;left:0;top:1776px;transform-origin:0 0;transform:rotate(-90deg)}
+  .story .col{position:absolute;left:300px;right:72px;top:72px;bottom:72px}
+  .story .ph{width:100%;height:1080px;margin-top:0}
+  .story .date{font-size:162px;margin-top:72px;margin-left:-5px}
+  .story .voice{margin-top:40px;font:300 44px/1.18 var(--display);letter-spacing:-.01em}
+  .story .voice span{color:var(--ash)}
+  .story .foot{left:0;right:0;bottom:0}
+
+  /* F — avatar + highlights */
+  .avatar{width:320px;height:320px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center}
+  .avatar .wm{width:274px;color:var(--ink)}
+  .hl{width:200px;height:200px;border-radius:50%;background:var(--ink-2);display:flex;align-items:center;justify-content:center;font:200 64px/1 var(--display);letter-spacing:.02em;color:var(--bone)}
+</style>
+</head>
+<body>
+
+<!-- A · Announcement — real copy from the 18.12.26 post -->
+<section class="art post a1" data-name="post-frecuencia-18-12-26">
+  <div class="wm"></div>
+  <div class="sub reg"><span>× Frecuencia</span><span class="a">Friday</span></div>
+  <div class="ph"><img src="assets/photos/disco-suit.jpg" alt=""></div>
+  <div class="date">18.12.26</div>
+  <div class="foot">
+    <div class="hair"></div>
+    <div class="cols reg"><span>Dinner</span><span>Nostalgia</span><span>After party</span></div>
+  </div>
+</section>
+
+<!-- B · Lineup — real data from the Lula Club, Madrid post -->
+<section class="art post b1" data-name="post-lula-madrid-06-06-26">
+  <div class="wm"></div>
+  <div class="sub reg"><span>× CEL</span><span class="a">Saturday</span></div>
+  <div class="date">06.06.26</div>
+  <div class="ledger">
+    <div class="lhead reg a"><span>Line-up</span><span>A–Z</span></div>
+    <div class="row"><span class="name">Bees &amp; Honey</span><span class="reg a">Special artist</span></div>
+    <div class="row"><span class="name">Benja (NL)</span><span class="reg a">Special artist</span></div>
+    <div class="row"><span class="name">Camet</span><span class="reg a"></span></div>
+    <div class="row"><span class="name">Goncas</span><span class="reg a"></span></div>
+    <div class="row"><span class="name">Mario</span><span class="reg a"></span></div>
+  </div>
+  <div class="foot">
+    <div class="cols reg"><span>Lula Club</span><span>Gran Vía 54</span><span class="o">Madrid</span></div>
+  </div>
+</section>
+
+<!-- B' · Lineup — real data from the Gallery, London post -->
+<section class="art post b1" data-name="post-london-21-03-26">
+  <div class="wm"></div>
+  <div class="sub reg"><span>× Gallery</span><span class="a">Saturday</span></div>
+  <div class="date">21.03.26</div>
+  <div class="ledger">
+    <div class="lhead reg a"><span>Line-up</span><span></span></div>
+    <div class="row" style="border-bottom:1px solid var(--hair)"><span class="name">Marea</span><span class="reg a">All night</span></div>
+  </div>
+  <div class="ph" style="position:absolute;right:72px;bottom:178px;width:352px;height:440px"><img src="assets/photos/camera-flash.jpg" alt=""></div>
+  <div class="foot">
+    <div class="cols reg"><span>2A Kensington<br>High Street</span><span>22:30 — Late</span><span class="o">London</span></div>
+  </div>
+</section>
+
+<!-- C · Photograph — the mark stays off the image -->
+<section class="art post c1" data-name="photo-disco-suit">
+  <div class="ph"><img src="assets/photos/disco-suit.jpg" alt=""></div>
+  <div class="shade"></div>
+  <div class="foot"><div class="hair"></div><div class="cols reg"><span>The Society</span><span>Archive</span><span class="a" style="text-align:right">2026</span></div></div>
+</section>
+<section class="art post c1" data-name="photo-founders">
+  <div class="ph"><img src="assets/photos/founders.jpg" alt="" style="object-position:50% 30%"></div>
+  <div class="shade"></div>
+  <div class="foot"><div class="hair"></div><div class="cols reg"><span>The Society</span><span>Hosts</span><span class="a" style="text-align:right">2026</span></div></div>
+</section>
+<section class="art post c1" data-name="photo-profile-star">
+  <div class="ph"><img src="assets/photos/profile-star.jpg" alt=""></div>
+  <div class="shade"></div>
+  <div class="foot"><div class="hair"></div><div class="cols reg"><span>The Society</span><span>Archive</span><span class="a" style="text-align:right">2026</span></div></div>
+</section>
+<section class="art post c1" data-name="photo-chandelier">
+  <div class="ph"><img src="assets/photos/chandelier-rig.jpg" alt=""></div>
+  <div class="shade"></div>
+  <div class="foot"><div class="hair"></div><div class="cols reg"><span>The Society</span><span>Archive</span><span class="a" style="text-align:right">2026</span></div></div>
+</section>
+<section class="art post c1" data-name="photo-neon">
+  <div class="ph"><img src="assets/photos/neon-room.jpg" alt=""></div>
+  <div class="shade"></div>
+  <div class="foot"><div class="hair"></div><div class="cols reg"><span>The Society</span><span>Archive</span><span class="a" style="text-align:right">2026</span></div></div>
+</section>
+<section class="art post c1" data-name="photo-booth">
+  <div class="ph"><img src="assets/photos/booth-crowd.jpg" alt=""></div>
+  <div class="shade"></div>
+  <div class="foot"><div class="hair"></div><div class="cols reg"><span>The Society</span><span>Archive</span><span class="a" style="text-align:right">2026</span></div></div>
+</section>
+<section class="art post c1" data-name="photo-camera-flash">
+  <div class="ph"><img src="assets/photos/camera-flash.jpg" alt=""></div>
+  <div class="shade"></div>
+  <div class="foot"><div class="hair"></div><div class="cols reg"><span>The Society</span><span>Archive</span><span class="a" style="text-align:right">2026</span></div></div>
+</section>
+
+<!-- D · Mantra Wrapped — their own copy, dates from the feed -->
+<section class="art post d1" data-name="post-wrapped-2026">
+  <div class="wm"></div>
+  <div class="sub reg"><span>Your year in the society</span><span class="a">Wrapped</span></div>
+  <div class="date">2026</div>
+  <p class="voice">365 days.<br>Countless connections.<br><span>One community.</span></p>
+  <div class="ledger reg">
+    <div class="row"><span class="a">13.03.26</span><span>Madrid — El Retiro, Florida Park</span></div>
+    <div class="row"><span class="a">21.03.26</span><span>London — Gallery, Kensington</span></div>
+    <div class="row"><span class="a">06.06.26</span><span>Madrid — Lula Club</span></div>
+    <div class="row"><span class="a">10.10.26</span><span>× .Crudo</span></div>
+    <div class="row" style="border-bottom:1px solid var(--hair)"><span class="o">18.12.26</span><span>× Frecuencia</span></div>
+  </div>
+</section>
+
+<!-- E · Story -->
+<section class="art story" data-name="story-frecuencia-18-12-26">
+  <div class="spine"><div class="wm"></div></div>
+  <div class="col">
+    <div class="ph"><img src="assets/photos/disco-suit.jpg" alt=""></div>
+    <div class="date">18.12.26</div>
+    <p class="voice">Dinner, nostalgia,<br>after party.<br><span>× Frecuencia</span></p>
+    <div class="foot"><div class="hair"></div><div class="reg" style="display:flex;justify-content:space-between;margin-top:22px"><span>Friday</span><span class="o">Guest list ↗</span></div></div>
+  </div>
+</section>
+
+<!-- F · Avatar + highlights -->
+<section class="art" data-name="avatar" style="width:320px;height:320px;background:transparent"><div class="avatar"><div class="wm"></div></div></section>
+<section class="art" data-name="hl-lon" style="background:transparent"><div class="hl">LON</div></section>
+<section class="art" data-name="hl-mad" style="background:transparent"><div class="hl">MAD</div></section>
+<section class="art" data-name="hl-par" style="background:transparent"><div class="hl">PAR</div></section>
+<section class="art" data-name="hl-mar" style="background:transparent"><div class="hl">MAR</div></section>
+<section class="art" data-name="hl-mil" style="background:transparent"><div class="hl">MIL</div></section>
+
+<script src="wordmark.js"></script>
+</body>
+</html>
