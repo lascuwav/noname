@@ -1,0 +1,1089 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>LASCU — Juan Lascurain</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, flyers, visual identity and art direction.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cstyle%3E*%7Bcolor:%230b0b0b%7D@media(prefers-color-scheme:dark)%7B*%7Bcolor:%23ecebe6%7D%7D%3C/style%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210.2%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222.6%22/%3E%3Cpath d=%22M6.6 12a5.4 5.4 0 0 1 10.8 0z%22 fill=%22currentColor%22/%3E%3C/svg%3E">
+<script>
+  // theme before first paint: light unless the visitor chose dark (the work reads clearest on paper)
+  (function () { var t; try { t = localStorage.getItem('lascu-theme'); } catch (e) {}
+    document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+    // the entry screen greets visitors; a shared link to a project opens the project directly
+    if (/^#\/work\/[\w-]+/.test(location.hash)) document.documentElement.classList.add('no-gate'); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=VT323&display=swap">
+<style>
+  /* LASCU. The work drifts behind one name; every piece opens in one click into a quiet, centred viewer.
+     Black-and-white interface, the artwork is the only colour. Archivo (condensed, uppercase) for the name,
+     titles and navigation; IBM Plex Mono only for real metadata: numbers, years, disciplines, counts.
+     The field never crosses the name or the controls: pieces fade out under the name and the field is
+     masked away beneath the header and the Grid/List switch. */
+  :root {
+    color-scheme: light;
+    --paper: #f3f3f1; --ink: #0b0b0b; --mute: #6b6a66; --line: #d9d9d5; --hi: #e7e7e3;
+    --cut: none; --cut-s: none;                 /* the work sits flat on the paper: no shadows, no glow */
+    --sheet: 0 0 0 1px rgba(0, 0, 0, .07);     /* prints only get a hairline edge */
+    --m: 16px; --hd: 52px;
+    --ease: cubic-bezier(.23, 1, .32, 1);
+    --spring: cubic-bezier(.3, 1.45, .5, 1);
+    --sans: 'Archivo', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #0b0b0a; --ink: #ecebe6; --mute: #93928b; --line: #2a2a27; --hi: #181816;
+      --sheet: 0 0 0 1px rgba(255, 255, 255, .08);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0b0b0a; --ink: #ecebe6; --mute: #93928b; --line: #2a2a27; --hi: #181816;
+    --sheet: 0 0 0 1px rgba(255, 255, 255, .08);
+  }
+  @media (min-width: 900px) { :root { --m: 24px; --hd: 56px; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--paper); }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.4 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  img { display: block; }
+  h1, h2, p, ol, ul, dl, dd, figure { margin: 0; }
+  ol, ul { list-style: none; padding: 0; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .mono { font-family: var(--mono); font-size: 12px; line-height: 1.4; letter-spacing: .02em; text-transform: uppercase; }
+  .lab { font-family: var(--sans); font-weight: 700; font-stretch: 84%; font-size: 14px; letter-spacing: .03em; text-transform: uppercase; }
+  .title { font-weight: 800; font-stretch: 84%; text-transform: uppercase; letter-spacing: -.02em; line-height: .92; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .22s var(--ease); padding-bottom: 2px; }
+  a:hover .u, a:focus-visible .u, [aria-current] > .u { background-size: 100% 1.5px; }
+  .art { position: absolute; inset: 0; margin: auto; display: block; }
+  .art img { width: 100%; height: 100%; }
+  .art.cut img { filter: var(--cut-s); }
+  .art.sheet img { box-shadow: var(--sheet); }
+
+  /* ---------- header ---------- */
+  .hd { position: fixed; inset: 0 0 auto; z-index: 40; height: calc(var(--hd) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) var(--m) 0;
+    display: flex; align-items: center; justify-content: space-between; background: var(--paper); transition: background-color .2s var(--ease); }
+  .on-field .hd { background: transparent; }
+  /* pages that scroll fade out under the header and above the switch instead of being sliced by them */
+  .hd::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 22px; pointer-events: none; background: linear-gradient(var(--paper), transparent); }
+  .on-field .hd::after { display: none; }
+  body:not(.on-field):has(#mode:not([hidden]))::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; z-index: 39; pointer-events: none;
+    height: calc(104px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--paper) 42%, transparent); }
+  .hd > a, .hd nav a, .theme { padding: 12px 6px; margin: 0 -6px; }
+  .hd nav { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px); }
+  .hd a:active, .theme:active { opacity: .55; }
+  .sym { width: 1em; height: 1em; flex: none; }
+  .home { display: inline-flex; align-items: center; gap: .5em; }
+  .home .sym { width: 1.05em; height: 1.05em; }
+  .theme { display: inline-flex; align-items: center; gap: 7px; }
+  .theme i { width: 11px; height: 11px; border: 1.5px solid currentColor; border-radius: 50%;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: transform .3s var(--spring); }
+  [data-theme="dark"] .theme i { transform: rotate(180deg); }
+
+  /* ---------- Grid / List: one control, the active half is filled ---------- */
+  .mode { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 40;
+    display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); background: var(--paper); }
+  .mode a { position: relative; z-index: 1; min-width: 78px; padding: 11px 16px; text-align: center; transition: color .16s var(--ease); }
+  .mode a[aria-current] { color: var(--paper); }
+  .mode a:active { transform: scale(.94); }
+  .mode i { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: var(--ink); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .26s var(--spring); }
+
+  /* ---------- field: the work, drifting ---------- */
+  #field { position: fixed; inset: 0; overflow: hidden; background: var(--paper); touch-action: none; user-select: none; -webkit-user-select: none; transition: opacity .32s var(--ease); }
+  #field.leave { opacity: 0; }
+  #cols { position: absolute; inset: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--hd) - 4px), #000 calc(var(--hd) + 60px), #000 calc(100% - 110px), transparent calc(100% - 58px));
+            mask-image: linear-gradient(to bottom, transparent calc(var(--hd) - 4px), #000 calc(var(--hd) + 60px), #000 calc(100% - 110px), transparent calc(100% - 58px)); }
+  .col { position: absolute; top: 0; left: 0; will-change: transform; }
+  .tile { position: absolute; display: block; opacity: 0; transform: scale(.94);
+    transition: opacity .5s var(--ease) var(--d, 0s), transform .6s var(--ease) var(--d, 0s); }
+  .tile img { width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+  .tile.cut img { filter: var(--cut-s); }
+  #field.ready .tile { opacity: 1; transform: none; }
+  #field.live .tile { --d: 0s; transition-duration: .28s, .4s; }
+  #field.hover .tile { opacity: .22; }
+  #field.hover .tile.hot { opacity: 1; transform: scale(1.04); }
+  #field .tile.under { opacity: .08; pointer-events: none; transition-duration: .45s, .4s; }
+  #field .tile.off { pointer-events: none; }
+  /* the faded bands under the header and the switch never pass a click through to a piece that is barely visible */
+  #field .guard { position: absolute; left: 0; right: 0; z-index: 2; }
+  #field .g-t { top: 0; height: calc(var(--hd) + 20px); }
+  #field .g-b { bottom: 0; height: 84px; }
+  .tile:active { transform: scale(.97) !important; }
+  .name { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; text-align: center; pointer-events: none; color: var(--ink); }
+  .mark { font-weight: 800; font-stretch: 88%; text-transform: uppercase; letter-spacing: -.035em; line-height: .8; font-size: clamp(68px, 11vw, 176px); white-space: nowrap; }
+  .mark span { display: inline-block; }
+  /* the line under the name loops: what he does, where, and how to reach him; it holds still under the pointer */
+  .tick { --tx: 0px; width: 0; min-width: calc(100% + 2 * var(--tx)); margin: 18px 0 0 calc(-1 * var(--tx)); overflow: hidden; pointer-events: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+  @media (max-width: 599px) { .tick { --tx: 44px; } }
+  .tick-run { display: flex; width: max-content; animation: tick 26s linear infinite; }
+  .tick:hover .tick-run, .tick:focus-within .tick-run { animation-play-state: paused; }
+  .tick-set { display: flex; align-items: center; flex: none; white-space: nowrap; }
+  .tick-set > * { flex: none; }
+  .tick-set .sym { width: .8em; height: .8em; margin: 0 1.1em; }
+  .tick a { padding: 10px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 7px) / 0 1px no-repeat; transition: background-size .3s var(--ease); }
+  .tick a:hover, .tick a:focus-visible { background-size: 100% 1px; outline: none; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .tick { -webkit-mask-image: none; mask-image: none; }
+    .tick-run { animation: none; width: auto; justify-content: center; }
+    .tick-set { flex: 1 1 auto; min-width: 0; white-space: normal; flex-wrap: wrap; justify-content: center; row-gap: 2px; }
+    .tick-set { column-gap: 1.4em; }
+    .tick-set .sym { display: none; }
+    .tick-set[aria-hidden] { display: none; }
+  }
+  .tip { position: fixed; left: 0; top: 0; z-index: 7; pointer-events: none; padding: 5px 8px; background: var(--ink); color: var(--paper);
+    white-space: nowrap; opacity: 0; transition: opacity .14s var(--ease); }
+  .tip.on { opacity: 1; }
+  /* entry: the name steps through a few widths once, always readable; then the line and the field arrive */
+  .intro .mark span { animation: flick .5s steps(1, end) both; animation-delay: calc(var(--i) * 45ms); }
+  @keyframes flick { 0% { font-stretch: 125%; } 22% { font-stretch: 62%; } 44% { font-stretch: 112%; font-weight: 600; } 66% { font-stretch: 75%; } 88% { font-stretch: 96%; } }
+  .intro .name .tick { animation: up .42s var(--ease) both .28s; }
+
+  /* ---------- list ---------- */
+  #list { min-height: 100svh; padding: calc(var(--hd) + 26px) var(--m) calc(110px + env(safe-area-inset-bottom)); }
+  .w-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 20px; }
+  .w-h { font-size: clamp(44px, 6.4vw, 96px); line-height: .85; }
+  .w-n { color: var(--mute); text-align: right; }
+  .lv { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4vw; align-items: start; }
+  .ls { border-top: 1.5px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 3.2ch minmax(0, 1fr) 11ch 8ch 5ch; align-items: center; column-gap: 16px; min-height: 64px;
+    padding: 10px; border-bottom: 1px solid var(--line); transition: background-color .14s var(--ease); }
+  .row.on { background: var(--hi); }
+  .row:active { background: var(--line); }
+  .r-n, .r-d, .r-y, .r-c { color: var(--mute); }
+  .row.on .r-n { color: var(--ink); }
+  .r-c { text-align: right; }
+  .r-t { font-size: clamp(24px, 2.5vw, 38px); line-height: .95; padding-top: .08em; }
+  .pv { position: sticky; top: calc(var(--hd) + 26px); height: calc(100svh - var(--hd) - 132px); display: flex; flex-direction: column; }
+  .pv-box { position: relative; flex: 1; min-height: 0; }
+  .pv-box .art { transition: opacity .24s var(--ease); }
+  .pv-box .art.old { opacity: 0; }
+  .pv-box .art.cut img { filter: var(--cut); }
+  .pv-cap { display: flex; justify-content: space-between; gap: 16px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--mute); }
+  .pv-cap b { color: var(--ink); font-weight: 500; }
+
+  /* ---------- case: one piece at a time, centred ---------- */
+  .cs-top { position: fixed; left: 0; right: 0; top: calc(var(--hd) + 6px); z-index: 3; text-align: center; padding: 0 var(--m); pointer-events: none; }
+  .cs-t { font-size: clamp(30px, 3.4vw, 52px); }
+  .cs-m { margin-top: 9px; color: var(--mute); }
+  .cs-m span + span::before { content: ' · '; }
+  .stage { position: fixed; z-index: 2; top: calc(var(--hd) + 112px); bottom: 96px; left: 132px; right: 132px; touch-action: pan-y; }
+  .zoom { position: absolute; inset: 0; cursor: zoom-in; }
+  .zoom:focus-visible { outline-offset: -2px; }
+  .layer { position: absolute; inset: 0; margin: auto; transition: opacity .26s var(--ease), transform .36s var(--ease); }
+  .layer img { width: 100%; height: 100%; }
+  .layer.cut img { filter: var(--cut); }
+  .layer.sheet img { box-shadow: var(--sheet); }
+  .layer.enter { opacity: 0; transform: translateX(calc(var(--dir, 1) * 14px)); }
+  .layer.leave { opacity: 0; transform: translateX(calc(var(--dir, 1) * -10px)); transition-duration: .16s, .2s; }
+  .layer.miss { border: 1px dashed var(--line); display: grid; place-items: center; text-align: center; color: var(--mute); padding: 16px; }
+  .vcap { position: absolute; left: 100%; top: 0; margin-left: 12px; writing-mode: vertical-rl; white-space: nowrap; color: var(--ink); text-align: left; }
+  .vcap span { color: var(--mute); }
+  .busy { position: absolute; left: 0; right: 0; bottom: -14px; height: 2px; overflow: hidden; opacity: 0; transition: opacity .2s var(--ease); pointer-events: none; }
+  .busy::after { content: ''; position: absolute; inset: 0; width: 30%; background: var(--ink); animation: busy 1s var(--ease) infinite; }
+  .stage.wait .busy { opacity: 1; }
+  @keyframes busy { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+  .strip { position: fixed; z-index: 4; left: var(--m); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px;
+    max-height: calc(100svh - 2 * var(--hd) - 100px); overflow: auto; scrollbar-width: none; padding: 2px 12px 2px 2px; }
+  .strip::-webkit-scrollbar { display: none; }
+  .th { position: relative; width: 56px; height: 56px; flex: none; }
+  .th .art { opacity: .5; transition: opacity .14s var(--ease), transform .14s var(--ease); }
+  [data-theme="dark"] .th .art { opacity: .66; }
+  .th:hover .art { opacity: .85; }
+  .th[aria-current="true"] .art { opacity: 1; }
+  .th:active .art { transform: scale(.9); }
+  .th::after { content: ''; position: absolute; top: 0; bottom: 0; right: -10px; width: 2px; background: var(--ink); transform: scaleY(0); transition: transform .22s var(--spring); }
+  .th[aria-current="true"]::after { transform: none; }
+  .th.loading::after { animation: pulse .8s ease-in-out infinite alternate; }
+  @keyframes pulse { to { opacity: .3; } }
+  .cs-bot { position: fixed; left: var(--m); right: var(--m); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 4; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+  .cs-bot > a { display: grid; gap: 2px; align-content: center; min-height: 44px; padding: 4px 0; justify-self: start; }
+  .cs-bot > a:last-child { justify-self: end; text-align: right; }
+  .cs-bot .mono { color: var(--mute); }
+  .cs-n { display: flex; align-items: center; gap: 6px; }
+  .cs-n .lbl { margin-right: 6px; }
+  .cs-n button { width: 44px; height: 44px; display: grid; place-items: center; font-size: 17px; border: 1.5px solid var(--line); transition: border-color .14s var(--ease); }
+  .cs-n button:hover:not(:disabled) { border-color: var(--ink); }
+  .cs-n button:active:not(:disabled) { transform: scale(.92); }
+  .cs-n button:disabled { opacity: .3; cursor: default; }
+  .cs-n .cnt { color: var(--ink); min-width: 7.5ch; text-align: center; margin: 0 2px; }
+  /* ordered arrival: name, credits, the work, then the controls */
+  .case-in .cs-t { animation: wide .44s var(--ease) both; }
+  .case-in .cs-m { animation: up .28s var(--ease) both .12s; }
+  .case-in .strip, .case-in .cs-bot { animation: fade .3s var(--ease) both .3s; }
+  @keyframes wide { from { opacity: 0; font-stretch: 62%; letter-spacing: .02em; } }
+  @keyframes up { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes fade { from { opacity: 0; } }
+
+  /* ---------- info: a solid page over whatever was showing ---------- */
+  .ov { position: fixed; inset: 0; z-index: 35; overflow: auto; background: var(--paper); display: flex; flex-direction: column;
+    padding: calc(var(--hd) + 26px) var(--m) calc(32px + env(safe-area-inset-bottom)); }
+  .ov.open .in-h { animation: up .4s var(--ease) both; }
+  .ov.open .in-g > * { animation: up .4s var(--ease) both; animation-delay: calc(.06s + var(--i) * 50ms); }
+  .in-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .in-h { font-size: clamp(42px, 6.6vw, 108px); max-width: 13ch; }
+  .ov-x { padding: 10px 0; flex: none; }
+  .ov-x:active { opacity: .5; }
+  .in-g { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px 4vw; margin-top: auto; padding-top: 56px; }
+  .in-g > * { padding-top: 14px; border-top: 1.5px solid var(--ink); }
+  .in-k { color: var(--mute); margin-bottom: 10px; display: block; }
+  .in-p { font-weight: 550; font-stretch: 94%; font-size: clamp(18px, 1.55vw, 23px); line-height: 1.38; max-width: 40ch; }
+  .in-dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; }
+  .in-dl dt { color: var(--mute); }
+  .in-mail { font-weight: 700; font-stretch: 88%; font-size: clamp(18px, 1.6vw, 24px); overflow-wrap: anywhere; line-height: 1.2; display: inline-block; padding: 4px 0; }
+  .in-ct p { margin-top: 12px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .copy { padding: 10px 0; color: var(--mute); }
+  .copy:hover, .copy.done { color: var(--ink); }
+  .in-tel { display: inline-block; padding: 8px 0; }
+
+  /* ---------- entry screen ----------
+     Everything on it (the symbol, LASCU, the counter, ENTER SITE) is drawn into one canvas, and that
+     picture goes through a VHS / CRT pass: tape wobble, a tear along the bottom, colour ghosting,
+     a phosphor grid, a rolling band and static that only clears when loading reaches 100%.
+     The counter and the name advance in stutters. The real text and button sit on top, invisible,
+     so the screen still reads, focuses and clicks like a page. */
+  #gate { position: fixed; inset: 0; z-index: 100; background: #000; color: #f2f2ee; }
+  .no-gate #gate { display: none; }
+  #gate canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #gate.flat::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, .32) 2px 3px); }
+  .g-ui { position: absolute; left: 0; right: 0; bottom: calc(40px + env(safe-area-inset-bottom)); z-index: 1; display: flex; justify-content: center; }
+  .g-load, .g-enter { font: 400 28px/1 'VT323', var(--mono); letter-spacing: .08em; text-transform: uppercase; color: transparent; }
+  .g-load { padding: 10px 0 8px; }
+  .g-load b { font-weight: 400; }
+  .g-enter { padding: 10px 4px 8px; }
+  .g-enter:focus-visible { outline: 2px solid #f2f2ee; outline-offset: 6px; }
+  #gate.off .g-ui { opacity: 0; transition: opacity .12s; }
+  #gate.off canvas { animation: crt-off .46s cubic-bezier(.7, 0, .3, 1) forwards; }
+  @keyframes crt-off { 0% { transform: none; } 55% { transform: scale(1, .006); filter: brightness(3); } 100% { transform: scale(0, .006); filter: brightness(5); } }
+  #gate.off { animation: g-fade .32s ease .4s forwards; }
+  @keyframes g-fade { to { opacity: 0; } }
+
+  /* ---------- lightbox ---------- */
+  .lb { position: fixed; inset: 0; z-index: 60; background: var(--paper); display: flex; flex-direction: column; }
+  .lb.open { animation: fade .16s var(--ease) both; }
+  .lb-bar { display: flex; gap: 22px; align-items: center; height: var(--hd); padding: 0 var(--m); flex: none; }
+  .lb-cap { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb-bar button { padding: 12px 0; }
+  .lb-st { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: grid; }
+  .lb-st img { margin: auto; max-width: calc(100vw - 2 * var(--m)); max-height: calc(100svh - var(--hd) - var(--m)); width: auto; height: auto; cursor: zoom-in; }
+  .lb.one .lb-st img { max-width: none; max-height: none; cursor: zoom-out; }
+
+  /* ---------- below desktop ---------- */
+  @media (max-width: 1023px) {
+    .lv { display: block; }
+    .pv { display: none; }
+    .row { min-height: 76px; }
+    .row.on { background: none; }
+    .in-g { grid-template-columns: 1fr 1fr; }
+    .in-g > :first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 899px) {
+    .stage { top: calc(var(--hd) + 96px); bottom: 176px; left: var(--m); right: var(--m); }
+    .vcap { left: 0; top: 100%; margin: 8px 0 0; writing-mode: horizontal-tb; }
+    .strip { left: 0; right: 0; top: auto; bottom: calc(76px + env(safe-area-inset-bottom)); transform: none; flex-direction: row; justify-content: safe center;
+      padding: 2px var(--m) 10px; gap: 10px; max-height: none; overflow-x: auto; }
+    .th { width: 52px; height: 52px; }
+    .th::after { top: auto; left: 0; right: 0; bottom: -8px; width: auto; height: 2px; transform: scaleX(0); }
+    .cs-bot { gap: 10px; }
+    .cs-n .lbl { display: none; }
+  }
+  @media (max-width: 599px) {
+    .row { grid-template-columns: 3ch minmax(0, 1fr) auto; column-gap: 12px; padding: 16px 2px; min-height: 0; align-items: start; }
+    .r-n { grid-column: 1; grid-row: 1; padding-top: .45em; }
+    .r-y { display: none; }
+    .r-t { font-size: 30px; grid-column: 2; }
+    .r-d { grid-column: 2; grid-row: 2; align-self: start; margin-top: 4px; }
+    .r-c { grid-column: 3; grid-row: 1; padding-top: .45em; }
+    .in-g { grid-template-columns: 1fr; }
+    .cs-bot > a .mono { display: none; }
+    .cs-bot .nx-t { display: none; }
+    .w-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .w-n { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }
+    .busy::after { width: 100%; }
+  }
+</style>
+
+
+<div id="gate" role="dialog" aria-modal="true" aria-label="LASCU">
+  <canvas id="gateCv" aria-hidden="true"></canvas>
+  <div class="g-ui">
+    <p class="g-load" id="gLoad" role="progressbar" aria-label="Loading the site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">Loading <b id="gPct">000</b>%</p>
+    <button class="g-enter" id="gEnter" type="button" hidden>Enter site</button>
+  </div>
+</div>
+
+<header class="hd lab">
+  <a href="#/" class="home" aria-label="LASCU, home"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg>LASCU</a>
+  <nav aria-label="Main">
+    <a href="#/work" data-nav="work"><span class="u">Work</span></a>
+    <a href="#/info" data-nav="info"><span class="u">Info / Contact</span></a>
+    <button class="theme" type="button" id="theme"><i aria-hidden="true"></i><span id="themeT">Dark</span></button>
+  </nav>
+</header>
+
+<section id="field" aria-label="All work">
+  <div id="cols"></div>
+  <i class="guard g-t" aria-hidden="true"></i><i class="guard g-b" aria-hidden="true"></i>
+  <div class="name">
+    <h1 class="mark" aria-label="LASCU"><span aria-hidden="true" style="--i:0">L</span><span aria-hidden="true" style="--i:1">A</span><span aria-hidden="true" style="--i:2">S</span><span aria-hidden="true" style="--i:3">C</span><span aria-hidden="true" style="--i:4">U</span></h1>
+    <div class="tick mono" role="group" aria-label="Designer and DJ in Madrid: contact"><div class="tick-run"><span class="tick-set"><span>Designer &amp; DJ</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><span>Madrid</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="mailto:juanlascuraincontact@gmail.com">juanlascuraincontact@gmail.com</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="https://x.com/pelitrolio" target="_blank" rel="noopener">@pelitrolio</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg></span><span class="tick-set" aria-hidden="true"><span>Designer &amp; DJ</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><span>Madrid</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="mailto:juanlascuraincontact@gmail.com" tabindex="-1">juanlascuraincontact@gmail.com</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="https://x.com/pelitrolio" target="_blank" rel="noopener" tabindex="-1">@pelitrolio</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg></span></div></div>
+  </div>
+  <div class="tip mono" id="tip" aria-hidden="true"></div>
+</section>
+
+<main id="list" hidden aria-labelledby="workH">
+  <div class="lv">
+    <div><div class="w-top"><h1 class="w-h title" id="workH">Work</h1><p class="w-n mono" id="workN"></p></div>
+    <ol class="ls" id="ls"></ol></div>
+    <aside class="pv" aria-hidden="true"><div class="pv-box" id="pvBox"></div><p class="pv-cap mono" id="pvCap"></p></aside>
+  </div>
+</main>
+
+<main id="case" hidden></main>
+
+<nav class="mode lab" id="mode" aria-label="View"><i aria-hidden="true"></i><a href="#/" data-m="grid">Grid</a><a href="#/work" data-m="list">List</a></nav>
+
+<div class="ov" id="info" hidden role="dialog" aria-modal="true" aria-labelledby="infoH">
+  <div class="in-top"><h2 class="in-h title" id="infoH">Design, music &amp; the spaces between them</h2><button class="ov-x lab" type="button" id="ovX">Close ×</button></div>
+  <div class="in-g">
+    <div style="--i:0"><span class="in-k mono">About</span>
+      <p class="in-p">LASCU is Juan Lascurain, a designer and DJ from Venezuela, based in Madrid. He has 5+ years of experience and has worked with more than 50 brands. No design school. He learned by doing the work, one brief at a time.</p></div>
+    <div style="--i:1"><span class="in-k mono">Practice</span>
+      <dl class="in-dl mono"><dt>Design</dt><dd>Graphic design, visual identity, art direction, apparel graphics, flyers &amp; invitations</dd><dt>Music</dt><dd>DJ sets as LASCU</dd><dt>Based</dt><dd>Madrid</dd></dl></div>
+    <div class="in-ct" style="--i:2"><span class="in-k mono">Contact</span>
+      <a class="in-mail" href="mailto:juanlascuraincontact@gmail.com"><span class="u">juanlascuraincontact@gmail.com</span></a>
+      <p class="lab"><button type="button" class="copy mono" id="copy">Copy email</button><a class="in-tel" href="tel:+34722846297"><span class="u">+34 722 846 297</span></a></p></div>
+  </div>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-bar mono"><span class="lb-cap" id="lbCap"></span><button type="button" id="lbOne">Actual size</button><button type="button" id="lbX">Close</button></div>
+  <div class="lb-st" id="lbSt"><img alt="" id="lbImg"></div>
+</div>
+<p class="vh" aria-live="polite" id="live"></p>
+
+<script>
+document.body.classList.add('on-field');
+(() => {
+  // name: [width, height, available widths, transparent cut-out?]
+  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-nitm-d":[1663,603,[400,800,1400,1663],0],"summit-sun-front":[2898,2655,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"summit-range":[3840,3840,[400,800,1400,2400],0],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-shhhh-d":[1170,826,[400,800,1170],0],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-smile-d":[1164,770,[400,800,1164],0],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-file-art":[3629,2162,[400,800,1400,2400],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"reborn-tee-d":[1661,1405,[400,800,1400,1661],0],"reborn-tags":[3000,3000,[400,800,1400,2400],0],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"safeplace-art":[6000,6000,[400,800,1400,2400],0],"safeplace-art-d":[2520,2400,[400,800,1400,2520],0],"ecco-back":[2090,1668,[400,800,1400,2090],1],"ecco-front":[2091,1653,[400,800,1400,2091],1],"ecco-front-d":[460,264,[400,460],0],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"digital-jesus-d":[855,824,[400,855],0],"keagan":[1977,1694,[400,800,1400,1977],1],"looped":[2160,2700,[400,800,1400,2160],0],"looped-d":[1814,594,[400,800,1400,1814],0],"boiler-crew":[2160,3840,[400,800,1400,2160],0],"boiler-crew-d":[1728,1075,[400,800,1400,1728],0],"golden-circle":[2160,3840,[400,800,1400,2160],0],"golden-circle-d":[2074,999,[400,800,1400,2074],0],"cheres-carmona":[941,1672,[400,800,941],0]};
+
+  const LASCU = 'Design + DJ set as LASCU';
+  // Each project opens on its strongest application, then the artwork or a close detail, then further applications.
+  // Apparel years come from the source files' dates; flyer dates are printed on the flyers.
+  const P = [
+    { s: 'summit-studios', t: 'Summit Studios', d: 'Apparel', y: '2022', meta: ['Tee graphics', 'Design'], shots: [
+      ['summit-nitm', 'Not in the Mood, back'], ['summit-nitm-d', 'Not in the Mood, print'], ['summit-sun-front', 'Sunflower, front'],
+      ['summit-sun-back', 'Sunflower, back'], ['summit-range', 'The range'], ['summit-thankyou', 'Thank You, back'],
+      ['summit-cmyj', 'Based in Madrid, back'], ['summit-smile', 'Smile, mockup']] },
+    { s: 'boiler-crew', t: 'Boiler Crew', d: 'Flyer', y: '2026', meta: ['For Golden Essence', 'Velázquez 62, Madrid', '25 Sep 2026', LASCU], shots: [
+      ['boiler-crew', 'Flyer'], ['boiler-crew-d', 'Centre mark, close']] },
+    { s: 'soviet-angels', t: 'Soviet Angels', d: 'Apparel', y: '2021', meta: ['Apparel graphics', 'Design'], shots: [
+      ['soviet-shhhh', 'Tee, front'], ['soviet-shhhh-d', 'The print, at scale'], ['soviet-velour', 'Velour ringer tee'],
+      ['soviet-sweater', 'Sweater'], ['soviet-pressure', 'Artwork'], ['soviet-s0brazy', 'Graphic sheet']] },
+    { s: 'golden-circle', t: 'Golden Circle', d: 'Flyer', y: '2026', meta: ['Los Amantes, Madrid', '11 Oct 2026', LASCU], shots: [
+      ['golden-circle', 'Flyer'], ['golden-circle-d', 'Flag, close']] },
+    { s: 'sh-july-26', t: 'SH—July 26', d: 'Capsule', y: '2021', meta: ['For Summit', 'Capsule graphics', 'Design'], shots: [
+      ['july-smile', 'Just Smile, crewneck'], ['july-smile-d', 'Just Smile, print'], ['july-file', 'Classified, tee'],
+      ['july-file-art', 'Classified, artwork'], ['july-summ1t', 'Summ1t, crewneck'], ['july-summ1t-art', 'Summ1t, artwork']] },
+    { s: 'safeplace', t: 'Safeplace', d: 'Graphic', y: '2022', meta: ['Premade graphic', 'Design'], shots: [
+      ['safeplace-tee', 'On a tee, mockup'], ['safeplace-art', 'Artwork'], ['safeplace-art-d', 'Detail']] },
+    { s: 'looped', t: 'Looped', d: 'Flyer', y: '2026', meta: ['Bonded', '6 Nov 2026', LASCU], shots: [
+      ['looped', 'Flyer'], ['looped-d', 'Credits, close']] },
+    { s: 'reborn', t: 'Reborn', d: 'Apparel', y: '2022', meta: ['Tee and tags', 'Design'], shots: [
+      ['reborn-tee', 'Tee'], ['reborn-tee-d', 'Print, close'], ['reborn-tags', 'Tags']] },
+    { s: 'selected-graphics', t: 'Selected graphics', d: 'Apparel', y: '2021–24', meta: ['Apparel graphics', 'Design'], shots: [
+      ['digital-jesus', 'Digital Jesus, tee'], ['digital-jesus-d', 'Digital Jesus, print'], ['love-n-hate', 'Love N Hate, hoodie'], ['keagan', 'Graphic']] },
+    { s: 'cheres-carmona', t: 'Cheres Carmona', d: 'Invitation', y: '2026', meta: ['For Golden Essence', 'Velázquez 62, Madrid', '2 Oct 2026', 'Design'], shots: [
+      ['cheres-carmona', 'Invitation']] },
+    { s: 'ecco', t: 'Ecco', d: 'Concept', y: '2021', meta: ['Apparel concept', 'Design'], shots: [
+      ['ecco-front', 'Front'], ['ecco-front-d', 'Chest mark'], ['ecco-back', 'Back']] },
+  ];
+  P.forEach((p, k) => p.n = String(k + 1).padStart(2, '0'));
+  // opaque printed matter (posters, sheets) gets a paper shadow instead of a silhouette shadow
+  const SHEETS = new Set(['boiler-crew', 'golden-circle', 'cheres-carmona', 'looped', 'soviet-s0brazy', 'reborn-tags', 'safeplace-art']);
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = () => RM.matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const pad = n => String(n).padStart(2, '0');
+  const url = (n, w) => `img/${n}-${w}.webp`;
+  const srcset = n => M[n][2].map(w => `${url(n, w)} ${w}w`).join(', ');
+  const largest = n => n.endsWith('-d') ? url(n, M[n][2].at(-1)) : `img/m/${n}.webp`;
+  const kind = n => M[n][3] ? 'cut' : SHEETS.has(n) ? 'sheet' : '';
+  const idx = s => P.findIndex(p => p.s === s);
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  history.scrollRestoration = 'manual';
+  let rand = 7; const rnd = () => ((rand = (rand * 16807) % 2147483647) - 1) / 2147483646; // seeded: same layout every visit
+
+  // size a piece to fit its box without distortion, never more than `cap` css px per source px
+  function fitBox(n, bw, bh, room = 1, cap = .8) {
+    const [w, h] = M[n], s = Math.min(bw * room / w, bh * room / h, cap);
+    return [Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s))];
+  }
+  // .art[data-n] is sized from its box; the source is chosen only once the size is known
+  function fitAll(root) {
+    $$('.art[data-n]', root).forEach(a => {
+      const box = a.parentElement, bw = box.clientWidth, bh = box.clientHeight; if (!bw || !bh) return;
+      const n = a.dataset.n, [w, h] = fitBox(n, bw, bh, +(a.dataset.room || 1), 2);
+      a.style.width = w + 'px'; a.style.height = h + 'px';
+      const img = a.querySelector('img'); if (!img) return;
+      img.sizes = w + 'px';
+      if (!img.getAttribute('srcset')) { img.srcset = srcset(n); img.src = url(n, M[n][2][0]); }
+    });
+  }
+  const artHTML = (n, room = 1, eager = false) => `<span class="art ${kind(n)}" data-n="${n}" data-room="${room}"><img width="${M[n][0]}" height="${M[n][1]}" alt="" decoding="async"${eager ? '' : ' loading="lazy"'}></span>`;
+
+  // warm a project's first image as soon as someone shows intent (hover, focus, touch)
+  const warmed = new Set();
+  function warm(k, j = 0) {
+    const key = k + ':' + j; if (warmed.has(key) || !P[k] || !P[k].shots[j]) return; warmed.add(key);
+    const n = P[k].shots[j][0], im = new Image();
+    im.sizes = Math.round(Math.min(innerWidth * (innerWidth < 900 ? .9 : .6), 1400)) + 'px'; im.srcset = srcset(n);
+  }
+  ['pointerover', 'focusin', 'touchstart'].forEach(ev => document.addEventListener(ev, e => {
+    const a = e.target.closest && e.target.closest('a[href^="#/work/"]'); if (!a) return;
+    const m = a.getAttribute('href').match(/^#\/work\/([\w-]+)(?:\/(\d+))?/), k = m ? idx(m[1]) : -1;
+    if (k >= 0) warm(k, m[2] ? +m[2] - 1 : 0);
+  }, { capture: true, passive: true }));
+
+  /* ================= theme ================= */
+  const root = document.documentElement, themeBtn = $('#theme');
+  function paintTheme() {
+    const dark = root.dataset.theme === 'dark';
+    $('#themeT').textContent = dark ? 'Light' : 'Dark';
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  themeBtn.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('lascu-theme', root.dataset.theme); paintTheme(); });
+  paintTheme();
+
+  /* ================= field ================= */
+  const field = $('#field'), colsEl = $('#cols'), tip = $('#tip');
+  const items = [];
+  // only the transparent cut-outs float in the field, so everything in it reads as one family of objects
+  P.forEach((p, k) => p.shots.forEach(([n, c], j) => { if (M[n][3]) items.push({ n, c, k, j }); }));
+  let cols = [], off = 0, boost = 0, speed = 0, hot = null, drag = null, dragged = false, ranIntro = false, NZ = null, H0 = 0;
+  function nameZone() { const nr = $('.name').getBoundingClientRect(), pd = innerWidth < 900 ? 6 : 14; NZ = { l: nr.left - pd, r: nr.right + pd, t: nr.top - pd, b: nr.bottom + pd }; }
+
+  let builtW = 0;
+  function buildField() {
+    rand = 7; builtW = innerWidth;
+    const W = innerWidth, H = innerHeight, mob = W < 900; H0 = H;
+    const nc = W < 600 ? 3 : W < 900 ? 4 : 5;  // few enough columns that no piece repeats within one screen
+    const cw = W / nc, unit = mob ? cw * .78 : Math.min(cw * .62, 190);
+    // covers first (strongest in the middle columns, near the top), then everything else
+    const covers = P.map((p, k) => items.find(i => i.k === k)).filter(Boolean);
+    const rest = items.filter(i => !covers.includes(i)).map(i => [rnd(), i]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
+    const order = [...Array(nc).keys()].sort((a, b) => Math.abs(a - (nc - 1) / 2) - Math.abs(b - (nc - 1) / 2) || a - b);
+    const lists = Array.from({ length: nc }, () => []);
+    [...covers, ...rest].forEach((it, i) => lists[order[i % nc]].push(it));
+    colsEl.innerHTML = ''; cols = [];
+    // Every piece sits in exactly one column. All columns share one loop length, longer than the
+    // screen, so a piece and its next repeat can never be on screen together.
+    const geo = lists.map((list, c) => {
+      let y = (c % 2 ? unit * .55 : unit * .1) + (mob ? 64 : 70);
+      const g = list.map(it => {
+        const [w, h] = M[it.n], ar = w / h;
+        const tw = Math.min(unit * 1.18 * (.9 + rnd() * .2), cw * .92), th = tw / ar;
+        const t = { it, tw, th, x: c * cw + (cw - tw) / 2 + (rnd() - .5) * cw * (mob ? .08 : .16), y };
+        y += th + unit * (mob ? .28 : .32) + rnd() * unit * (mob ? .3 : .55);
+        return t;
+      });
+      return { g, end: y };
+    });
+    const tallest = Math.max(...geo.flatMap(c => c.g.map(t => t.th)));
+    const period = Math.max(...geo.map(c => c.end), H + tallest + unit * .6);
+    geo.forEach(({ g, end }) => {
+      const extra = g.length ? (period - end) / g.length : 0;   // spread the slack between pieces
+      g.forEach((t, i) => t.y += extra * i);
+      const el = document.createElement('div'); el.className = 'col'; let html = ''; const tiles = [];
+      for (let rep = 0; rep * period < period + H; rep++) g.forEach(({ it, tw, th, x, y }) => {
+        const [w, h] = M[it.n], p = P[it.k], copy = rep > 0, ty = y + rep * period;
+        tiles.push({ x, y: ty, w: tw, h: th, s: 0 });
+        html += `<a class="tile cut" href="#/work/${p.s}/${it.j + 1}" tabindex="-1" data-k="${it.k}" data-j="${it.j}"` +
+          ` data-c="${esc(p.t + ' — ' + it.c)}" style="left:${x.toFixed(1)}px;top:${ty.toFixed(1)}px;width:${tw.toFixed(1)}px;height:${th.toFixed(1)}px"` +
+          `${copy ? ' aria-hidden="true"' : ''}><img src="${url(it.n, 400)}" srcset="${url(it.n, 400)} 400w${M[it.n][2][1] ? `, ${url(it.n, M[it.n][2][1])} ${M[it.n][2][1]}w` : ''}" sizes="${Math.ceil(tw)}px" width="${w}" height="${h}" alt="${esc(p.t + ', ' + it.c)}" decoding="async"${copy ? ' loading="lazy"' : ''}></a>`;
+      });
+      el.innerHTML = html; colsEl.appendChild(el);
+      [...el.children].forEach((a, i) => tiles[i].el = a);
+      cols.push({ el, period, tiles });
+    });
+    nameZone();
+    colsEl.querySelectorAll('.tile').forEach(t => {
+      const r = t.getBoundingClientRect(), dx = r.left + r.width / 2 - W / 2, dy = r.top + r.height / 2 - H / 2;
+      t.style.setProperty('--d', (Math.min(1, Math.hypot(dx, dy) / Math.hypot(W / 2, H / 2)) * .55).toFixed(3) + 's');
+    });
+    paint();
+  }
+  function paint() {
+    const top = (innerWidth < 900 ? 52 : 56) + 24, bot = H0 - 96;
+    cols.forEach(c => {
+      const o = ((off % c.period) + c.period) % c.period;
+      c.el.style.transform = `translate3d(0,${(-o).toFixed(2)}px,0)`;
+      for (const t of c.tiles) {
+        const y = t.y - o;
+        // 2: behind the name, faded and not clickable; 1: under the header or the switch, not clickable
+        const s = y < NZ.b && y + t.h > NZ.t && t.x < NZ.r && t.x + t.w > NZ.l ? 2 : (y + t.h * .5 < top || y + t.h * .5 > bot) ? 1 : 0;
+        if (s !== t.s) { t.s = s; t.el.classList.toggle('under', s === 2); t.el.classList.toggle('off', s === 1); }
+      }
+    });
+  }
+
+  let last = 0, running = false;
+  function frame(t) {
+    if (!running) return;
+    const dt = Math.min(48, t - (last || t)); last = t;
+    const base = reduce() ? 0 : (innerWidth < 900 ? .016 : .02);           // px per ms
+    const target = hot ? base * .12 : base;
+    speed += (target - speed) * Math.min(1, dt / 500);
+    if (!drag) { off += speed * dt + boost * dt; boost *= Math.pow(.94, dt / 16.7); if (Math.abs(boost) < .001) boost = 0; }
+    paint(); requestAnimationFrame(frame);
+  }
+  function startField() { if (running) return; running = true; last = 0; requestAnimationFrame(frame); }
+  function stopField() { running = false; }
+
+  field.addEventListener('wheel', e => { e.preventDefault(); if (reduce()) { off += e.deltaY; paint(); } else boost += (e.deltaY + e.deltaX) * .0016; }, { passive: false });
+  field.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    drag = { y: e.clientY, o: off, t: performance.now(), v: 0, py: e.clientY }; dragged = false;
+  });
+  addEventListener('pointermove', e => {
+    if (drag) {
+      const dy = e.clientY - drag.y;
+      if (Math.abs(dy) > 8) dragged = true;
+      if (dragged) {
+        off = drag.o - dy; paint();
+        const now = performance.now(); drag.v = (drag.py - e.clientY) / Math.max(1, now - drag.t); drag.t = now; drag.py = e.clientY;
+      }
+    }
+    if (fine && !field.hidden) {
+      const t = e.target.closest && e.target.closest('.tile');
+      if (t !== hot) {
+        if (hot) hot.classList.remove('hot');
+        hot = t && !drag ? t : null;
+        if (hot) { hot.classList.add('hot'); tip.textContent = hot.dataset.c; }
+        field.classList.toggle('hover', !!hot); tip.classList.toggle('on', !!hot);
+      }
+      if (hot) {
+        const w = tip.offsetWidth, x = Math.min(e.clientX + 16, innerWidth - w - 8);
+        tip.style.transform = `translate(${x}px, ${e.clientY + 18}px)`;
+      }
+    }
+  });
+  addEventListener('pointerup', () => { if (drag && dragged && !reduce()) boost = drag.v * .9; drag = null; });
+  addEventListener('pointercancel', () => { drag = null; });
+  // a tap or click opens the piece directly; a drag only moves the field
+  field.addEventListener('click', e => {
+    const t = e.target.closest('.tile'); if (!t) return;
+    e.preventDefault();
+    if (dragged) return;
+    pendingFrom = t.querySelector('img').getBoundingClientRect();
+    go(t.getAttribute('href'));
+  });
+  field.addEventListener('pointerleave', () => { if (hot) { hot.classList.remove('hot'); hot = null; field.classList.remove('hover'); tip.classList.remove('on'); } });
+
+  function intro() {
+    if (ranIntro) return; ranIntro = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => field.classList.add('ready')));
+    setTimeout(() => field.classList.add('live'), 1300);
+    if (!reduce()) { field.classList.add('intro'); setTimeout(() => field.classList.remove('intro'), 1200); }
+  }
+
+  /* ================= list ================= */
+  const listV = $('#list'), ls = $('#ls'), pvBox = $('#pvBox'), pvCap = $('#pvCap');
+  $('#workN').textContent = `${P.length} projects · apparel, flyers, identity · 2021\u2060–\u20602026`;   // the years never split across lines
+  ls.innerHTML = P.map((p, k) => `<li><a class="row" href="#/work/${p.s}" data-k="${k}">` +
+    `<span class="r-n mono">${p.n}</span><span class="r-t title">${esc(p.t)}</span><span class="r-d mono">${p.d}</span><span class="r-y mono">${p.y}</span><span class="r-c mono">${p.shots.length}&thinsp;img</span></a></li>`).join('');
+  const rows = $$('.row', ls);
+  let sel = 0;
+  // the incoming cover replaces the current one only once it is decoded; the latest choice wins
+  let pvTok = 0, pvK = -1;
+  function preview(k, force) {
+    rows.forEach((r, i) => r.classList.toggle('on', i === k));
+    if (k === pvK && !force) return; pvK = k;
+    if (!pvBox.clientWidth) return;
+    const p = P[k], n = p.shots[0][0], tok = ++pvTok;
+    const wrap = document.createElement('div'); wrap.innerHTML = artHTML(n, M[n][3] ? .9 : .82, true);
+    const a = wrap.firstChild; a.style.visibility = 'hidden'; a.classList.add('old');
+    pvBox.appendChild(a); fitAll(pvBox);
+    const img = a.querySelector('img');
+    const done = () => {
+      if (tok !== pvTok) { a.remove(); return; }
+      a.style.visibility = ''; requestAnimationFrame(() => a.classList.remove('old'));
+      $$('.art', pvBox).forEach(o => { if (o !== a) { o.classList.add('old'); setTimeout(() => o.remove(), 260); } });
+      pvCap.innerHTML = `<b>${esc(p.t)}</b><span>${esc(p.shots[0][1])} · ${p.shots.length} img</span>`;
+    };
+    (img.decode ? img.decode() : Promise.resolve()).then(done, done);
+  }
+  rows.forEach((r, k) => {
+    if (fine) r.addEventListener('pointerenter', () => { sel = k; preview(k); });
+    r.addEventListener('focus', () => { sel = k; preview(k); });
+    r.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
+      e.preventDefault(); rows[(k + d + P.length) % P.length].focus();
+    });
+  });
+
+  /* ================= case ================= */
+  const view = { field, list: listV, case: $('#case') };
+  let cs = null, pendingFrom = null;
+  function fit(n) {
+    const st = $('.stage', view.case), mob = innerWidth < 900;
+    const room = M[n][3] ? (mob ? .94 : .86) : 1;                 // garments get air around the silhouette
+    return fitBox(n, st.clientWidth, st.clientHeight - (mob ? 26 : 0), room);
+  }
+  function makeLayer(n, c, j, lo) {
+    const p = P[cs.k], [w, h] = fit(n), el = document.createElement('div');
+    el.className = `layer ${kind(n)}`; el.dataset.n = n;
+    el.style.width = w + 'px'; el.style.height = h + 'px';
+    const im = new Image(); im.alt = `${p.t}, ${c}`; im.width = M[n][0]; im.height = M[n][1]; im.decoding = 'async';
+    if (lo) im.src = url(n, 400);
+    else { im.fetchPriority = 'high'; im.sizes = w + 'px'; im.srcset = srcset(n); im.src = url(n, M[n][2][Math.min(2, M[n][2].length - 1)]); }
+    el.appendChild(im);
+    el.insertAdjacentHTML('beforeend', `<div class="vcap mono" aria-hidden="true">${esc(c)} <span>${pad(j + 1)}/${pad(p.shots.length)}</span></div>`);
+    return el;
+  }
+  const decoded = el => { const im = el.querySelector('img'); return im.decode ? im.decode() : new Promise((res, rej) => { im.onload = res; im.onerror = rej; }); };
+  function missLayer(n, c) {
+    const [w, h] = fit(n), el = document.createElement('div');
+    el.className = 'layer miss mono'; el.style.width = w + 'px'; el.style.height = h + 'px';
+    el.innerHTML = `<span>${esc(c)}<br>Image unavailable</span>`; return el;
+  }
+  function renderCase(k, j, from) {
+    const p = P[k], nx = P[(k + 1) % P.length];
+    view.case.innerHTML =
+      `<div class="cs-top"><h1 class="cs-t title">${esc(p.t)}</h1><div class="cs-m mono"><span>${p.n}</span><span>${p.d}</span><span>${p.y}</span>${p.meta.map(m => `<span>${esc(m)}</span>`).join('')}</div></div>` +
+      `<figure class="stage" aria-label="Image viewer"><button type="button" class="zoom" aria-label="Enlarge image"></button><span class="busy" aria-hidden="true"></span></figure>` +
+      `<div class="strip" role="group" aria-label="Images in ${esc(p.t)}">${p.shots.map(([n, c], i) => `<button type="button" class="th" data-j="${i}" aria-label="Image ${i + 1}: ${esc(c)}">${artHTML(n, .92)}</button>`).join('')}</div>` +
+      `<div class="cs-bot lab"><a href="#/work"><span class="mono">Back to</span><span><span class="u">← Index</span></span></a>` +
+        `<div class="cs-n"><span class="mono lbl">Image</span><button type="button" data-step="-1" aria-label="Previous image">←</button><span class="cnt mono" id="csCnt"></span><button type="button" data-step="1" aria-label="Next image">→</button></div>` +
+        `<a href="#/work/${nx.s}" aria-label="Next project: ${esc(nx.t)}"><span class="mono">Next project</span><span><span class="u">Next<span class="nx-t">: ${esc(nx.t)}</span></span> →</span></a></div>`;
+    document.title = `${p.t} — LASCU`;
+    cs = { k, j: -1, tok: 0, shown: null };
+    fitAll($('.strip', view.case));
+    show(j, { first: true, from });
+  }
+  // The gallery. The current image stays on stage until the incoming one is decoded; the most recent choice wins.
+  function show(j, { first = false, from = null } = {}) {
+    const p = P[cs.k]; j = Math.max(0, Math.min(p.shots.length - 1, j));
+    if (j === cs.j && !first) return;
+    const dir = cs.j < 0 ? 1 : Math.sign(j - cs.j) || 1, tok = ++cs.tok, [n, c] = p.shots[j];
+    cs.j = j;
+    // immediate feedback on the controls, before any pixels arrive
+    const ths = $$('.th', view.case);
+    ths.forEach((b, i) => { b.setAttribute('aria-current', i === j); b.classList.toggle('loading', i === j); });
+    const on = ths[j]; if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    $('#csCnt').textContent = `${pad(j + 1)} / ${pad(p.shots.length)}`;
+    $('[data-step="-1"]', view.case).disabled = j === 0;
+    $('[data-step="1"]', view.case).disabled = j === p.shots.length - 1;
+    history.replaceState(history.state, '', `#/work/${p.s}/${j + 1}`);
+
+    const stage = $('.stage', view.case), zoom = $('.zoom', stage), hi = makeLayer(n, c, j, false);
+    const waitT = setTimeout(() => { if (tok === cs.tok) stage.classList.add('wait'); }, 160);
+    const settle = () => { clearTimeout(waitT); if (tok === cs.tok) { stage.classList.remove('wait'); on && on.classList.remove('loading'); } };
+    const put = (el, animate) => {
+      const olds = $$('.layer', zoom);
+      el.style.setProperty('--dir', dir);
+      if (animate && !reduce()) {
+        el.classList.add('enter'); zoom.appendChild(el); void el.offsetWidth; el.classList.remove('enter');
+        olds.forEach(o => { o.style.setProperty('--dir', dir); o.classList.add('leave'); setTimeout(() => o.remove(), 220); });
+      } else { zoom.appendChild(el); olds.forEach(o => o.remove()); }
+      $('#live').textContent = `${c}, image ${j + 1} of ${p.shots.length}`; cs.shown = j;
+    };
+    let lo = null;
+    if (first) {
+      // first image: the small version at full size at once (usually cached from the field), sharpened in place
+      lo = makeLayer(n, c, j, true); put(lo, false);
+      if (from) flyFrom(lo, from);
+    } else {
+      // slow network: after a beat, hand over to the small version if it is ready, then sharpen in place
+      setTimeout(() => {
+        if (tok !== cs.tok || hi.isConnected) return;
+        const l = makeLayer(n, c, j, true);
+        decoded(l).then(() => { if (tok === cs.tok && !hi.isConnected) { lo = l; put(l, true); } }, () => {});
+      }, 450);
+    }
+    decoded(hi).then(() => {
+      if (tok !== cs.tok) return;
+      settle();
+      if (lo && lo.isConnected) {
+        hi.style.opacity = '0'; zoom.appendChild(hi);
+        requestAnimationFrame(() => { hi.style.transition = 'opacity .2s'; hi.style.opacity = ''; setTimeout(() => lo.remove(), 220); });
+      } else put(hi, !first);
+      warmAround(j);
+    }, () => {
+      if (tok !== cs.tok) return;
+      settle();
+      if (lo && lo.isConnected) return;            // the small version stays up
+      put(missLayer(n, c), !first);
+    });
+  }
+  function warmAround(j) {
+    const p = P[cs.k];
+    [j + 1, j - 1].forEach(i => { const s = p.shots[i]; if (!s) return; const [w] = fit(s[0]), im = new Image(); im.fetchPriority = 'low'; im.sizes = w + 'px'; im.srcset = srcset(s[0]); });
+  }
+  // a hand-off from the field or the list: the piece travels from where it was into the stage
+  function flyFrom(el, r) {
+    if (reduce() || !r || !r.width) return;
+    requestAnimationFrame(() => {
+      const t = el.getBoundingClientRect(); if (!t.width) return;
+      el.animate([{ transform: `translate(${r.left + r.width / 2 - (t.left + t.width / 2)}px, ${r.top + r.height / 2 - (t.top + t.height / 2)}px) scale(${r.width / t.width})` }, { transform: 'none' }],
+        { duration: 520, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    });
+  }
+  view.case.addEventListener('click', e => {
+    const b = e.target.closest('.th'); if (b) return show(+b.dataset.j);
+    const s = e.target.closest('[data-step]'); if (s) return show(cs.j + +s.dataset.step);
+    if (e.target.closest('.zoom') && !swiped) openLb();
+  });
+  // swipe between images on touch screens
+  let sw = null, swiped = false;
+  view.case.addEventListener('pointerdown', e => { swiped = false; if (e.pointerType !== 'mouse' && e.target.closest('.stage')) sw = { x: e.clientX, y: e.clientY }; });
+  view.case.addEventListener('pointerup', e => {
+    if (!sw) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y; sw = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = true; show(cs.j + (dx < 0 ? 1 : -1)); }
+  });
+  view.case.addEventListener('pointercancel', () => { sw = null; });
+
+  /* ================= info, lightbox ================= */
+  const ov = $('#info');
+  $('#ovX').addEventListener('click', closeInfo);
+  function closeInfo() { if (history.state && history.state.from != null) history.back(); else go('#/'); }
+  $('#copy').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText('juanlascuraincontact@gmail.com'); b.textContent = 'Copied'; }
+    catch (err) { b.textContent = 'Select the address above'; }
+    b.classList.add('done'); setTimeout(() => { b.textContent = 'Copy email'; b.classList.remove('done'); }, 1600);
+  });
+
+  const lb = $('#lb'), lbImg = $('#lbImg'), lbSt = $('#lbSt'), lbOne = $('#lbOne');
+  function openLb() {
+    const [n, c] = P[cs.k].shots[cs.shown != null ? cs.shown : cs.j];
+    lb.classList.remove('one'); lbOne.textContent = 'Actual size';
+    lbImg.style.width = lbImg.style.height = ''; lbImg.removeAttribute('src');
+    lbImg.width = M[n][0]; lbImg.height = M[n][1]; lbImg.alt = `${P[cs.k].t}, ${c}`; lbImg.src = largest(n);
+    $('#lbCap').textContent = `${P[cs.k].t} — ${c}`;
+    lb.hidden = false; lb.classList.add('open'); $('#lbX').focus();
+  }
+  function closeLb() { lb.hidden = true; const z = $('.zoom', view.case); if (z) z.focus({ preventScroll: true }); }
+  function toggleOne(e) {
+    const one = lb.classList.toggle('one'); lbOne.textContent = one ? 'Fit' : 'Actual size';
+    if (one) {
+      lbImg.style.width = (lbImg.naturalWidth / (devicePixelRatio || 1)) + 'px'; lbImg.style.height = 'auto';
+      const r = e && e.clientX != null ? [e.clientX / innerWidth, e.clientY / innerHeight] : [.5, .5];
+      requestAnimationFrame(() => { lbSt.scrollLeft = (lbSt.scrollWidth - lbSt.clientWidth) * r[0]; lbSt.scrollTop = (lbSt.scrollHeight - lbSt.clientHeight) * r[1]; });
+    } else lbImg.style.width = lbImg.style.height = '';
+  }
+  lbImg.addEventListener('click', toggleOne); lbOne.addEventListener('click', () => toggleOne()); $('#lbX').addEventListener('click', closeLb);
+
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!lb.hidden) {
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'Tab') { const f = [lbOne, $('#lbX')]; const i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + 2) % 2].focus(); }
+      return;
+    }
+    if (!ov.hidden) { if (e.key === 'Escape') closeInfo(); return; }
+    if (!view.case.hidden && cs) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(cs.j + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(cs.j - 1); }
+      if (e.key === 'Escape') go('#/work');
+    }
+  });
+
+  /* ================= routing: shareable URLs, back returns to the same place ================= */
+  let shown = null, lastHash = null;
+  const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]) : Promise.resolve();
+  function go(h) { remember(); location.hash = h; }
+  function remember() { history.replaceState({ ...(history.state || {}), y: scrollY, sel }, ''); }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#/"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (a.classList.contains('row')) {
+      sel = +a.dataset.k;
+      const r = [a.querySelector('.art img'), pvBox.querySelector('.art:last-child img')].map(i => i && i.getBoundingClientRect()).find(r => r && r.width > 0);
+      pendingFrom = r || null;
+    }
+    if (a.closest('.mode')) $('#mode').style.setProperty('--i', a.dataset.m === 'list' ? 1 : 0);   // the switch answers at once
+    remember();
+  }, true);
+
+  function route() {
+    if (!lb.hidden) closeLb();
+    const h = location.hash || '#/';
+    if (!history.state || !('from' in history.state)) history.replaceState({ ...(history.state || {}), from: lastHash }, '');
+    lastHash = h;
+    const st = history.state || {};
+    const m = h.match(/^#\/work\/([\w-]+)(?:\/(\d+))?/);
+    const k = m ? idx(m[1]) : -1;
+    let name = k >= 0 ? 'case' : h === '#/work' ? 'list' : h === '#/info' ? 'info' : 'field';
+    const from = pendingFrom; pendingFrom = null;
+    const mode = $('#mode');
+
+    // info is a solid page over whatever was showing
+    ov.hidden = name !== 'info';
+    if (name === 'info') {
+      ov.classList.remove('open'); void ov.offsetWidth; ov.classList.add('open'); ov.scrollTop = 0; document.title = 'Info / Contact — LASCU';
+      setTimeout(() => $('#ovX').focus({ preventScroll: true, focusVisible: false }), 30);
+      navCurrent('info'); mode.hidden = true;
+      if (shown) return;            // keep whatever is underneath exactly as it was
+      name = 'field';               // opened directly: the work drifts behind
+    }
+
+    const prev = shown;
+    if (name !== prev || name === 'case') {
+      const leavingField = prev === 'field' && name === 'case' && from && !reduce();
+      Object.entries(view).forEach(([n, v]) => {
+        if (n === name) { v.hidden = false; v.classList.remove('leave'); }
+        else if (n === 'field' && leavingField) { v.classList.add('leave'); setTimeout(() => { if (shown !== 'field') { v.hidden = true; v.classList.remove('leave'); } }, 340); }
+        else v.hidden = true;
+      });
+      document.body.classList.toggle('on-field', name === 'field');
+      if (name === 'field') { if (innerWidth !== builtW) buildField(); else nameZone(); startField(); Promise.all([fontsReady, gateDone]).then(intro); }
+      else if (!leavingField) stopField(); else setTimeout(stopField, 340);
+      if (name === 'case') {
+        const j = m[2] ? +m[2] - 1 : 0;
+        if (!cs || cs.k !== k || prev !== 'case') {
+          renderCase(k, j, from);
+          view.case.classList.remove('case-in'); void view.case.offsetWidth; view.case.classList.add('case-in');
+        } else show(j);
+      } else cs = null;
+      if (name === 'list') {
+        fitAll(listV);
+        if (typeof st.sel === 'number') sel = st.sel;
+        preview(sel, true);
+        scrollTo(0, st.y || 0);
+        if (prev === 'case' && typeof st.sel === 'number' && rows[st.sel]) rows[st.sel].focus({ preventScroll: true });
+      } else if (name !== 'case') scrollTo(0, 0);
+      if (name !== 'case' && ov.hidden) document.title = name === 'list' ? 'Work — LASCU' : 'LASCU — Juan Lascurain';
+    }
+    shown = name;
+    if (!ov.hidden) return;
+    mode.hidden = !(name === 'field' || name === 'list');
+    mode.style.setProperty('--i', name === 'list' ? 1 : 0);
+    $$('a', mode).forEach(a => { if (a.dataset.m === (name === 'list' ? 'list' : 'grid')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    navCurrent(name === 'list' || name === 'case' ? 'work' : '');
+    shown = name;
+  }
+  function navCurrent(cur) { $$('[data-nav]').forEach(a => a.dataset.nav === cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); }
+  addEventListener('hashchange', route);
+  let rz;
+  addEventListener('resize', () => {
+    clearTimeout(rz);
+    rz = setTimeout(() => {
+      if (!field.hidden) { if (innerWidth !== builtW) { buildField(); field.classList.add('ready', 'live'); } else { H0 = innerHeight; nameZone(); } } // height-only changes (phone URL bar) keep the layout
+      fitAll(document);
+      if (cs) $$('.layer', view.case).forEach(l => { if (!l.dataset.n) return; const [w, h] = fit(l.dataset.n); l.style.width = w + 'px'; l.style.height = h + 'px';
+        const im = l.querySelector('img'); if (im && im.srcset) im.sizes = w + 'px'; });
+      if (!listV.hidden) preview(sel, true);
+    }, 120);
+  });
+  if (document.fonts) document.fonts.ready.then(() => { if (!field.hidden) nameZone(); fitAll(document); });
+
+  /* ================= entry screen ================= */
+  // A source canvas holds the picture: the symbol spinning in steps, LASCU switching on line by line as the
+  // real loading (fonts and the first screen of the field) climbs, and the counter or ENTER SITE drawn where
+  // the invisible page text sits. A WebGL pass then plays it back like a worn tape on an old screen.
+  const gateEl = $('#gate'), gateOn = !root.classList.contains('no-gate');
+  let gateResolve; const gateDone = gateOn ? new Promise(r => gateResolve = r) : Promise.resolve();
+  const GATE_FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform sampler2D u_tx; uniform vec2 u_res; uniform float u_t, u_stat, u_roll, u_d, u_m, u_fl;
+varying vec2 v_uv;
+float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }
+vec3 pick(vec2 p) { return (p.x < 0. || p.x > 1.) ? vec3(0.) : texture2D(u_tx, p).rgb; }
+void main() {
+  vec2 uv = v_uv;
+  uv.y = fract(uv.y + u_roll);                                              // vertical hold slipping
+  uv.x += (vnoise(vec2(uv.y * 24., u_t * 38.)) - .5) * .003 * u_m;           // tape wobble, row by row
+  float tear = smoothstep(.055, 0., uv.y) * u_m;                            // head-switching tear at the bottom
+  uv.x += tear * (vnoise(vec2(uv.y * 150., u_t * 12.)) - .5) * .1;
+  vec3 c = pick(uv), gh = vec3(0.);
+  for (int i = 0; i < 5; i++) {                                             // colour ghosting, each channel its own way
+    float k = float(i) - 3.;
+    gh += vec3(pick(uv + vec2(k * .0011, 0.)).r, pick(uv + vec2((k + 2.) * .0026, 0.)).g, pick(uv + vec2((k - 3.) * .0017, 0.)).b);
+  }
+  c = (c + gh * .11) * .8;
+  c = mix(c, c.gbr, tear * .9);
+  c += (hash(floor(gl_FragCoord.xy / u_d) + floor(u_t * 60.) * vec2(17.3, 41.9)) - .32) * u_stat * .38;   // static
+  float py = .5 + .5 * sin(gl_FragCoord.y / u_d * 2.0944), px = .5 + .5 * sin(gl_FragCoord.x / u_d * 2.0944);
+  c *= mix(.6, 1.1, py) * mix(.9, 1.04, px);                                // phosphor grid, 3 px pitch
+  c *= 1. + .08 * u_m * smoothstep(.86, 1., .5 + .5 * sin((v_uv.y + u_t * .11) * 6.2832));     // rolling band
+  vec2 q = v_uv - .5;
+  c *= (1.34 - dot(q, q) * .7) * u_fl;
+  gl_FragColor = vec4(c, 1.);
+}`;
+  function runGate() {
+    if (!gateOn) { gateEl.remove(); return; }
+    const cv = $('#gateCv'), src = document.createElement('canvas'), sx = src.getContext('2d'), still = reduce();
+    const others = [...document.body.children].filter(e => e !== gateEl); others.forEach(e => e.inert = true);
+    const pctEl = $('#gPct'), loadEl = $('#gLoad'), enterBtn = $('#gEnter');
+
+    // WebGL pass, or the plain picture with CSS scanlines where WebGL is missing
+    let gl = null, U = {}, tex;
+    try { gl = cv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: false }); } catch (e) {}
+    if (gl) {
+      const sh = (type, code) => { const o = gl.createShader(type); gl.shaderSource(o, code); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+      const vs = sh(gl.VERTEX_SHADER, 'attribute vec2 a; varying vec2 v_uv; void main() { v_uv = a * .5 + .5; gl_Position = vec4(a, 0., 1.); }'), fs = sh(gl.FRAGMENT_SHADER, GATE_FS);
+      const pr = gl.createProgram();
+      if (vs && fs) { gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr); }
+      if (!vs || !fs || !gl.getProgramParameter(pr, gl.LINK_STATUS)) gl = null;
+      else {
+        gl.useProgram(pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+        ['u_tx', 'u_res', 'u_t', 'u_stat', 'u_roll', 'u_d', 'u_m', 'u_fl'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+        tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+      }
+    }
+    const out = gl ? null : cv.getContext('2d');
+    if (!gl) gateEl.classList.add('flat');
+
+    // what has to arrive before the site is ready: the fonts and the first screen of the field
+    const imgs = [...colsEl.querySelectorAll('.tile img:not([loading])')];
+    let got = 0; const total = imgs.length + 1, tick = () => got++;
+    imgs.forEach(i => i.complete ? tick() : (i.addEventListener('load', tick, { once: true }), i.addEventListener('error', tick, { once: true })));
+
+    let D, W, H, word, tw = 0, ox = 0, oy = 0, rows = [], lit = 0, fs = 100, sym = { x: 0, y: 0, r: 10 }, setUp = false;
+    function setup() {
+      D = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
+      for (const c of [cv, src]) { c.width = Math.round(W * D); c.height = Math.round(H * D); }
+      if (gl) gl.viewport(0, 0, cv.width, cv.height);
+      // LASCU at the same size and place as the name on the field, so the entry hands over to it
+      const mk = $('.mark'), r = mk.getBoundingClientRect(); fs = parseFloat(getComputedStyle(mk).fontSize);
+      const cx = r.width ? r.left + r.width / 2 : W / 2, cy = r.width ? r.top + r.height / 2 : H / 2 - fs * .2;
+      const prep = x => { x.font = `800 ${fs * D}px Archivo, system-ui, sans-serif`; try { x.fontStretch = 'semi-condensed'; } catch (e) {} if ('letterSpacing' in x) x.letterSpacing = `${-.035 * fs * D}px`; return x; };
+      const mt = prep(document.createElement('canvas').getContext('2d')).measureText('LASCU');
+      const asc = mt.actualBoundingBoxAscent, pad = 6 * D, th = Math.ceil(asc + mt.actualBoundingBoxDescent + pad * 2);
+      tw = Math.ceil(mt.width + pad * 2);
+      word = document.createElement('canvas'); word.width = tw; word.height = th;
+      const wx = prep(word.getContext('2d')); wx.fillStyle = '#f4f4ef'; wx.fillText('LASCU', pad, pad + asc);
+      ox = Math.round(cx * D - tw / 2); oy = Math.round(cy * D - th / 2);
+      const pitch = Math.max(3, Math.round(fs / 30)) * D; lit = Math.max(1, Math.round(pitch * .7));
+      if (rows.length !== Math.ceil(th / pitch)) rows = Array.from({ length: Math.ceil(th / pitch) }, (_, i) => ({ y: i * pitch, t: Math.random() * .97, b: .82 + Math.random() * .18 }));
+      else rows.forEach((r, i) => r.y = i * pitch);
+      sym = { x: cx * D, y: oy - fs * D * .26, r: Math.max(9, fs * .13) * D };
+      setUp = true;
+    }
+    const fontsIn = document.fonts ? Promise.race([Promise.all([document.fonts.load('800 100px Archivo'), document.fonts.load('28px VT323')]), new Promise(r => setTimeout(r, 3000))]) : Promise.resolve();
+    fontsIn.then(() => { tick(); setup(); });
+    addEventListener('resize', () => { if (setUp && gateEl.isConnected) setup(); });
+
+    let hover = false;
+    enterBtn.addEventListener('pointerenter', () => hover = true); enterBtn.addEventListener('pointerleave', () => hover = false);
+    enterBtn.addEventListener('focus', () => hover = enterBtn.matches(':focus-visible')); enterBtn.addEventListener('blur', () => hover = false);
+
+    // the symbol: a record, its label half printed; it turns in steps while loading and rests upright when ready
+    function drawSym(ang) {
+      const { x, y, r } = sym;
+      sx.save(); sx.translate(x, y); sx.rotate(ang); sx.fillStyle = sx.strokeStyle = '#f4f4ef';
+      sx.lineWidth = r * .25; sx.beginPath(); sx.arc(0, 0, r * .875, 0, Math.PI * 2); sx.stroke();
+      sx.beginPath(); sx.arc(0, 0, r * .45, Math.PI, 0); sx.closePath(); sx.fill();
+      sx.restore();
+    }
+    // the counter and ENTER SITE are drawn exactly where the real (invisible) text sits
+    function drawText(el, txt, line, inv) {
+      const r = el.getBoundingClientRect(); if (!r.width) return;
+      sx.save(); sx.font = `400 ${28 * D}px VT323, ${getComputedStyle(root).getPropertyValue('--mono')}`;
+      if ('letterSpacing' in sx) sx.letterSpacing = `${.08 * 28 * D}px`;
+      sx.textBaseline = 'middle'; sx.textAlign = 'center';
+      const cx = (r.left + r.width / 2) * D, cy = (r.top + r.height / 2) * D;
+      if (inv) { sx.fillStyle = '#f4f4ef'; sx.fillRect(r.left * D, r.top * D, r.width * D, r.height * D); }
+      sx.fillStyle = inv ? '#000' : '#f4f4ef'; sx.fillText(txt, cx + .04 * 28 * D, cy + D);
+      if (line && !inv) sx.fillRect(r.left * D, (r.bottom - 2) * D, r.width * D, 3 * D);
+      sx.restore();
+    }
+
+    let p = 0, shown = 0, nextStep = 0, pct = -1, ready = false, leaving = false, last = 0, lastDraw = 0, frozen = 0;
+    let roll = 0, stat = still ? .12 : 1, fl = 1, glitch = 0, gy0 = 0, gy1 = 0, gdx = 0, nextGlitch = 0, readyAt = 0;
+    const t0 = performance.now();
+    function paint(now) {
+      sx.globalAlpha = 1; sx.fillStyle = '#000'; sx.fillRect(0, 0, src.width, src.height);
+      if (!still && now > nextGlitch) { glitch = 2 + (Math.random() * 3 | 0); gy0 = Math.random() * rows.length * .8; gy1 = gy0 + 2 + Math.random() * 6; gdx = (Math.random() - .5) * 30 * D; nextGlitch = now + (ready ? 1600 + Math.random() * 2800 : 380 + Math.random() * 900); }
+      rows.forEach((r, i) => {
+        if (r.t > shown) return;
+        const age = shown - r.t; let jx = 0, a = r.b;
+        if (!still) { if (age < .04) { jx = (Math.random() - .5) * 40 * D * (1 - age / .04); a *= .4 + age * 15; } if (glitch && i >= gy0 && i <= gy1) jx += gdx; }
+        sx.globalAlpha = Math.min(1, a); sx.drawImage(word, 0, r.y, tw, lit, ox + jx, oy + r.y, tw, lit);
+      });
+      sx.globalAlpha = 1;
+      if (glitch) glitch--;
+      drawSym(ready || still ? 0 : Math.floor(now / 120) * Math.PI / 4);
+      if (!ready) drawText(loadEl, `LOADING ${String(pct).padStart(3, '0')}%`, false, false);
+      else if (now - readyAt > 160 || still) drawText(enterBtn, 'ENTER SITE', true, hover);
+    }
+    function render(now) {
+      if (gl) {
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
+        gl.uniform1i(U.u_tx, 0); gl.uniform2f(U.u_res, cv.width, cv.height); gl.uniform1f(U.u_t, (now % 100000) / 1000);
+        gl.uniform1f(U.u_stat, stat); gl.uniform1f(U.u_roll, roll); gl.uniform1f(U.u_d, D); gl.uniform1f(U.u_m, still ? 0 : 1); gl.uniform1f(U.u_fl, fl);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      } else { out.drawImage(src, 0, 0); }
+    }
+    function loop(now) {
+      if (!gateEl.isConnected) return;
+      const dt = Math.min(64, now - (last || now)); last = now;
+      // a long, honest count: never faster than ~7 s, never stuck: after 12 s the site opens regardless
+      const target = now - t0 > 12000 ? 1 : got / total;
+      p = Math.max(p, Math.min(target, (now - t0) / (still ? 900 : 6800)));   // by the clock, so a slow device is not slower
+      // the counter and the name advance in stutters, holding and then jumping
+      if (still || p >= 1 || now >= nextStep) { shown = p; nextStep = now + 60 + Math.random() * (Math.random() < .22 ? 560 : 200); }
+      const n = Math.floor(shown * 100);
+      if (n !== pct) { pct = n; pctEl.textContent = String(n).padStart(3, '0'); loadEl.setAttribute('aria-valuenow', n); }
+      if (!still) {
+        if (!ready && now > frozen && Math.random() < dt / 1900) frozen = now + 80 + Math.random() * 220;        // a dropped stretch of frames
+        if (Math.random() < dt / (ready ? 7000 : 2300)) roll = (.012 + Math.random() * .05) * (Math.random() < .5 ? -1 : 1);   // the picture slips
+        roll *= Math.pow(.82, dt / 16.7); if (Math.abs(roll) < .0005) roll = 0;
+        fl = leaving ? fl : .93 + Math.random() * .07;
+      }
+      stat += ((leaving ? 1 : ready ? (still ? 0 : .05) : still ? .12 : 1 - shown * .35) - stat) * Math.min(1, dt / (ready && !leaving ? 140 : 60));
+      if (setUp && (now > frozen || leaving) && now - lastDraw > (still ? 0 : 38)) { lastDraw = now; paint(now); }
+      if (setUp) render(now);
+      if (shown >= 1 && !ready) {
+        ready = true; readyAt = now; loadEl.hidden = true; enterBtn.hidden = false;
+        enterBtn.focus({ preventScroll: true, focusVisible: false });
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+    function enter() {
+      if (!ready || leaving) return; leaving = true;
+      others.forEach(e => e.inert = false);
+      gateEl.classList.add('off');
+      setTimeout(gateResolve, still ? 0 : 380);       // the name on the field takes over as the screen switches off
+      setTimeout(() => gateEl.remove(), still ? 0 : 760);
+    }
+    enterBtn.addEventListener('click', enter);
+    gateEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); } });
+  }
+
+  /* ================= start ================= */
+  buildField();
+  runGate();
+  route();
+  if (shown !== 'field') { field.classList.add('ready', 'live'); ranIntro = true; }
+})();
+</script>
+
+</body></html>
