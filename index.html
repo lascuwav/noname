@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LASCU — Juan Lascurain</title>
-<meta name="claude:search" content="A designer and DJ's portfolio site. A VHS-style entry screen opens onto a CRT screen (light or dark) where apparel graphics, flyers and artwork, cut out from their backgrounds, drift behind the name LASCU. The Work page is split into two channels: Apparel and Flyers. On the landing screen a click enlarges a piece in place, with a link to its project; on a project page a click zooms into the picture in place. Visitors can also switch to a list of projects, or open the contact page. It looks like tape playback on an old television, with scanlines, colour ghosting and a camcorder readout.">
+<meta name="claude:search" content="A designer and DJ's portfolio site. A VHS-style entry screen opens onto a CRT screen (light or dark) where apparel graphics, flyers and artwork, cut out from their backgrounds, drift behind the name LASCU. The Work page is split into two channels: Apparel and Flyers. On the landing screen a click enlarges a piece in place, with a link to its project; on the Work list's preview and on a project page a click zooms into the picture in place. Visitors can also switch to a list of projects, or open the contact page. It looks like tape playback on an old television, with scanlines, colour ghosting and a camcorder readout.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, flyers, visual identity and art direction.">
 <meta name="color-scheme" content="light dark">
@@ -188,6 +188,14 @@
   .pv-box .art { transition: opacity .24s var(--ease); }
   .pv-box .art.old { opacity: 0; }
   .pv-box .art.cut img { filter: var(--cut); }
+  /* the preview zooms in place too: click to magnify, move to look around, click (or move to another project) to let go */
+  .pv-box .art { cursor: zoom-in; }
+  .pv-box .art img { position: absolute; left: 0; top: 0; transition: width .34s var(--ease), height .34s var(--ease), left .34s var(--ease), top .34s var(--ease); }
+  .pv-box.zoomed { overflow: hidden; }
+  .pv:has(.pv-box.zoomed) { z-index: 46; }   /* sticky makes its own layer: lift it whole above the scanlines while zoomed */
+  .pv-box.zoomed .art { cursor: zoom-out; }
+  .pv-box.zoomed .art img { width: calc(100% * var(--z, 2)); height: calc(100% * var(--z, 2)); max-width: none; left: var(--zx, 0); top: var(--zy, 0); }
+  .pv-box.zoomed.settled .art img { transition: left .14s var(--ease), top .14s var(--ease); }
   .pv-cap { display: flex; justify-content: space-between; gap: 16px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--mute); }
   .pv-cap b { color: var(--ink); font-weight: 500; }
 
@@ -582,6 +590,8 @@ document.body.classList.add('on-field', 'tv');
   const pad = n => String(n).padStart(2, '0');
   const url = (n, w) => `img/${n}-${w}.webp`;
   const srcset = n => M[n][2].map(w => `${url(n, w)} ${w}w`).join(', ');
+  // for a magnified piece: past the largest web size, the full-resolution master joins the set
+  const zoomSet = (n, need) => srcset(n) + (M[n][2].at(-1) < M[n][0] && need > M[n][2].at(-1) ? `, img/m/${n}.webp ${M[n][0]}w` : '');
     const kind = n => (M[n][3] ? 'cut' : SHEETS.has(n) ? 'sheet' : '') + (M[n][4] ? ' ink-' + M[n][4] : '');   // ink-k / ink-w: needs a glow on the opposite screen
   const idx = s => P.findIndex(p => p.s === s);
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -848,6 +858,7 @@ document.body.classList.add('on-field', 'tv');
   function preview(k, force) {
     rows.forEach((r, i) => r.classList.toggle('on', i === k));
     $('#osdI').textContent = P[k].n; $('#osdC').textContent = pad(P[k].c + 1);
+    if (k !== pvK || force) pvUnzoom();
     if (k === pvK && !force) return; pvK = k;
     if (!pvBox.clientWidth) return;
     // only pieces without a background are shown here; a project with none gets the deck's prompt instead
@@ -872,6 +883,20 @@ document.body.classList.add('on-field', 'tv');
     };
     (img.decode ? img.decode() : Promise.resolve()).then(done, done);
   }
+  let pz = null;
+  const pvArt = () => $$('.art:not(.old)', pvBox).at(-1);
+  function pvUnzoom() { if (!pz) return; clearTimeout(pz.t); pz = null; pvBox.classList.remove('zoomed', 'settled'); }
+  pvBox.addEventListener('click', e => {
+    const a = pvArt(); if (!a || !a.contains(e.target) && !pz) return;
+    if (pz) return pvUnzoom();
+    const n = a.dataset.n, aw = a.offsetWidth, z = Math.min(3, Math.max(2, M[n][0] / aw)), im = a.querySelector('img'), set = zoomSet(n, aw * z * (devicePixelRatio || 1));
+    pz = { z }; pvBox.style.setProperty('--z', z.toFixed(3));
+    im.sizes = Math.round(aw * z) + 'px'; if (im.srcset !== set) im.srcset = set;
+    aimAt(pvBox, e.clientX, e.clientY, a, pz);
+    pvBox.classList.add('zoomed'); pz.t = setTimeout(() => pz && pvBox.classList.add('settled'), 360);
+  });
+  pvBox.addEventListener('pointermove', e => { if (pz) aimAt(pvBox, e.clientX, e.clientY, pvArt(), pz); });
+  pvBox.addEventListener('pointerleave', pvUnzoom);   // leaving the picture lets go of it
   rows.forEach((r, k) => {
     if (fine) r.addEventListener('pointerenter', () => { sel = k; preview(k); });
     r.addEventListener('focus', () => { sel = k; preview(k); });
@@ -1009,18 +1034,18 @@ document.body.classList.add('on-field', 'tv');
   const isZoomed = () => { const st = stageEl(); return !!(st && st.classList.contains('zoomed')); };
   const curLayer = () => { const l = $$('.layer:not(.leave):not(.miss)', view.case); return l[l.length - 1]; };
   // place the magnified picture (x, y: its top-left corner, relative to the unmagnified one); it always covers the stage where it can
-  function place(st, x, y) {
-    const l = curLayer(); if (!l || !zm) return;
-    const W = l.offsetWidth * zm.z, H = l.offsetHeight * zm.z, SW = st.clientWidth, SH = st.clientHeight, Lx = l.offsetLeft, Ly = l.offsetTop;
-    zm.x = W <= SW ? (SW - W) / 2 - Lx : Math.min(-Lx, Math.max(SW - W - Lx, x));
-    zm.y = H <= SH ? (SH - H) / 2 - Ly : Math.min(-Ly, Math.max(SH - H - Ly, y));
-    st.style.setProperty('--zx', zm.x + 'px'); st.style.setProperty('--zy', zm.y + 'px');
+  function place(st, x, y, l = curLayer(), q = zm) {
+    if (!l || !q) return;
+    const W = l.offsetWidth * q.z, H = l.offsetHeight * q.z, SW = st.clientWidth, SH = st.clientHeight, Lx = l.offsetLeft, Ly = l.offsetTop;
+    q.x = W <= SW ? (SW - W) / 2 - Lx : Math.min(-Lx, Math.max(SW - W - Lx, x));
+    q.y = H <= SH ? (SH - H) / 2 - Ly : Math.min(-Ly, Math.max(SH - H - Ly, y));
+    st.style.setProperty('--zx', q.x + 'px'); st.style.setProperty('--zy', q.y + 'px');
   }
   // the mouse steers by where it is on the stage: at the left edge the left edge of the piece shows, and so on
-  function aimAt(st, cx, cy) {
-    const l = curLayer(), r = st.getBoundingClientRect(); if (!l) return;
+  function aimAt(st, cx, cy, l = curLayer(), q = zm) {
+    const r = st.getBoundingClientRect(); if (!l || !q) return;
     const fx = Math.max(0, Math.min(1, (cx - r.left) / r.width)), fy = Math.max(0, Math.min(1, (cy - r.top) / r.height));
-    place(st, fx * (r.width - l.offsetWidth * zm.z) - l.offsetLeft, fy * (r.height - l.offsetHeight * zm.z) - l.offsetTop);
+    place(st, fx * (r.width - l.offsetWidth * q.z) - l.offsetLeft, fy * (r.height - l.offsetHeight * q.z) - l.offsetTop, l, q);
   }
   function toggleZoom(e) {
     const st = stageEl(), l = curLayer(), b = st && $('.zoom', st); if (!st || !l) return;
@@ -1028,7 +1053,7 @@ document.body.classList.add('on-field', 'tv');
     const n = l.dataset.n, lw = l.offsetWidth, z = Math.min(3, Math.max(2, M[n][0] / lw)), need = lw * z * (devicePixelRatio || 1);
     zm = { z }; st.style.setProperty('--z', z.toFixed(3));
     // the sharpest source for the magnified size: past the largest web size, the full-resolution master
-    const set = srcset(n) + (M[n][2].at(-1) < M[n][0] && need > M[n][2].at(-1) ? `, img/m/${n}.webp ${M[n][0]}w` : '');
+    const set = zoomSet(n, need);
     $$('.layer img', st).forEach(im => { im.sizes = Math.round(lw * z) + 'px'; if (im.srcset !== set) im.srcset = set; });
     if (e && e.clientX && e.pointerType !== 'touch') aimAt(st, e.clientX, e.clientY);
     else { const r = l.getBoundingClientRect(), px = e && e.clientX ? e.clientX - r.left : lw / 2, py = e && e.clientX ? e.clientY - r.top : l.offsetHeight / 2;
@@ -1070,6 +1095,7 @@ document.body.classList.add('on-field', 'tv');
 
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (pz && e.key === 'Escape') return pvUnzoom();
     if (pk) { if (e.key === 'Escape') closePeek(); if (e.key === 'Tab') { e.preventDefault(); pkGo.focus(); } return; }
     if (!ov.hidden) { if (e.key === 'Escape') closeInfo(); return; }
     if (!view.case.hidden && cs) {
@@ -1097,6 +1123,7 @@ document.body.classList.add('on-field', 'tv');
 
   function route() {
     if (pk) closePeek(true);
+    pvUnzoom();
     const h = location.hash || '#/';
     if (!history.state || !('from' in history.state)) history.replaceState({ ...(history.state || {}), from: lastHash }, '');
     lastHash = h;
