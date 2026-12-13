@@ -146,7 +146,16 @@
   /* landing: a click lifts a piece out of the drift and enlarges it where you are; the tape pauses until you let go */
   .peek { position: fixed; inset: 0; z-index: 46; cursor: zoom-out; -webkit-tap-highlight-color: transparent; }
   .pk-art { position: absolute; transform-origin: 0 0; background: center / 100% 100% no-repeat; }
-  .pk-art img { width: 100%; height: 100%; opacity: 0; transition: opacity .2s var(--ease); }
+  .pk-art img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0;
+    transition: opacity .2s var(--ease), width .34s var(--ease), height .34s var(--ease), left .34s var(--ease), top .34s var(--ease); }
+  /* and the enlarged piece zooms further, in place, across the whole screen */
+  .peek { overflow: hidden; touch-action: none; border-radius: clamp(12px, 2.6vw, 34px); }   /* the tube's corners still frame it */
+  .peek.can .pk-art { cursor: zoom-in; }
+  .peek.zoomed, .peek.zoomed .pk-art { cursor: zoom-out; }
+  .peek.zoomed .pk-art { background-image: none !important; }
+  .peek.zoomed .pk-art img { width: calc(100% * var(--z, 2)); height: calc(100% * var(--z, 2)); max-width: none; left: var(--zx, 0); top: var(--zy, 0); }
+  .peek.zoomed.settled .pk-art img { transition: opacity .2s var(--ease), left .14s var(--ease), top .14s var(--ease); }
+  .peek.zoomed.drag .pk-art img { transition: none; }
   .pk-art img.on { opacity: 1; }
   .pk-bar { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: calc(100vw - 2 * var(--m));
     display: flex; align-items: center; gap: 16px; padding: 8px 8px 8px 14px; background: var(--bar); color: var(--bar-ink); cursor: default; white-space: nowrap;
@@ -781,6 +790,7 @@ document.body.classList.add('on-field', 'tv');
     pkImg.classList.remove('on'); pkImg.onload = () => pkImg.classList.add('on');
     pkImg.width = M[n][0]; pkImg.height = M[n][1]; pkImg.alt = `${P[k].t}, ${c}`; pkImg.sizes = Math.round(b.w) + 'px'; pkImg.srcset = srcset(n);
     $('#pkCap').textContent = `${P[k].t} — ${c}`; pkGo.href = t.getAttribute('href');
+    pkUnzoom(); peek.classList.toggle('can', M[n][0] / b.w >= 1.4);   // zoom further only where there are pixels to show
     peek.classList.remove('closing'); peek.hidden = false; document.body.classList.add('peeking'); t.classList.add('lifted');
     oPlay.innerHTML = '❚❚ PAUSE'; pk = { t };
     if (!reduce() && r.width) pkArt.animate([{ transform: `translate(${r.left - b.x}px, ${r.top - b.y}px) scale(${r.width / b.w}, ${r.height / b.h})` }, { transform: 'none' }],
@@ -796,7 +806,7 @@ document.body.classList.add('on-field', 'tv');
       pkImg.removeAttribute('srcset'); pkImg.removeAttribute('src'); pkArt.style.backgroundImage = '';
       if (!field.hidden) startField();
     };
-    document.body.classList.remove('peeking');
+    document.body.classList.remove('peeking'); pkUnzoom();
     const r = t.querySelector('img').getBoundingClientRect(), b = pkArt.getBoundingClientRect();
     if (instant || reduce() || !r.width) { pkArt.getAnimations().forEach(a => a.cancel()); return done(); }
     peek.classList.add('closing');
@@ -807,8 +817,33 @@ document.body.classList.add('on-field', 'tv');
   peek.addEventListener('click', e => {
     if (e.target.closest('#pkGo')) { pendingFrom = pkArt.getBoundingClientRect(); closePeek(true); return; }   // the link itself goes to the project
     if (e.target.closest('.pk-bar')) return;
+    if (pkDragged) return;
+    if (pkz) return pkUnzoom();
+    if (peek.classList.contains('can') && pkArt.contains(e.target)) return pkZoom(e);
     closePeek();
   });
+  let pkz = null, pkDg = null, pkDragged = false;
+  function pkZoom(e) {
+    const n = P[+pk.t.dataset.k].shots[+pk.t.dataset.j][0], aw = pkArt.offsetWidth, z = Math.min(3, M[n][0] / aw), set = zoomSet(n, aw * z * (devicePixelRatio || 1));
+    pkz = { z }; peek.style.setProperty('--z', z.toFixed(3));
+    pkImg.sizes = Math.round(aw * z) + 'px'; if (pkImg.srcset !== set) pkImg.srcset = set;
+    if (e.pointerType === 'touch' || !e.clientX) { const r = pkArt.getBoundingClientRect(), px = e.clientX ? e.clientX - r.left : aw / 2, py = e.clientX ? e.clientY - r.top : r.height / 2;
+      place(peek, px * (1 - z), py * (1 - z), pkArt, pkz); }
+    else aimAt(peek, e.clientX, e.clientY, pkArt, pkz);
+    peek.classList.add('zoomed'); pkz.t = setTimeout(() => pkz && peek.classList.add('settled'), 360);
+  }
+  function pkUnzoom() { if (pkz) clearTimeout(pkz.t); pkz = null; peek.classList.remove('zoomed', 'settled', 'drag'); }
+  peek.addEventListener('pointerdown', e => { pkDragged = false; if (pkz && e.pointerType !== 'mouse') pkDg = { x: e.clientX, y: e.clientY, zx: pkz.x, zy: pkz.y, id: e.pointerId }; });
+  peek.addEventListener('pointermove', e => {
+    if (!pkz) return;
+    if (e.pointerType === 'mouse') return aimAt(peek, e.clientX, e.clientY, pkArt, pkz);
+    if (!pkDg || e.pointerId !== pkDg.id) return;
+    const dx = e.clientX - pkDg.x, dy = e.clientY - pkDg.y;
+    if (!pkDragged && Math.hypot(dx, dy) > 6) { pkDragged = true; peek.classList.add('drag'); }
+    if (pkDragged) place(peek, pkDg.zx + dx, pkDg.zy + dy, pkArt, pkz);
+  });
+  const pkEnd = () => { pkDg = null; peek.classList.remove('drag'); };
+  peek.addEventListener('pointerup', pkEnd); peek.addEventListener('pointercancel', pkEnd);
   field.addEventListener('pointerleave', () => { if (hot) { hot.classList.remove('hot'); hot = null; field.classList.remove('hover'); tip.classList.remove('on'); } });
 
   function intro() {
@@ -1096,7 +1131,7 @@ document.body.classList.add('on-field', 'tv');
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (pz && e.key === 'Escape') return pvUnzoom();
-    if (pk) { if (e.key === 'Escape') closePeek(); if (e.key === 'Tab') { e.preventDefault(); pkGo.focus(); } return; }
+    if (pk) { if (e.key === 'Escape') { if (pkz) pkUnzoom(); else closePeek(); } if (e.key === 'Tab') { e.preventDefault(); pkGo.focus(); } return; }
     if (!ov.hidden) { if (e.key === 'Escape') closeInfo(); return; }
     if (!view.case.hidden && cs) {
       if (e.key === 'ArrowRight') { e.preventDefault(); show(cs.j + 1); }
