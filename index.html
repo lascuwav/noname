@@ -246,60 +246,81 @@
   .copy { padding: 10px 0; color: var(--mute); }
   .copy:hover, .copy.done { color: var(--ink); }
 
-  /* ---------- the tube: clean glass ----------
-     One CRT in two finishes. The glass is behind everything: a faint phosphor grid, grain and a slow band of light
-     drift there and show only around the work. The frame sits over it: rounded corners and a soft falloff at the edges.
-     Nothing of the tube ever crosses a piece or the text. The name alone keeps the colour split. The picture glitches
-     twice: once when the set comes on, and for a blink when the channel changes. */
+  /* ---------- the tube ----------
+     The site is the picture on a CRT: slightly green-grey glass, scanlines, grain and a rolling band over everything,
+     rounded tube corners; the name and the titles are sliced into scan rows with colour ghosting. A fast pointer tears
+     the picture, a still one clears it, and an opened piece is locked sharp above the lines. The work keeps its own colour. */
   body.tv { --paper: #e8eae4; --ink: #0d0e0d; --mute: #5f645e; --line: #c4c8c1; --hi: #dadcd5; color-scheme: light; --bar: #0d0e0d; --bar-ink: #e8eae4;
-    --scr: #f4f5f0, #e7e9e3 55%, #cfd2ca; --vig: rgba(20, 24, 20, .2); --scan: rgba(0, 0, 0, .06); --band: rgba(255, 255, 255, .26);
-    --grain: .05; --trk: rgba(236, 238, 232, .82); --inv-mute: #b5bab3; --glow: 0 0 0 transparent; }
+    --scr: #f6f7f2, #e6e8e2 55%, #c9ccc4; --vig: rgba(20, 24, 20, .32); --scan: rgba(0, 0, 0, .085); --band: rgba(255, 255, 255, .22);
+    --grain: .07; --trk: rgba(236, 238, 232, .82); --inv-mute: #b5bab3; --glow: 0 0 0 transparent; }
   [data-theme="dark"] body.tv { --paper: #070808; --ink: #eef0ea; --mute: #8b908a; --line: #2b2e2c; --hi: #141615; color-scheme: dark; --bar: #1f2422; --bar-ink: #f4f6f0;
-    --scr: #131715, #080909 55%, #030303; --vig: rgba(0, 0, 0, .6); --scan: rgba(0, 0, 0, .28); --band: rgba(220, 255, 235, .035);
-    --grain: .05; --trk: rgba(26, 29, 27, .88); --inv-mute: #9aa099; --glow: 0 0 .16em rgba(225, 255, 235, .16); }
-  body.tv { --glass-bg: repeating-linear-gradient(transparent 0 2px, var(--scan) 2px 3px) fixed, radial-gradient(120% 95% at 50% 45%, var(--scr)) fixed; }
+    --scr: #141816, #080909 55%, #020202; --vig: rgba(0, 0, 0, .7); --scan: rgba(0, 0, 0, .3); --band: rgba(220, 255, 235, .05);
+    --grain: .06; --trk: rgba(26, 29, 27, .88); --inv-mute: #9aa099; --glow: 0 0 .22em rgba(225, 255, 235, .35); }
+  body.tv { --glass-bg: radial-gradient(120% 95% at 50% 45%, var(--scr)) fixed; }
   html:has(body.tv) { background: #e8eae4; }
   html[data-theme="dark"]:has(body.tv) { background: #070808; }
-  .glass { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--glass-bg); }
-  .grain { position: absolute; inset: -60px; background: var(--noise) 0 0 / 160px; opacity: var(--grain); animation: grain .9s steps(1, end) infinite; }
-  @keyframes grain { 0% { transform: none; } 20% { transform: translate(-37px, 21px); } 40% { transform: translate(23px, -41px); } 60% { transform: translate(-13px, 47px); } 80% { transform: translate(41px, 9px); } }
-  .band { position: absolute; left: 0; right: 0; top: 0; height: 24vh; background: linear-gradient(transparent, var(--band) 50%, transparent); animation: roll 11s linear infinite; }
-  @keyframes roll { from { transform: translateY(-25vh); } to { transform: translateY(105vh); } }
+  .glass { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--glass-bg); }
   #field, .on-field #field { background: none; }
   .tv .hd, .tv .ov { background: var(--glass-bg); }
   .tv.on-field .hd { background: transparent; }
   .tv .hd::after { display: none; }
   .crt { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; border-radius: clamp(12px, 2.6vw, 34px);
-    box-shadow: 0 0 0 80px #000, inset 0 0 9vmin var(--vig); }
-  .crt::after { content: ''; position: absolute; inset: -60px; background: var(--noise) 0 0 / 120px; opacity: 0; mix-blend-mode: multiply; }
+    box-shadow: 0 0 0 80px #000, inset 0 0 12vmin var(--vig); }
+  .crt::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 2px, var(--scan) 2px 3px); }
+  .grain { position: absolute; inset: -60px; background: var(--noise) 0 0 / 160px; opacity: var(--grain); animation: grain .9s steps(1, end) infinite; }
+  @keyframes grain { 0% { transform: none; } 20% { transform: translate(-37px, 21px); } 40% { transform: translate(23px, -41px); } 60% { transform: translate(-13px, 47px); } 80% { transform: translate(41px, 9px); } }
+  .band { position: absolute; left: 0; right: 0; top: 0; height: 22vh; background: linear-gradient(transparent, var(--band) 50%, transparent); animation: roll 9s linear infinite; }
+  @keyframes roll { from { transform: translateY(-25vh); } to { transform: translateY(105vh); } }
+  /* the cut between views happens under a burst of static */
+  .crt::after { content: ''; position: absolute; inset: -60px; background: var(--noise) 0 0 / 120px; opacity: calc(var(--sig, 0) * .24); mix-blend-mode: multiply; }
   [data-theme="dark"] .crt::after { mix-blend-mode: screen; }
-  .crt.hit::after { animation: hit .14s steps(2, end); }
-  @keyframes hit { 0% { opacity: .3; transform: translate(-17px, 9px); } 50% { opacity: .14; transform: translate(11px, -23px); } 100% { opacity: 0; } }
-  /* every view comes up the same way: a quick settle, as the picture locks */
-  #list:not([hidden]), .ov.open { animation: lock .34s var(--ease) both; }
-  @keyframes lock { from { opacity: 0; transform: scaleY(.992); filter: brightness(1.25); } }
-  html, body { transition: background-color .3s var(--ease); }
-  body, .hd, .ov { transition: color .3s var(--ease); }
+  .crt.hit::after { animation: hit .16s steps(2, end); }
+  @keyframes hit { 0% { opacity: .55; transform: translate(-17px, 9px); } 50% { opacity: .3; transform: translate(11px, -23px); } 100% { opacity: 0; } }
+  /* signal strength: a fast pointer tears the picture with tracking bands and a slight slip; a still one clears it */
+  .tear { position: absolute; left: -3%; right: -3%; top: var(--ty, 40%); height: 5vh; opacity: calc(var(--sig, 0) * .9); mix-blend-mode: multiply;
+    background: linear-gradient(transparent, var(--trk) 30%, var(--trk) 70%, transparent), var(--noise) 0 0 / 160px; translate: calc(var(--jx, 0px) * 3) 0; }
+  .tear + .tear { top: var(--ty2, 70%); height: 2.4vh; translate: calc(var(--jx, 0px) * -4) 0; }
+  [data-theme="dark"] .tear { mix-blend-mode: screen; }
+  .tv #cols, .tv #list .lv, .tv .pv-box { translate: var(--jx, 0px) 0; }
+  /* an opened piece is locked: it sits above the scanlines, sharp */
+  .tv #case .reel { z-index: 46; }
+  .tv #case .strip { z-index: 47; }   /* the thumbnails stay reachable over the locked picture */
+  .pv:has(.pv-box.zoomed) { z-index: 46; }
 
-  /* type on the glass: VT323 for the readable interface, no colour split, a phosphor glow on the dark tube only */
-  .tv .hd { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: var(--glow); }
+  /* type on the tube: VT323 readouts, red / cyan ghosting, titles sliced into scan rows */
+  .tv .hd { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
   .tv .theme { text-transform: uppercase; }
-  .on-field .mark { color: var(--ink); text-shadow: -.025em 0 rgba(255, 20, 60, .7), .025em 0 rgba(0, 190, 235, .7), var(--glow);
+  .on-field .mark { color: var(--ink); text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75), var(--glow);
     -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
-  .on-field .line { font: 400 21px/1 'VT323', var(--mono); letter-spacing: .08em; margin-top: 22px; text-shadow: var(--glow); }
+  /* now and then a scan row slips, one letter at a time */
+  #field:not(.intro) .mark span { animation: jit 7s steps(1, end) infinite; animation-delay: calc(var(--i) * -1.7s); }
+  @keyframes jit { 0%, 93% { transform: none; } 94% { transform: translateX(.05em); } 95% { transform: translateX(-.035em) skewX(-8deg); } 96% { transform: none; } }
+  .on-field .line { font: 400 21px/1 'VT323', var(--mono); letter-spacing: .08em; margin-top: 22px; text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
   .on-field .tip { font: 400 20px/1 'VT323', var(--mono); letter-spacing: .06em; padding: 6px 9px 4px; }
   .tv .tip { background: var(--bar); color: var(--bar-ink); }
   [data-theme="dark"] .tv .tip { box-shadow: inset 0 0 0 1px var(--line); }
-  .tv :is(.w-h, .cs-t, .in-h) { text-shadow: var(--glow); }
-  .tv :is(#list, #case, #info) .mono { font: 400 19px/1.1 'VT323', var(--mono); letter-spacing: .06em; }
-  .tv #case .cs-bot.lab { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; }
+  .tv :is(.w-h, .cs-t, .in-h) { text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75);
+    -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
+  .tv :is(#list, #case, #info) .mono { font: 400 19px/1.1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .35), 1px 0 rgba(0, 190, 230, .35); }
+  .tv #case .cs-bot.lab { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .4), 1px 0 rgba(0, 190, 230, .4); }
   .tv #case .cs-c .cnt { font-size: 24px; }
+  .tv .in-mail, .tv .in-p { text-shadow: -.02em 0 rgba(255, 20, 60, .35), .02em 0 rgba(0, 190, 235, .35); }
+  .tv .case-in .cs-t { animation: tubeT .26s cubic-bezier(.2, .9, .25, 1) both; }
+  .tv .ov.open .in-h { animation: tubeT .28s cubic-bezier(.2, .9, .25, 1) both; transform-origin: 0 50%; }
+  @keyframes tubeT { from { opacity: 0; transform: scale(1.06, .03); } }
+  .tv .ov.open::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 16vh; z-index: 2; pointer-events: none; opacity: 0;
+    background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px; animation: trk .3s cubic-bezier(.4, 0, .6, 1); }
+  /* the preview tracks in when it changes, like a deck */
+  .pv-box::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14%; z-index: 3; pointer-events: none; opacity: 0;
+    background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px; }
+  .tv .pv-box.trk::after { animation: trk .26s cubic-bezier(.4, 0, .6, 1); }
+  .pv-box.zoomed::after { display: none; }
   /* the set comes on: the dark tube opens from its centre line, then the name settles */
   .boot { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: #000; }
   #field.booted .boot { display: none; }
-  #field.boot-on .boot { animation: boot .46s cubic-bezier(.6, 0, .2, 1) both; }
-  #field.boot-on #cols { animation: tube .4s cubic-bezier(.2, .9, .25, 1) both .04s; }
-  @keyframes boot { 0%, 12% { transform: none; } 100% { transform: scaleY(0); } }
+  #field.boot-on .boot { animation: boot .42s cubic-bezier(.6, 0, .2, 1) both; }
+  #field.boot-on #cols { animation: tube .34s cubic-bezier(.2, .9, .25, 1) both .03s; }
+  @keyframes boot { 0%, 15% { transform: none; } 100% { transform: scaleY(0); } }
   @keyframes tube { from { transform: scale(1.04, .004); } }
 
   /* ---------- the guide: two channels side by side, a slot per project ---------- */
@@ -311,11 +332,11 @@
   .ch-t { font-size: 26px; color: var(--ink); }
   .ch:hover { border-color: var(--ink); }
   .ch[aria-selected="true"] { background: var(--bar); border-color: var(--bar); border-top-color: var(--cc, var(--ink)); color: var(--inv-mute); }
-  .ch[aria-selected="true"] .ch-t { color: var(--bar-ink); }
+  .ch[aria-selected="true"] .ch-t { color: var(--bar-ink); text-shadow: -1px 0 rgba(255, 30, 70, .5), 1px 0 rgba(0, 190, 230, .5); }
   [data-theme="dark"] .ch[aria-selected="true"] { border-color: var(--mute); border-top-color: var(--cc); }
   .tv #list.zap::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 14vh; z-index: 38; pointer-events: none; opacity: 0;
     background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px; animation: trk .26s cubic-bezier(.4, 0, .6, 1); }
-  @keyframes trk { from { opacity: .8; transform: translateY(-100%); } to { opacity: .8; transform: translateY(720%); } }
+  @keyframes trk { from { opacity: 1; transform: translateY(-100%); } to { opacity: 1; transform: translateY(720%); } }
   #list .ls.guide { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); grid-auto-rows: minmax(84px, auto); gap: 8px; }
   #list .ls.guide > li { min-width: 0; }
   .row.cell { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 14px; align-items: center;
@@ -386,11 +407,12 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }
     .slide:not(.seen) .sl-box .art { opacity: 1; transform: none; }
+    .tear { display: none; } .crt::after { opacity: 0; } .tv #cols, .tv #list .lv, .tv .pv-box { translate: none; }
   }
 </style>
 
 
-<div class="glass" aria-hidden="true"><i class="grain"></i><i class="band"></i></div>
+<div class="glass" aria-hidden="true"></div>
 
 <header class="hd lab">
   <a href="#/" class="home" aria-label="LASCU, home"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg>LASCU</a>
@@ -413,7 +435,7 @@
 </section>
 <div class="peek" id="peek" hidden role="dialog" aria-modal="true" aria-label="Enlarged piece"><div class="pk-art" id="pkArt"><img alt="" id="pkImg" decoding="async"></div>
   <p class="pk-bar"><span id="pkCap"></span><a id="pkGo" href="#/work">Open project →</a></p></div>
-<div class="crt" aria-hidden="true"></div>
+<div class="crt" aria-hidden="true"><i class="grain"></i><i class="band"></i><i class="tear"></i><i class="tear"></i></div>
 
 <main id="list" hidden aria-labelledby="workH">
   <div class="lv">
@@ -477,7 +499,7 @@ document.body.classList.add('on-field', 'tv');
   ];
   // the work is split into channels; projects keep their order inside each channel and are numbered straight through
   // only channels that hold work are on the dial; a project not listed here is Apparel
-  const CH_ALL = [{ id: 'identity', t: 'Identity' }, { id: 'apparel', t: 'Apparel' }];
+  const CH_ALL = [{ id: 'apparel', t: 'Apparel' }, { id: 'identity', t: 'Identity' }];
   const CH_OF = { 'district-420': 'identity', 'safe-place-ny': 'identity', 'ryoku': 'identity', 'lascu': 'identity' };
   const CH = CH_ALL.filter(c => P.some(p => (CH_OF[p.s] || 'apparel') === c.id));
   P.forEach(p => p.c = CH.findIndex(c => c.id === (CH_OF[p.s] || 'apparel')));
@@ -824,6 +846,7 @@ document.body.classList.add('on-field', 'tv');
       if (tok !== pvTok) { a.remove(); return; }
       a.style.visibility = ''; requestAnimationFrame(() => a.classList.remove('old'));
       $$('.art', pvBox).forEach(o => { if (o !== a) { o.classList.add('old'); setTimeout(() => o.remove(), 180); } });
+      if (!reduce()) { pvBox.classList.remove('trk'); void pvBox.offsetWidth; pvBox.classList.add('trk'); }   // the preview tracks in, like a deck
       pvCap.innerHTML = `<b>${esc(p.t)}</b><span>${CH[p.c].t} · ${esc(p.meta[0])} · ${p.y}</span>`;
     };
     (img.decode ? img.decode() : Promise.resolve()).then(done, done);
@@ -1040,7 +1063,32 @@ document.body.classList.add('on-field', 'tv');
   }, true);
 
 
-  // a change of view is a change of channel: one short flicker of static on the glass, nothing more
+  // Signal strength. Pointer speed is the signal: moving fast tears the picture (tracking bands, static, a slight slip),
+  // holding still clears it, and anything opened (a project, a peek, a zoom) locks it sharp.
+  const rootS = document.documentElement.style;
+  let sg = 0, sgT = 0, sgLast = null, sgRun = 0, sgF = 0;
+  const sigLocked = () => shown === 'case' || document.body.classList.contains('peeking') || !!document.querySelector('.zoomed');
+  function sigKick() { if (!sgRun) sgRun = requestAnimationFrame(sigTick); }
+  function sigTick() {
+    sgRun = 0;
+    if (sigLocked() || reduce()) sgT = 0;
+    sg += (sgT - sg) * (sgT > sg ? .45 : .14); sgT *= .8;
+    if (sg < .005 && sgT < .005) sg = sgT = 0;
+    rootS.setProperty('--sig', sg.toFixed(3));
+    rootS.setProperty('--jx', sg ? ((Math.random() - .5) * 2 * sg * 6).toFixed(1) + 'px' : '0px');
+    if (sg && ++sgF % 3 === 0) { rootS.setProperty('--ty', (8 + Math.random() * 74).toFixed(1) + '%'); rootS.setProperty('--ty2', (10 + Math.random() * 80).toFixed(1) + '%'); }
+    if (sg || sgT) sigKick();
+  }
+  addEventListener('pointermove', e => {
+    const t = e.timeStamp;
+    if (sgLast && t - sgLast[2] < 120) { const v = Math.hypot(e.clientX - sgLast[0], e.clientY - sgLast[1]) / Math.max(t - sgLast[2], 8);
+      sgT = Math.max(sgT, Math.min(1, (v - .7) / 3.2)); }
+    sgLast = [e.clientX, e.clientY, t]; sigKick();
+  }, { passive: true });
+  addEventListener('wheel', e => { if (document.body.classList.contains('on-field')) { sgT = Math.max(sgT, Math.min(.8, Math.abs(e.deltaY) / 400)); sigKick(); } }, { passive: true });
+  ['hashchange', 'click', 'keyup'].forEach(ev => addEventListener(ev, () => sigKick(), { passive: true }));
+
+  // a change of view is a change of channel: a burst of static masks the cut
   const crt = $('.crt');
   function flick() { if (reduce()) return; crt.classList.remove('hit'); void crt.offsetWidth; crt.classList.add('hit'); }
   function route() {
