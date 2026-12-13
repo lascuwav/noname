@@ -260,6 +260,10 @@
   .g-load b { font-weight: 400; }
   .g-enter { padding: 10px 4px 8px; }
   .g-enter:focus-visible { outline: 2px solid #f2f2ee; outline-offset: 6px; }
+  #gate.lt { background: #e8eae4; }          /* light until the picture switches off; the tube goes dark as it collapses */
+  #gate.lt.off { background: #000; }
+  #gate.lt .g-enter:focus-visible { outline-color: #0d0e0d; }
+  #gate.lt.flat::after { background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, .09) 2px 3px); }
   #gate.off .g-ui { opacity: 0; transition: opacity .12s; }
   #gate.off canvas { animation: crt-off .46s cubic-bezier(.7, 0, .3, 1) forwards; }
   @keyframes crt-off { 0% { transform: none; } 55% { transform: scale(1, .006); filter: brightness(3); } 100% { transform: scale(0, .006); filter: brightness(5); } }
@@ -1025,7 +1029,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D u_tx; uniform vec2 u_res; uniform float u_t, u_stat, u_roll, u_d, u_m, u_fl;
+uniform sampler2D u_tx; uniform vec2 u_res; uniform float u_t, u_stat, u_roll, u_d, u_m, u_fl, u_lt;
 varying vec2 v_uv;
 float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
@@ -1044,17 +1048,21 @@ void main() {
   }
   c = (c + gh * .11) * .8;
   c = mix(c, c.gbr, tear * .9);
-  c += (hash(floor(gl_FragCoord.xy / u_d) + floor(u_t * 60.) * vec2(17.3, 41.9)) - .32) * u_stat * .38;   // static
+  // light tube: the picture is read as ink on a bright screen, so each ghosted channel prints as a red or cyan fringe
+  c = mix(c, mix(vec3(.945, .952, .925), vec3(.05, .055, .05), clamp(c, 0., 1.)), u_lt);
+  c += (hash(floor(gl_FragCoord.xy / u_d) + floor(u_t * 60.) * vec2(17.3, 41.9)) - mix(.32, .55, u_lt)) * u_stat * .38;   // static
   float py = .5 + .5 * sin(gl_FragCoord.y / u_d * 2.0944), px = .5 + .5 * sin(gl_FragCoord.x / u_d * 2.0944);
-  c *= mix(.6, 1.1, py) * mix(.9, 1.04, px);                                // phosphor grid, 3 px pitch
+  c *= mix(mix(.6, .82, u_lt), mix(1.1, 1.03, u_lt), py) * mix(mix(.9, .96, u_lt), 1.04, px);   // phosphor grid, 3 px pitch
   c *= 1. + .08 * u_m * smoothstep(.86, 1., .5 + .5 * sin((v_uv.y + u_t * .11) * 6.2832));     // rolling band
   vec2 q = v_uv - .5;
-  c *= (1.34 - dot(q, q) * .7) * u_fl;
+  c *= mix(1.34 - dot(q, q) * .7, 1.05 - dot(q, q) * .75, u_lt) * u_fl;
   gl_FragColor = vec4(c, 1.);
 }`;
   function runGate() {
     if (!gateOn) { gateEl.remove(); return; }
     const cv = $('#gateCv'), src = document.createElement('canvas'), sx = src.getContext('2d'), still = reduce();
+    const lt = root.dataset.theme === 'dark' ? 0 : 1;   // the entry screen is the same tube as the site: light unless the visitor chose dark
+    if (lt) gateEl.classList.add('lt');
     const others = [...document.body.children].filter(e => e !== gateEl); others.forEach(e => e.inert = true);
     const pctEl = $('#gPct'), loadEl = $('#gLoad'), enterBtn = $('#gEnter');
 
@@ -1072,7 +1080,7 @@ void main() {
         gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
         const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-        ['u_tx', 'u_res', 'u_t', 'u_stat', 'u_roll', 'u_d', 'u_m', 'u_fl'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+        ['u_tx', 'u_res', 'u_t', 'u_stat', 'u_roll', 'u_d', 'u_m', 'u_fl', 'u_lt'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
         tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
         [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
@@ -1159,9 +1167,12 @@ void main() {
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
         gl.uniform1i(U.u_tx, 0); gl.uniform2f(U.u_res, cv.width, cv.height); gl.uniform1f(U.u_t, (now % 100000) / 1000);
-        gl.uniform1f(U.u_stat, stat); gl.uniform1f(U.u_roll, roll); gl.uniform1f(U.u_d, D); gl.uniform1f(U.u_m, still ? 0 : 1); gl.uniform1f(U.u_fl, fl);
+        gl.uniform1f(U.u_stat, stat); gl.uniform1f(U.u_roll, roll); gl.uniform1f(U.u_d, D); gl.uniform1f(U.u_m, still ? 0 : 1); gl.uniform1f(U.u_fl, fl); gl.uniform1f(U.u_lt, lt);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
-      } else { out.drawImage(src, 0, 0); }
+      } else {
+        out.drawImage(src, 0, 0);
+        if (lt) { out.globalCompositeOperation = 'difference'; out.fillStyle = '#f1f2ed'; out.fillRect(0, 0, cv.width, cv.height); out.globalCompositeOperation = 'source-over'; }
+      }
     }
     function loop(now) {
       if (!gateEl.isConnected) return;
