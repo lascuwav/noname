@@ -514,14 +514,45 @@
 
   /* project page: the opened piece sits above the scanlines (the signal is locked), and the way to more work is plain */
   .tv #case .stage { z-index: 46; }
-  .tv #case .tp-row .rd { display: none; }
+  #case .tp-row, #case .cs-n button { display: none; }   /* no deck: the thumbnails and the arrow keys move through a project */
+  .stage { bottom: 88px; }
   .cs-bot > a.cs-all, .cs-bot > a.cs-nx { color: var(--ink); }
   .cs-all .u, .cs-nx .u { color: var(--ink); }
-  .cs-nx { display: flex !important; align-items: center; gap: 12px; }
+  .cs-bot > a.cs-nx { display: flex !important; align-items: center; gap: 16px; }
   .cs-nx .nx-a { position: relative; flex: none; width: 56px; height: 42px; display: flex; align-items: center; justify-content: center; }
   .cs-nx .nx-s { display: none; }
   .cs-nx .nx-tx { display: grid; gap: 2px; text-align: right; }
   .cs-nx:hover .nx-a { outline: 1.5px solid var(--ink); outline-offset: 3px; }
+  /* ---------- the guide: channels side by side, a slot per project ---------- */
+  #list .ls.guide { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); grid-auto-rows: minmax(72px, auto); gap: 8px; border-top: 0; margin-top: 0; }
+  #list .ls.guide > li { min-width: 0; }
+  .row.cell { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; align-items: center;
+    height: 100%; min-height: 72px; padding: 8px 10px 8px 8px; border: 1.5px solid var(--line); border-top: 3px solid var(--cc, var(--ink)); background: transparent; }
+  .row.cell .c-a { position: relative; width: 56px; height: 56px; }
+  .row.cell .c-tx { display: grid; gap: 6px; min-width: 0; }
+  .row.cell .c-m { display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; }
+  .row.cell .c-d { display: none; }
+  .row.cell .c-t { font-size: 17px; line-height: .95; text-transform: uppercase; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .tv #list .row.cell .c-m { font-size: 16px; color: var(--mute); text-shadow: none; }
+  .row.cell .c-m .r-n { color: var(--cc); padding: 0; }
+  .tv #list .row.cell.on, .tv #list .row.cell:focus-visible { background: var(--bar); color: var(--bar-ink); border-color: var(--bar); border-top-color: var(--cc); outline: none; }
+  .tv #list .row.cell.on .c-m { color: var(--inv-mute); }
+  .row.cell:active { transform: scale(.985); }
+  .off { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 72px; color: var(--mute); border: 1.5px dashed var(--line);
+    background: repeating-linear-gradient(-45deg, transparent 0 7px, var(--line) 7px 8px); text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+  .tv #list .off { font: 400 16px/1 'VT323', var(--mono); }
+  .ch[aria-selected="true"] { border-top: 3px solid var(--cc, var(--ink)); }
+  .lv:has(.guide) { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 3vw; }
+  @media (max-width: 1279px) { .lv:has(.guide) { display: block; } .lv:has(.guide) .pv { display: none; } }   /* the guide needs the width more than the preview */
+  @media (max-width: 1023px) {
+    #list .ls.guide { grid-template-columns: minmax(0, 1fr); }
+    .row.cell .c-d { display: inline; }
+    #list .ls.guide > li { grid-column: 1 !important; grid-row: auto !important; }
+    #list .ls.guide > .off-li { display: none; }
+    .row.cell { grid-template-columns: 64px minmax(0, 1fr); min-height: 84px; }
+    .row.cell .c-a { width: 64px; height: 64px; }
+    .row.cell .c-t { font-size: 22px; }
+  }
   /* signal strength: a fast pointer tears the picture, a still one clears it, an open piece locks it sharp */
   .tear { position: absolute; left: -3%; right: -3%; top: var(--ty, 40%); height: 5vh; opacity: calc(var(--sig, 0) * .9); mix-blend-mode: multiply;
     background: linear-gradient(transparent, var(--trk) 30%, var(--trk) 70%, transparent), var(--noise) 0 0 / 160px; translate: calc(var(--jx, 0px) * 3) 0; }
@@ -551,7 +582,7 @@
     .in-g > :first-child { grid-column: 1 / -1; }
   }
   @media (max-width: 899px) {
-    .stage { top: calc(var(--hd) + 96px); bottom: 206px; left: var(--m); right: var(--m); }
+    .stage { top: calc(var(--hd) + 96px); bottom: 150px; left: var(--m); right: var(--m); }
     .tp-row { left: var(--m); right: var(--m); bottom: calc(146px + env(safe-area-inset-bottom)); gap: 10px; }
     .tp-row .rd { width: 28px; } .tp-row .rd #rdW { display: none; }
     .vcap { left: 0; top: 100%; margin: 8px 0 0; writing-mode: horizontal-tb; }
@@ -584,7 +615,7 @@
     .in-g { grid-template-columns: 1fr; }
     .cs-bot > a .mono { display: none; }
     .cs-bot .nx-t { display: none; }
-    .cs-nx { gap: 8px; } .cs-nx .nx-f { display: none; } .cs-nx .nx-s { display: inline; } .cs-nx .nx-a { width: 40px; height: 34px; }
+    .cs-bot > a.cs-nx { gap: 10px; } .cs-nx .nx-f { display: none; } .cs-nx .nx-s { display: inline; } .cs-nx .nx-a { width: 40px; height: 34px; }
     .w-top { flex-direction: column; align-items: flex-start; gap: 10px; }
     .w-n { text-align: left; }
     .osd { font-size: 19px; }
@@ -640,14 +671,14 @@
   <div class="lv">
     <div><div class="w-top"><h1 class="w-h title" id="workH">Work</h1><p class="w-n mono" id="workN"></p></div>
     <div class="chs" id="chs" role="tablist" aria-label="Channels"></div>
-    <ol class="ls" id="ls" role="tabpanel"></ol></div>
+    <ol class="ls guide" id="ls" role="tabpanel"></ol></div>
     <aside class="pv" aria-hidden="true"><div class="pv-box" id="pvBox"></div><p class="pv-cap mono" id="pvCap"></p></aside>
   </div>
 </main>
 
 <main id="case" hidden></main>
 
-<nav class="mode lab" id="mode" aria-label="View"><i aria-hidden="true"></i><a href="#/" data-m="grid">Grid</a><a href="#/work" data-m="list">List</a></nav>
+<nav class="mode lab" id="mode" aria-label="View"><i aria-hidden="true"></i><a href="#/" data-m="grid">Grid</a><a href="#/work" data-m="list">Guide</a></nav>
 
 <div class="ov" id="info" hidden role="dialog" aria-modal="true" aria-labelledby="infoH">
   <div class="in-top"><h2 class="in-h title" id="infoH">Design, music &amp; the spaces between them</h2><button class="ov-x lab" type="button" id="ovX">Close ×</button></div>
@@ -658,7 +689,7 @@
       <dl class="in-dl mono"><dt>Design</dt><dd>Graphic design, visual identity, art direction, apparel graphics, motion</dd><dt>Music</dt><dd>DJ sets as LASCU</dd><dt>Based</dt><dd>Madrid</dd></dl></div>
     <div class="in-ct" style="--i:2"><span class="in-k mono">Contact</span>
       <a class="in-mail" href="mailto:juanignacio@lascurain.com"><span class="u">juanignacio@lascurain.com</span></a>
-      <p class="lab"><button type="button" class="copy mono" id="copy">Copy email</button><a class="in-tel" href="mailto:juanlascuraincontact@gmail.com"><span class="u">juanlascuraincontact@gmail.com</span></a></p></div>
+      <p class="lab"><button type="button" class="copy mono" id="copy">Copy email</button></p></div>
   </div>
 </div>
 
@@ -1005,15 +1036,22 @@ document.body.classList.add('on-field', 'tv');
   /* ================= list ================= */
   const listV = $('#list'), ls = $('#ls'), pvBox = $('#pvBox'), pvCap = $('#pvCap');
   $('#workN').textContent = `${P.length} projects · ${CH.length} channels · 2021\u2060–\u20602026`;   // the years never split across lines
-  // the index is a shelf of tapes, spine out: a paper label in the channel's colour, the running time at the end
+  // the index is a programme guide: one column per channel, one slot per project (cover, title, number, runtime); empty slots are off air
   const runtime = p => { const t = Math.round(p.shots.reduce((a, [n]) => a + (V[n] ? V[n][1] : IMG_T), 0)); return `${Math.floor(t / 60)}:${pad(t % 60)}`; };
-  ls.innerHTML = P.map((p, k) => `<li><a class="row spine" href="#/work/${p.s}" data-k="${k}" data-ch="${CH[p.c].id}" aria-label="${esc(p.t)}, ${esc(p.d)}, ${p.y}, ${p.shots.length} ${V[p.shots[0][0]] ? 'pieces' : 'images'}">` +
-    `<span class="sp-grip" aria-hidden="true"></span><span class="sp-lab"><span class="r-n mono">${p.n}</span><span class="r-t title">${esc(p.t)}</span>` +
-    `<span class="r-d mono">${p.d}</span><span class="r-y mono">${p.y}</span></span>` +
-    `<span class="sp-end mono" aria-hidden="true"><span class="sp-sp">SP</span><span class="r-c">${runtime(p)}</span></span></a></li>`).join('');
+  const coverOf = p => (p.shots.find(sh => M[sh[0]][3]) || p.shots[0])[0];
+  const slotRow = P.map((p, k) => P.slice(0, k).filter(q => q.c === p.c).length);
+  const ROWS = Math.max(...CH.map((c, i) => P.filter(p => p.c === i).length));
+  ls.style.setProperty('--n', CH.length);
+  ls.innerHTML = P.map((p, k) => `<li style="grid-column:${p.c + 1};grid-row:${slotRow[k] + 1}"><a class="row cell" href="#/work/${p.s}" data-k="${k}" data-ch="${CH[p.c].id}" aria-label="${esc(p.t)}, ${esc(p.d)}, ${p.y}, ${p.shots.length} ${V[p.shots[0][0]] ? 'pieces' : 'images'}">` +
+    `<span class="c-a" aria-hidden="true">${artHTML(coverOf(p), .94)}</span><span class="c-tx"><span class="c-t title">${esc(p.t)}</span>` +
+    `<span class="c-m mono"><span><span class="r-n">${p.n}</span><span class="c-d"> · ${esc(p.d)}</span> · ${p.y}</span><span class="c-r" aria-hidden="true">${V[p.shots[0][0]] ? '▶ ' : ''}${runtime(p)}</span></span></span></a></li>`).join('') +
+    // a short channel ends with one off-air slot, so it reads as the end of the schedule, not a gap
+    CH.map((c, i) => { const used = P.filter(p => p.c === i).length; return used < ROWS ?
+      `<li class="off-li" aria-hidden="true" style="grid-column:${i + 1};grid-row:${used + 1}"><span class="off mono">Off air</span></li>` : ''; }).join('');
+  const narrow = matchMedia('(max-width: 1023px)');
   const rows = $$('.row', ls), chs = $('#chs');
   let sel = 0, ch = 0;
-  chs.innerHTML = CH.map((c, i) => `<button type="button" role="tab" class="ch" id="ch${i}" data-c="${i}" aria-controls="ls">` +
+  chs.innerHTML = CH.map((c, i) => `<button type="button" role="tab" class="ch" id="ch${i}" data-c="${i}" data-ch="${c.id}" aria-controls="ls">` +
     `<span class="ch-n">CH ${pad(i + 1)}</span><span class="ch-t">${c.t}</span><span class="ch-c">${P.filter(p => p.c === i).length}</span></button>`).join('');
   const tabs = $$('.ch', chs); chs.style.setProperty('--n', CH.length);
   // switching channel: only that channel's projects show, its first one previews, and the picture rolls like a tuner
@@ -1021,7 +1059,7 @@ document.body.classList.add('on-field', 'tv');
     ch = c;
     tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === c); t.tabIndex = i === c ? 0 : -1; });
     ls.setAttribute('aria-labelledby', 'ch' + c);
-    rows.forEach(r => r.parentElement.hidden = P[+r.dataset.k].c !== c);
+    rows.forEach(r => r.parentElement.hidden = narrow.matches && P[+r.dataset.k].c !== c);   // wide screens show every channel side by side
     if (pick) { sel = P.findIndex(p => p.c === c); preview(sel, true); }
     if (zap && !reduce()) { listV.classList.remove('zap'); void listV.offsetWidth; listV.classList.add('zap'); }
     if (zap) fn(`CH ${pad(c + 1)} ${CH[c].t}`);
@@ -1038,6 +1076,7 @@ document.body.classList.add('on-field', 'tv');
     if (listV.hidden || e.metaKey || e.ctrlKey || e.altKey || !ov.hidden) return;
     const c = +e.key - 1; if (c >= 0 && c < CH.length && /^[1-9]$/.test(e.key)) { setCh(c); tabs[c].focus({ focusVisible: false }); }
   });
+  narrow.addEventListener('change', () => setCh(ch, { pick: false, zap: false }));
   const visibleRows = () => rows.filter(r => !r.parentElement.hidden);
   // the incoming cover replaces the current one only once it is decoded; the latest choice wins
   let pvTok = 0, pvK = -1;
@@ -1066,7 +1105,7 @@ document.body.classList.add('on-field', 'tv');
       a.style.visibility = ''; requestAnimationFrame(() => a.classList.remove('old'));
       $$('.art', pvBox).forEach(o => { if (o !== a) { o.classList.add('old'); setTimeout(() => o.remove(), 180); } });
       if (!reduce()) { pvBox.classList.remove('trk'); void pvBox.offsetWidth; pvBox.classList.add('trk'); }   // the preview tracks in, like the deck
-      pvCap.innerHTML = `<b>${esc(p.t)}</b><span>${esc(shot[1])} · ${p.shots.length} img</span>`;
+      pvCap.innerHTML = `<b>${esc(p.t)}</b><span>CH ${pad(p.c + 1)} ${CH[p.c].t} · ${esc(p.meta[0])} · ${runtime(p)}</span>`;
     };
     (img.decode ? img.decode() : Promise.resolve()).then(done, done);
   }
@@ -1086,8 +1125,12 @@ document.body.classList.add('on-field', 'tv');
   pvBox.addEventListener('pointerleave', pvUnzoom);   // leaving the picture lets go of it
   rows.forEach((r, k) => {
     if (fine) r.addEventListener('pointerenter', () => { sel = k; preview(k); });
-    r.addEventListener('focus', () => { sel = k; preview(k); });
+    r.addEventListener('focus', () => { sel = k; preview(k); if (P[k].c !== ch) setCh(P[k].c, { pick: false, zap: false }); });
     r.addEventListener('keydown', e => {
+      const h = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (h && !narrow.matches) {   // across the guide: the same slot on the next channel, or its last one
+        e.preventDefault(); const c = (P[k].c + h + CH.length) % CH.length, col = rows.filter(x => P[+x.dataset.k].c === c);
+        const t = col[Math.min(slotRow[k], col.length - 1)]; setCh(c, { pick: false }); t.focus(); return; }
       const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
       e.preventDefault(); const v = visibleRows(), i = v.indexOf(r); v[(i + d + v.length) % v.length].focus();
     });
@@ -1106,7 +1149,7 @@ document.body.classList.add('on-field', 'tv');
     el.className = `layer ${kind(n)}`; el.dataset.n = n;
     el.style.width = w + 'px'; el.style.height = h + 'px';
     if (V[n] && !lo) {
-      const v = document.createElement('video'); v.muted = muted; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', '');
+      const v = document.createElement('video'); v.muted = muted; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', '');
       v.poster = url(n, M[n][2][Math.min(2, M[n][2].length - 1)]); v.src = V[n][0]; v.setAttribute('aria-label', `${p.t}, ${c}`);
       el.appendChild(v);
       el.insertAdjacentHTML('beforeend', `<div class="vcap mono" aria-hidden="true">${esc(c)} <span>${pad(j + 1)}/${pad(p.shots.length)}</span></div>`);
@@ -1264,7 +1307,6 @@ document.body.classList.add('on-field', 'tv');
   function paintSnd() { const b = $('#csSnd'); if (b) { b.textContent = muted ? 'Sound' : 'Mute'; b.setAttribute('aria-pressed', String(!muted)); } }
   function setPlay(on) {
     if (!cs) return;
-    if (on && cs.pos >= cs.total - .05) { cs.pos = 0; show(0, { pos: 0 }); }   // at the end of the tape, play rewinds first
     cs.play = on; if (on) unzoom();
     const v = curVideo(); if (v) { if (on) { syncVideo(v); v.play().catch(() => {}); } else v.pause(); }
     const b = $('#csPlay'); if (b) { b.textContent = on ? '❚❚' : '▶'; b.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
@@ -1279,12 +1321,9 @@ document.body.classList.add('on-field', 'tv');
       cs.pos = Math.max(0, Math.min(cs.total - .01, cs.pos + scan * dt * SCAN));
       const j = segAt(cs.pos); if (j !== cs.j) show(j, { pos: cs.pos }); else if (v) syncVideo(v);
     } else if (cs.play) {
-      if (v && !v.ended && v.readyState >= 2) cs.pos = a + Math.min(v.currentTime, b - a);
-      else if (!isV) cs.pos += dt;   // a piece of motion that is still loading holds the tape where it is
-      if ((v && v.ended) || (!isV && cs.pos >= b)) {
-        if (cs.j < cs.seg.length - 1) show(cs.j + 1, { pos: b });
-        else { cs.pos = cs.total; setPlay(false); }
-      }
+      // no tape to run any more: stills stay until you move, and a reel plays on a loop while it is up
+      if (!isV) cs.play = false;
+      else if (v && v.readyState >= 2) cs.pos = a + Math.min(v.currentTime, b - a);
     }
     paintTape();
     if (cs.play || scan || performance.now() < flashT) raf = requestAnimationFrame(loop); else lastT = 0;
@@ -1511,7 +1550,7 @@ document.body.classList.add('on-field', 'tv');
       } else if (name !== 'case') scrollTo(0, 0);
       if (name !== 'case' && ov.hidden) document.title = name === 'list' ? 'Work — LASCU' : 'LASCU — Juan Lascurain';
     }
-    if (prev && prev !== name && name !== 'case') fn(name === 'list' ? '■ STOP · INDEX' : '◀◀ REW · HOME');
+    if (prev && prev !== name && name !== 'case') fn(name === 'list' ? '■ GUIDE' : '◀◀ REW · HOME');
     else if (name === 'case' && prev !== name || name === 'case' && cs0 !== k) hitOnly();
     shown = name;
     if (!ov.hidden) return;
