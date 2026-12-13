@@ -468,7 +468,7 @@
 
   /* ---------- the index as a shelf of VHS spines ---------- */
   .tv .ls, .ls.sp { border-top: 0; display: grid; gap: 7px; padding-top: 2px; }
-  [data-ch="apparel"] { --cc: #ff4a2e; } [data-ch="flyers"] { --cc: #19c3ea; } [data-ch="identity"] { --cc: #2fbf55; } [data-ch="motion"] { --cc: #f4c400; }
+  [data-ch="apparel"] { --cc: #ff4a2e; } [data-ch="flyers"] { --cc: #19c3ea; } [data-ch="identity"] { --cc: #2fbf55; } [data-ch="motion"] { --cc: #f4c400; } [data-ch="web"] { --cc: #d23fd0; }
   .tv #list .spine { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr) 9ch; align-items: stretch; column-gap: 0; min-height: 68px; padding: 0;
     border: 0; border-radius: 3px; color: #e9ebe5; background: linear-gradient(#262826, #161716 38%, #0c0d0c);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), inset 0 -2px 0 rgba(0, 0, 0, .55), 0 8px 16px -10px rgba(0, 0, 0, .55);
@@ -509,6 +509,25 @@
   .crt.hit::after { animation: hit .16s steps(2, end); }
   @keyframes hit { 0% { opacity: .55; transform: translate(-17px, 9px); } 50% { opacity: .3; transform: translate(11px, -23px); } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .crt.hit::after, .vfn.on, .pv-box.trk::after { animation: none; } .vfn.on { opacity: 1; } }
+
+  /* signal strength: a fast pointer tears the picture, a still one clears it, an open piece locks it sharp */
+  .tear { position: absolute; left: -3%; right: -3%; top: var(--ty, 40%); height: 5vh; opacity: calc(var(--sig, 0) * .9); mix-blend-mode: multiply;
+    background: linear-gradient(transparent, var(--trk) 30%, var(--trk) 70%, transparent), var(--noise) 0 0 / 160px; translate: calc(var(--jx, 0px) * 3) 0; }
+  .tear + .tear { top: var(--ty2, 70%); height: 2.4vh; translate: calc(var(--jx, 0px) * -4) 0; }
+  [data-theme="dark"] .tear { mix-blend-mode: screen; }
+  .crt::after { opacity: calc(var(--sig, 0) * .24); }
+  .tv #cols, .tv #list .lv, .tv .pv-box { translate: var(--jx, 0px) 0; }
+  .sig { display: none; }
+  .tv .sig { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 2px; height: 15px; pointer-events: none; }
+  .sig i { width: 3px; background: currentColor; transition: opacity .12s steps(1, end); }
+  .sig i:nth-child(1) { height: 20%; } .sig i:nth-child(2) { height: 40%; } .sig i:nth-child(3) { height: 60%; } .sig i:nth-child(4) { height: 80%; } .sig i:nth-child(5) { height: 100%; }
+  .sig[data-b="1"] i:nth-child(n+2), .sig[data-b="2"] i:nth-child(n+3), .sig[data-b="3"] i:nth-child(n+4), .sig[data-b="4"] i:nth-child(n+5) { opacity: .2; }
+  .sig b { font-weight: 400; margin-left: 7px; line-height: 15px; transform: translateY(2px); }
+  .sig b::after { content: 'SIG'; }
+  .sig.lock b::after { content: 'LOCK'; }
+  .sig.lock { color: var(--ink); }
+  @media (max-width: 599px) { .tv .sig { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .tear { display: none; } .crt::after { opacity: 0; } .tv #cols, .tv #list .lv, .tv .pv-box { translate: none; } }
 
   /* ---------- below desktop ---------- */
   @media (max-width: 1023px) {
@@ -558,6 +577,7 @@
     .osd { font-size: 19px; }
     .ch { padding: 8px 9px 7px; }
     .ch-t { font-size: 21px; }
+    .chs { grid-template-columns: repeat(min(var(--n, 2), 3), minmax(0, 1fr)); }   /* five channels wrap three and two instead of crushing the names */
     .tv .hd { font-size: 20px; }
     .tv #themeT { display: none; }   /* the half-moon alone; the button keeps its label for screen readers */
     .osd-2 { display: none; }
@@ -579,6 +599,7 @@
 
 <header class="hd lab">
   <a href="#/" class="home" aria-label="LASCU, home"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg>LASCU</a>
+  <span class="sig" id="sig" data-b="5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></span>
   <nav aria-label="Main">
     <a href="#/work" data-nav="work"><span class="u">Work</span></a>
     <a href="#/info" data-nav="info"><span class="u">Info / Contact</span></a>
@@ -600,7 +621,7 @@
   <p class="pk-bar"><span id="pkCap"></span><a id="pkGo" href="#/work">Open project →</a></p></div>
 <div class="osd osd-l" aria-hidden="true"><span><span class="o-play"><span class="blink">▶</span> PLAY</span><span class="o-idx">CH <span id="osdC">01</span> · <span id="osdI">01</span></span></span><span class="osd-2">SP</span></div>
 <div class="osd osd-r" aria-hidden="true"><span id="osdT">0:00:00</span><span class="osd-2" id="osdD"></span></div>
-<div class="crt" aria-hidden="true"><i class="grain"></i><i class="band"></i></div>
+<div class="crt" aria-hidden="true"><i class="grain"></i><i class="band"></i><i class="tear"></i><i class="tear"></i></div>
 
 <main id="list" hidden aria-labelledby="workH">
   <div class="lv">
@@ -635,7 +656,7 @@
 document.body.classList.add('on-field', 'tv');
 (() => {
   // name: [width, height, available widths, transparent cut-out?]
-  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-sun-front":[2898,2655,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"summit-range":[3743,3429,[400,800,1400,2400],1],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-file-art":[3629,2162,[400,800,1400,2400],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"reborn-tags":[2956,3000,[400,800,1400,2400],1,"w"],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"safeplace-art":[2400,2400,[400,800,1400,2400],1],"ecco-back":[2090,1668,[400,800,1400,2090],1],"ecco-front":[2091,1653,[400,800,1400,2091],1],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"keagan":[1977,1694,[400,800,1400,1977],1],"looped":[2160,2700,[400,800,1400,2160],1,"k"],"boiler-crew":[2160,3745,[400,800,1400,2160],1,"k"],"golden-circle":[1997,3349,[400,800,1400,1997],1],"sp-signal":[3840,2160,[400,800,1400,2400],0],"sp-portrait":[2048,2290,[400,800,1400,2048],0],"sp-raptor":[3840,2160,[400,800,1400,2400],0],"sp-scale":[2048,2290,[400,800,1400,2048],0],"sp-seal":[2048,2290,[400,800,1400,2048],0],"sp-trail":[2048,2290,[400,800,1400,2048],0],"sp-trims":[3840,2160,[400,800,1400,2400],0],"sp-cap":[2048,2290,[400,800,1400,2048],0],"sp-posters":[3840,2160,[400,800,1400,2400],0],"sp-depot":[2048,2290,[400,800,1400,2048],0],"sp-crown":[2048,2290,[400,800,1400,2048],0],"sp-registry":[2048,2290,[400,800,1400,2048],0],"d420-cover":[2501,1405,[400,800,1400,2400],0],"d420-system":[2501,1405,[400,800,1400,2400],0],"d420-smoke":[1240,1554,[400,800,1240],0],"d420-mark":[2501,1405,[400,800,1400,2400],0],"d420-palette":[2501,1405,[400,800,1400,2400],0],"d420-script":[2501,1405,[400,800,1400,2400],0],"d420-flyers":[2501,1405,[400,800,1400,2400],0],"d420-cards":[2501,1405,[400,800,1400,2400],0],"d420-passes":[2501,1405,[400,800,1400,2400],0],"d420-bylaws":[2501,1405,[400,800,1400,2400],0],"d420-tags":[2501,1405,[400,800,1400,2400],0],"d420-stickers":[2501,1405,[400,800,1400,2400],0],"d420-tray":[2501,1405,[400,800,1400,2400],0],"d420-ledger":[1240,1554,[400,800,1240],0]};
+  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-sun-front":[2898,2655,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"summit-range":[3743,3429,[400,800,1400,2400],1],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-file-art":[3629,2162,[400,800,1400,2400],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"reborn-tags":[2956,3000,[400,800,1400,2400],1,"w"],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"safeplace-art":[2400,2400,[400,800,1400,2400],1],"ecco-back":[2090,1668,[400,800,1400,2090],1],"ecco-front":[2091,1653,[400,800,1400,2091],1],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"keagan":[1977,1694,[400,800,1400,1977],1],"looped":[2160,2700,[400,800,1400,2160],1,"k"],"boiler-crew":[2160,3745,[400,800,1400,2160],1,"k"],"golden-circle":[1997,3349,[400,800,1400,1997],1],"sp-signal":[3840,2160,[400,800,1400,2400],0],"sp-portrait":[2048,2290,[400,800,1400,2048],0],"sp-raptor":[3840,2160,[400,800,1400,2400],0],"sp-scale":[2048,2290,[400,800,1400,2048],0],"sp-seal":[2048,2290,[400,800,1400,2048],0],"sp-trail":[2048,2290,[400,800,1400,2048],0],"sp-trims":[3840,2160,[400,800,1400,2400],0],"sp-cap":[2048,2290,[400,800,1400,2048],0],"sp-posters":[3840,2160,[400,800,1400,2400],0],"sp-depot":[2048,2290,[400,800,1400,2048],0],"sp-crown":[2048,2290,[400,800,1400,2048],0],"sp-registry":[2048,2290,[400,800,1400,2048],0],"d420-cover":[2501,1405,[400,800,1400,2400],0],"d420-system":[2501,1405,[400,800,1400,2400],0],"d420-smoke":[1240,1554,[400,800,1240],0],"d420-mark":[2501,1405,[400,800,1400,2400],0],"d420-palette":[2501,1405,[400,800,1400,2400],0],"d420-script":[2501,1405,[400,800,1400,2400],0],"d420-flyers":[2501,1405,[400,800,1400,2400],0],"d420-cards":[2501,1405,[400,800,1400,2400],0],"d420-passes":[2501,1405,[400,800,1400,2400],0],"d420-bylaws":[2501,1405,[400,800,1400,2400],0],"d420-tags":[2501,1405,[400,800,1400,2400],0],"d420-stickers":[2501,1405,[400,800,1400,2400],0],"d420-tray":[2501,1405,[400,800,1400,2400],0],"d420-ledger":[1240,1554,[400,800,1240],0],"ry-hoja":[1600,900,[400,800,1400,1600],0],"ry-idea":[1600,900,[400,800,1400,1600],0],"ry-marcas":[1600,900,[400,800,1400,1600],0],"ry-color":[1600,900,[400,800,1400,1600],0],"ry-apps":[1600,900,[400,800,1400,1600],0],"ry-feed":[1600,900,[400,800,1400,1600],0],"ry-feed-real":[1600,900,[400,800,1400,1600],0],"ry-pegatinas":[1600,900,[400,800,1400,1600],0],"ry-mac":[1600,900,[400,800,1400,1600],0],"ry-sobre":[1080,1350,[400,800,1080],0],"ry-hoodie":[1080,1350,[400,800,1080],0],"ry-flatlay":[1080,1350,[400,800,1080],0],"ry-espalda":[1080,1350,[400,800,1080],0],"ry-cual":[1080,1350,[400,800,1080],0],"ry-tarro":[1080,1350,[400,800,1080],0],"ry-mesa":[1080,1350,[400,800,1080],0],"ry-r-patron":[1080,1920,[400,800,1080],0],"ry-r-pieza":[1080,1920,[400,800,1080],0],"ry-r-cual":[1080,1920,[400,800,1080],0],"ry-r-pegatinas":[1080,1920,[400,800,1080],0],"lascu-poster-wall":[2400,1600,[400,800,1400,2400],0],"lascu-wild-posting":[2400,1600,[400,800,1400,2400],0],"lascu-cards-stone":[1600,2000,[400,800,1400,1600],0],"lascu-tote":[1600,2000,[400,800,1400,1600],0],"lascu-hang-tags":[1600,2000,[400,800,1400,1600],0],"lascu-macbook-sticker":[2400,1600,[400,800,1400,2400],0],"lascu-sticker-sheet":[2400,1600,[400,800,1400,2400],0],"lascu-release-001":[1000,1414,[400,800,1000],0],"lascu-release-002":[1000,1414,[400,800,1000],0],"lascu-release-003":[1000,1414,[400,800,1000],0],"d420-reel":[1920,1080,[400,800,1400,1920],0],"pf-gate":[2880,1800,[400,800,1400,2400],0],"pf-field":[2880,1800,[400,800,1400,2400],0],"pf-list":[2880,1800,[400,800,1400,2400],0],"pf-case":[2880,1800,[400,800,1400,2400],0],"pf-dark-field":[2880,1800,[400,800,1400,2400],0],"pf-dark-list":[2880,1800,[400,800,1400,2400],0],"pf-mobile":[2400,1600,[400,800,1400,2400],0]};
 
   const LASCU = 'Design + DJ set as LASCU';
   // Each project opens on its strongest application, then the artwork, then further applications.
@@ -676,20 +697,31 @@ document.body.classList.add('on-field', 'tv');
       ['sp-trims', 'Trims and labels'], ['sp-seal', 'Refuge seal'], ['sp-scale', 'Visibility scale'],
       ['sp-trail', 'Trail'], ['sp-cap', 'Watch cap, woven label'], ['sp-posters', 'Poster series'],
       ['sp-depot', 'Depot'], ['sp-crown', 'Crown embroidery'], ['sp-registry', 'Shelter registry card']] },
+    { s: 'ryoku', t: 'RYOKU', d: 'Identity', y: '2026', meta: ['Streetwear label, Madrid', 'Identity proposal', 'Art direction'], shots: [
+      ['ry-hoja','Pattern sheet, key visual'],['ry-idea','The idea: every piece is cut on the table'],['ry-marcas','Marks, untouched'],['ry-color','Colour and type'],['ry-apps','Hang tag, neck label, shipping label'],['ry-pegatinas','Sticker sheet N\u00ba 002'],['ry-mac','Stickers on the lid'],['ry-sobre','Pattern N\u00ba 002, drop post'],['ry-hoodie','Piece 01, hoodie'],['ry-flatlay','The table'],['ry-espalda','Back print'],['ry-cual','A or B?'],['ry-tarro','Jar and lighter'],['ry-mesa','Sticker table'],['ry-feed','The feed is the table'],['ry-feed-real','Same sheet, steel table']] },
+    { s: 'lascu', t: 'LASCU', d: 'Identity', y: '2026', meta: ['Own label', 'Brand identity', 'Design'], shots: [
+      ['lascu-poster-wall','Release poster'],['lascu-wild-posting','Wild posting'],['lascu-release-001','Release 001, Made slowly, said once'],['lascu-release-002','Release 002, Numbered, dated and kept'],['lascu-release-003','Release 003, For those who listen twice'],['lascu-cards-stone','Cards'],['lascu-hang-tags','Hang tags'],['lascu-tote','Tote'],['lascu-macbook-sticker','Sticker'],['lascu-sticker-sheet','Sticker sheet']] },
+    { s: 'district-420-reel', t: 'District 420 Reel', d: 'Motion', y: '2026', meta: ['Private social club', 'Edit, 120 BPM', '22 s, no sound'], shots: [
+      ['d420-reel','Reel, cut from the identity boards']] },
+    { s: 'ryoku-reels', t: 'RYOKU Reels', d: 'Motion', y: '2026', meta: ['Streetwear label, Madrid', 'Vertical reels', '1080 \u00d7 1920, no sound'], shots: [
+      ['ry-r-patron','Pattern: the cut draws itself, three pieces come in'],['ry-r-pieza','The piece: the tee traced stitch by stitch'],['ry-r-cual','A or B? Steel table'],['ry-r-pegatinas','Stickers fall one by one on the lid']] },
+    { s: 'lascu-portfolio', t: 'LASCU Portfolio', d: 'Web', y: '2026', meta: ['This site', 'Design and build', 'Tape interface'], shots: [
+      ['pf-field','Landing: the work field'],['pf-gate','Entry screen'],['pf-list','Index: tape spines'],['pf-case','Project tape'],['pf-dark-field','Dark tube'],['pf-dark-list','Index, dark tube'],['pf-mobile','On a phone']] },
   ];
   // the work is split into channels; projects keep their order inside each channel and are numbered straight through
   // only channels that hold work are on the dial; a project not listed here is Apparel
-  const CH_ALL = [{ id: 'apparel', t: 'Apparel' }, { id: 'flyers', t: 'Flyers' }, { id: 'identity', t: 'Identity' }, { id: 'motion', t: 'Motion' }];
-  const CH_OF = { 'boiler-crew': 'flyers', 'golden-circle': 'flyers', 'looped': 'flyers', 'district-420': 'identity', 'safe-place-ny': 'identity' };
+  const CH_ALL = [{ id: 'apparel', t: 'Apparel' }, { id: 'flyers', t: 'Flyers' }, { id: 'identity', t: 'Identity' }, { id: 'motion', t: 'Motion' }, { id: 'web', t: 'Web' }];
+  const CH_OF = { 'boiler-crew': 'flyers', 'golden-circle': 'flyers', 'looped': 'flyers', 'district-420': 'identity', 'safe-place-ny': 'identity', 'ryoku': 'identity', 'lascu': 'identity', 'district-420-reel': 'motion', 'ryoku-reels': 'motion', 'lascu-portfolio': 'web' };
   const CH = CH_ALL.filter(c => P.some(p => (CH_OF[p.s] || 'apparel') === c.id));
   P.forEach(p => p.c = CH.findIndex(c => c.id === (CH_OF[p.s] || 'apparel')));
-  // Motion pieces: name -> [file, seconds]. The poster is the image of the same name in M (that also gives the size and the thumbnail).
-  const V = {};
+  // Motion pieces: name -> [file, seconds, has sound]. The poster is the image of the same name in M (that also gives the size and the thumbnail).
+  const V = { 'd420-reel': ['video/d420-reel.mp4', 22], 'ry-r-patron': ['video/ry-r-patron.mp4', 12.5], 'ry-r-pieza': ['video/ry-r-pieza.mp4', 9.5],
+    'ry-r-cual': ['video/ry-r-cual.mp4', 12.5], 'ry-r-pegatinas': ['video/ry-r-pegatinas.mp4', 8.5] };
   const IMG_T = 6;   // on the tape, a still holds for this many seconds
   P.sort((a, b) => a.c - b.c);
   P.forEach((p, k) => p.n = String(k + 1).padStart(2, '0'));
   // full-bleed printed matter (no plain background to take out) gets a hairline paper edge
-  const SHEETS = new Set(['soviet-s0brazy', ...Object.keys(M).filter(n => /^(d420|sp)-/.test(n))]);
+  const SHEETS = new Set(['soviet-s0brazy', ...Object.keys(M).filter(n => /^(d420|sp|ry|lascu|pf)-/.test(n))]);
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -963,7 +995,7 @@ document.body.classList.add('on-field', 'tv');
   const listV = $('#list'), ls = $('#ls'), pvBox = $('#pvBox'), pvCap = $('#pvCap');
   $('#workN').textContent = `${P.length} projects · ${CH.length} channels · 2021\u2060–\u20602026`;   // the years never split across lines
   // the index is a shelf of tapes, spine out: a paper label in the channel's colour, the running time at the end
-  const runtime = p => { const t = p.shots.reduce((a, [n]) => a + (V[n] ? V[n][1] : IMG_T), 0); return `${Math.floor(t / 60)}:${pad(t % 60)}`; };
+  const runtime = p => { const t = Math.round(p.shots.reduce((a, [n]) => a + (V[n] ? V[n][1] : IMG_T), 0)); return `${Math.floor(t / 60)}:${pad(t % 60)}`; };
   ls.innerHTML = P.map((p, k) => `<li><a class="row spine" href="#/work/${p.s}" data-k="${k}" data-ch="${CH[p.c].id}" aria-label="${esc(p.t)}, ${esc(p.d)}, ${p.y}, ${p.shots.length} ${V[p.shots[0][0]] ? 'pieces' : 'images'}">` +
     `<span class="sp-grip" aria-hidden="true"></span><span class="sp-lab"><span class="r-n mono">${p.n}</span><span class="r-t title">${esc(p.t)}</span>` +
     `<span class="r-d mono">${p.d}</span><span class="r-y mono">${p.y}</span></span>` +
@@ -1120,7 +1152,7 @@ document.body.classList.add('on-field', 'tv');
     const on = ths[j]; if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     $('#csCnt').textContent = `${pad(j + 1)} / ${pad(p.shots.length)}`;
     $('[data-d="1"]', view.case).disabled = j === p.shots.length - 1;
-    $('#csSnd').hidden = !V[n]; paintTape();
+    $('#csSnd').hidden = !(V[n] && V[n][2]); paintTape();
     history.replaceState(history.state, '', `#/work/${p.s}/${j + 1}`);
 
     const stage = $('.stage', view.case), zoom = $('.zoom', stage), hi = makeLayer(n, c, j, false);
@@ -1201,7 +1233,8 @@ document.body.classList.add('on-field', 'tv');
   let muted = true, raf = 0, lastT = 0, scan = 0, holdD = null, flashT = 0, flashD = 0;
   const SCAN = 7;   // tape seconds per second while scanning
   const tc = x => { x = Math.max(0, Math.floor(x)); return `${Math.floor(x / 3600)}:${pad(Math.floor(x / 60) % 60)}:${pad(x % 60)}`; };
-  const curVideo = () => { const l = cs && curLayer(); return l ? l.querySelector('video') : null; };
+  // only the layer of the piece the tape is on counts: while the next one loads, the one that just ended is still on screen
+  const curVideo = () => { const l = cs && curLayer(), v = l && l.querySelector('video'); return v && l.dataset.n === P[cs.k].shots[cs.j][0] ? v : null; };
   const segAt = x => { const i = cs.seg.findIndex(([a, b]) => x < b); return i < 0 ? cs.seg.length - 1 : i; };
   function syncVideo(v = curVideo()) {
     if (!v || !cs) return; const t = Math.max(0, cs.pos - cs.seg[cs.j][0]);
@@ -1230,14 +1263,14 @@ document.body.classList.add('on-field', 'tv');
   function loop(t) {
     raf = 0; if (!cs || view.case.hidden) return;
     const dt = lastT ? Math.min(.1, (t - lastT) / 1000) : 0; lastT = t;
-    const [a, b] = cs.seg[cs.j], v = curVideo();
+    const [a, b] = cs.seg[cs.j], v = curVideo(), isV = !!V[P[cs.k].shots[cs.j][0]];
     if (scan) {
       cs.pos = Math.max(0, Math.min(cs.total - .01, cs.pos + scan * dt * SCAN));
       const j = segAt(cs.pos); if (j !== cs.j) show(j, { pos: cs.pos }); else if (v) syncVideo(v);
     } else if (cs.play) {
       if (v && !v.ended && v.readyState >= 2) cs.pos = a + Math.min(v.currentTime, b - a);
-      else if (!v) cs.pos += dt;
-      if ((v && v.ended) || (!v && cs.pos >= b)) {
+      else if (!isV) cs.pos += dt;   // a piece of motion that is still loading holds the tape where it is
+      if ((v && v.ended) || (!isV && cs.pos >= b)) {
         if (cs.j < cs.seg.length - 1) show(cs.j + 1, { pos: b });
         else { cs.pos = cs.total; setPlay(false); }
       }
@@ -1376,6 +1409,35 @@ document.body.classList.add('on-field', 'tv');
     if (a.closest('.mode')) $('#mode').style.setProperty('--i', a.dataset.m === 'list' ? 1 : 0);   // the switch answers at once
     remember();
   }, true);
+
+
+  // Signal strength. Pointer speed is the signal: moving fast tears the picture (tracking bands, static, a slight slip),
+  // holding still clears it, and anything opened (a project tape, a peek, a zoom) locks it sharp. The meter in the header reads it.
+  const sigEl = $('#sig'), rootS = document.documentElement.style;
+  let sg = 0, sgT = 0, sgLast = null, sgRun = 0, sgLock = null, sgBars = -1, sgF = 0;
+  const sigLocked = () => shown === 'case' || document.body.classList.contains('peeking') || !!document.querySelector('.zoomed');
+  function sigKick() { if (!sgRun) sgRun = requestAnimationFrame(sigTick); }
+  function sigTick() {
+    sgRun = 0;
+    const lock = sigLocked();
+    if (lock || reduce()) sgT = 0;
+    sg += (sgT - sg) * (sgT > sg ? .45 : .14); sgT *= .8;
+    if (sg < .005 && sgT < .005) sg = sgT = 0;
+    rootS.setProperty('--sig', sg.toFixed(3));
+    rootS.setProperty('--jx', sg ? ((Math.random() - .5) * 2 * sg * 6).toFixed(1) + 'px' : '0px');
+    if (sg && ++sgF % 3 === 0) { rootS.setProperty('--ty', (8 + Math.random() * 74).toFixed(1) + '%'); rootS.setProperty('--ty2', (10 + Math.random() * 80).toFixed(1) + '%'); }
+    const bars = lock ? 5 : Math.max(1, Math.round(5 - sg * 4.6));
+    if (bars !== sgBars || lock !== sgLock) { sgBars = bars; sgLock = lock; sigEl.dataset.b = bars; sigEl.classList.toggle('lock', lock); }
+    if (sg || sgT) sigKick();
+  }
+  addEventListener('pointermove', e => {
+    const t = e.timeStamp;
+    if (sgLast && t - sgLast[2] < 120) { const v = Math.hypot(e.clientX - sgLast[0], e.clientY - sgLast[1]) / Math.max(t - sgLast[2], 8);
+      sgT = Math.max(sgT, Math.min(1, (v - .7) / 3.2)); }
+    sgLast = [e.clientX, e.clientY, t]; sigKick();
+  }, { passive: true });
+  addEventListener('wheel', e => { if (document.body.classList.contains('on-field')) { sgT = Math.max(sgT, Math.min(.8, Math.abs(e.deltaY) / 400)); sigKick(); } }, { passive: true });
+  ['hashchange', 'click', 'keyup', 'transitionend', 'animationend'].forEach(ev => addEventListener(ev, () => sigKick(), { passive: true }));
 
   // the deck's function readout: says what the last move did, then clears; the static masks the swap
   const vfn = $('#vfn'), crt = $('.crt');
