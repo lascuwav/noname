@@ -350,6 +350,14 @@
   .tv .stage.trk::after { animation: trk .5s cubic-bezier(.4, 0, .6, 1); }
   @keyframes trk { from { opacity: 1; transform: translateY(-100%); } to { opacity: 1; transform: translateY(720%); } }
 
+  /* lightbox: the tape is paused on one frame. The bar is the deck's readout; the picture itself stays clean, above the screen effects */
+  .lb-osd { display: none; }
+  .tv .lb-bar { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .4), 1px 0 rgba(0, 190, 230, .4); border-bottom: 2px solid var(--ink); gap: 16px; }
+  .tv .lb-osd { display: inline; flex: none; }
+  .tv .lb-bar button { padding: 9px 12px 7px; border: 1.5px solid var(--ink); text-transform: uppercase; }
+  .tv .lb-bar button:hover { background: var(--ink); color: var(--paper); text-shadow: none; }
+  .tv .lb.open .lb-st img { animation: tubeT .36s cubic-bezier(.2, .9, .25, 1) both; }
+
   /* info: the same screen as a deck's menu page; section labels are lit bars, the readouts are VT323 */
   body:has(#info:not([hidden])) .osd { display: none; }
   .tv .in-h { text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75);
@@ -399,6 +407,7 @@
     .w-top { flex-direction: column; align-items: flex-start; gap: 10px; }
     .w-n { text-align: left; }
     .osd { font-size: 19px; }
+    .lb-p { display: none; }
     .osd-2 { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -465,7 +474,7 @@
 </div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
-  <div class="lb-bar mono"><span class="lb-cap" id="lbCap"></span><button type="button" id="lbOne">Actual size</button><button type="button" id="lbX">Close</button></div>
+  <div class="lb-bar mono"><span class="lb-osd" aria-hidden="true"><span class="blink">❚❚</span><span class="lb-p"> PAUSE</span></span><span class="lb-cap" id="lbCap"></span><button type="button" id="lbOne">Actual size</button><button type="button" id="lbX">Close</button></div>
   <div class="lb-st" id="lbSt"><img alt="" id="lbImg"></div>
 </div>
 <p class="vh" aria-live="polite" id="live"></p>
