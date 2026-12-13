@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LASCU — Juan Lascurain</title>
-<meta name="claude:search" content="A designer and DJ's portfolio site. A CRT screen (light or dark) that opens on one endless dark table of all the work: garments as cut-outs and branding pieces as cards in alternating columns, wrapping in every direction. It glides on its own; you can drag and fling it, and it tilts with your speed, while the LASCU name sits large in the middle, inverting whatever passes under it. Pointing at a piece stops the glide, lifts it and names its project; a click opens it. The Work index is a programme guide in two channels, Apparel and Identity; each project scrolls piece by piece. On the index preview and on a project page a click zooms into the picture. It looks like an old television, with scanlines, grain and colour ghosting.">
+<meta name="claude:search" content="A designer and DJ's portfolio site. A CRT screen (light or dark) that opens on one endless dark table of all the work: garments as cut-outs and branding pieces as cards in alternating columns, wrapping in every direction. It glides on its own; you can drag and fling it, and it tilts with your speed, while the LASCU name stands large in the bottom left on a dark edge. Pointing at a piece stops the glide, lifts it and names its project; a click opens it. The Work index is a programme guide in two channels, Apparel and Identity; each project scrolls piece by piece. On the index preview and on a project page a click zooms into the picture. It looks like an old television, with scanlines, grain and colour ghosting.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, visual identity, motion and art direction.">
 <meta name="color-scheme" content="light dark">
@@ -119,10 +119,11 @@
   /* the edges fall into the dark, so the header and the line read over anything */
   #field::before, #field::after { content: ''; position: absolute; left: 0; right: 0; z-index: 5; pointer-events: none; }
   #field::before { top: 0; height: calc(var(--hd) + 80px); background: linear-gradient(rgba(4, 5, 5, .82), transparent); }
-  #field::after { bottom: 0; height: min(34vh, 300px); background: linear-gradient(transparent, rgba(4, 5, 5, .94) 78%); }
-  /* the name sits in the middle, inverting whatever passes under it */
-  .on-field .name { color: #fff; mix-blend-mode: difference; }
-  .on-field .mark { font-size: clamp(88px, 17vw, 300px); }
+  #field::after { bottom: 0; height: min(46vh, 420px); background: linear-gradient(transparent, rgba(4, 5, 5, .7) 45%, rgba(4, 5, 5, .95) 82%); }
+  /* the name anchors the bottom left, standing on the line, over the dark edge */
+  .on-field .name { color: #f2f4ee; left: var(--m); top: auto; bottom: calc(70px + env(safe-area-inset-bottom)); transform: none; text-align: left; }
+  .on-field .mark { font-size: clamp(80px, 11.5vw, 200px); margin-left: -.04em; }
+  @media (max-width: 699px) { .on-field .mark { font-size: min(96px, 24vw); } }
   .on-field .line { position: fixed; left: var(--m); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 6; max-width: calc(100vw - 2 * var(--m) - 400px);
     flex-direction: row; justify-content: flex-start; align-items: center; color: #f2f4ee; }
   .on-field .line > :first-child { margin-left: 0; }
@@ -295,7 +296,7 @@
   .on-field .mark { color: inherit; text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75), var(--glow);
     -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
   /* now and then a scan row slips, one letter at a time */
-  #field:not(.intro) .mark span { animation: jit 7s steps(1, end) infinite; animation-delay: calc(var(--i) * -1.7s); }
+  #field:not(.intro) .mark span { animation: jit 19s steps(1, end) infinite; animation-delay: calc(var(--i) * -3.9s); }
   @keyframes jit { 0%, 93% { transform: none; } 94% { transform: translateX(.05em); } 95% { transform: translateX(-.035em) skewX(-8deg); } 96% { transform: none; } }
   .on-field .line { font: 400 21px/1 'VT323', var(--mono); letter-spacing: .08em; margin: 0; text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
   .tv :is(.w-h, .cs-t, .in-h) { text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75);
@@ -669,8 +670,12 @@ document.body.classList.add('on-field', 'tv');
   function cvStop() { cancelAnimationFrame(cv.raf); cv.run = false; setHot(null); cur.classList.remove('on'); }
   // on narrower screens the caption stands above the line
   function layoutCap() {
+    const W = innerWidth, H = innerHeight, name = $('#field .name');
+    // the name stands on the line; on a phone the caption stands on the name, on a tablet beside it
+    name.style.bottom = (H - lineEl.getBoundingClientRect().top + (W < 700 ? 6 : 10)).toFixed(0) + 'px';
     airCap.style.bottom = '';
-    if (innerWidth < 1100) airCap.style.bottom = (innerHeight - lineEl.getBoundingClientRect().top + (innerWidth < 700 ? 14 : 20)).toFixed(0) + 'px';
+    if (W < 700) airCap.style.bottom = (H - name.getBoundingClientRect().top + 16).toFixed(0) + 'px';
+    else if (W < 1100) airCap.style.bottom = (H - lineEl.getBoundingClientRect().top + 20).toFixed(0) + 'px';
   }
   // the caption names what is pointed at; otherwise it is the way into the index
   function capAll() {
