@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LASCU — Juan Lascurain</title>
-<meta name="claude:search" content="A designer and DJ's portfolio site. A VHS-style entry screen opens onto a bright CRT screen where apparel graphics, flyers and artwork drift behind the name LASCU. Visitors click a piece to open it in a centred viewer, switch to a list of projects, or open the contact page. It looks like tape playback on an old television, with scanlines, colour ghosting and a camcorder readout.">
+<meta name="claude:search" content="A designer and DJ's portfolio site. A VHS-style entry screen opens onto a CRT screen (light or dark) where apparel graphics, flyers and artwork drift behind the name LASCU. Visitors click a piece to open it in a centred viewer, switch to a list of projects, or open the contact page. It looks like tape playback on an old television, with scanlines, colour ghosting and a camcorder readout.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, flyers, visual identity and art direction.">
 <meta name="color-scheme" content="light dark">
@@ -282,12 +282,18 @@
      scanlines, grain, a rolling band and rounded tube corners over everything; the name is sliced into
      scan rows with colour ghosting, as on the entry screen; a camcorder readout sits in the corners.
      The work keeps its own colour. One palette in both themes. */
-  body.tv { --paper: #e8eae4; --ink: #0d0e0d; --mute: #5f645e; --line: #c4c8c1; --hi: #dadcd5; color-scheme: light; }
+  body.tv { --paper: #e8eae4; --ink: #0d0e0d; --mute: #5f645e; --line: #c4c8c1; --hi: #dadcd5; color-scheme: light;
+    --scr: #f6f7f2, #e6e8e2 55%, #c9ccc4; --vig: rgba(20, 24, 20, .32); --scan: rgba(0, 0, 0, .085); --band: rgba(255, 255, 255, .22);
+    --grain: .07; --trk: rgba(236, 238, 232, .82); --inv-mute: #b5bab3; --glow: 0 0 0 transparent; }
+  /* the dark theme is the same set switched to a dark tube: phosphor-white ink, deeper scanlines, a faint green glow */
+  [data-theme="dark"] body.tv { --paper: #070808; --ink: #eef0ea; --mute: #8b908a; --line: #2b2e2c; --hi: #141615; color-scheme: dark;
+    --scr: #141816, #080909 55%, #020202; --vig: rgba(0, 0, 0, .7); --scan: rgba(0, 0, 0, .3); --band: rgba(220, 255, 235, .05);
+    --grain: .06; --trk: rgba(26, 29, 27, .88); --inv-mute: #50554f; --glow: 0 0 .22em rgba(225, 255, 235, .35); }
   html:has(body.tv) { background: #e8eae4; }
-  .on-field #field { background: radial-gradient(120% 95% at 50% 45%, #f6f7f2 0%, #e6e8e2 55%, #c9ccc4 100%); }
+  html[data-theme="dark"]:has(body.tv) { background: #070808; }
+  .on-field #field { background: radial-gradient(120% 95% at 50% 45%, var(--scr)); }
   .tv .hd { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
-  .tv .theme { display: none; }
-  .on-field .mark { color: #0d0e0d; text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75);
+  .on-field .mark { color: var(--ink); text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75), var(--glow);
     -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
   /* now and then a scan row slips, one letter at a time */
   #field:not(.intro) .mark span { animation: jit 7s steps(1, end) infinite; animation-delay: calc(var(--i) * -1.7s); }
@@ -298,7 +304,7 @@
   .tv .mode { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .08em; }
   .tv .mode a { padding: 10px 16px 8px; }
   .osd { display: none; position: fixed; z-index: 41; bottom: calc(20px + env(safe-area-inset-bottom)); gap: 6px; pointer-events: none;
-    font: 400 22px/1 'VT323', var(--mono); letter-spacing: .08em; color: #0d0e0d; text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
+    font: 400 22px/1 'VT323', var(--mono); letter-spacing: .08em; color: var(--ink); text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
   .tv .osd { display: grid; }
   .osd-l { left: var(--m); }
   .o-idx, .on-field .o-idx { display: none; }
@@ -308,12 +314,12 @@
   .blink { animation: blink 1s steps(1, end) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
   .crt { display: none; position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; border-radius: clamp(12px, 2.6vw, 34px);
-    box-shadow: 0 0 0 80px #000, inset 0 0 12vmin rgba(20, 24, 20, .32); }
+    box-shadow: 0 0 0 80px #000, inset 0 0 12vmin var(--vig); }
   .tv .crt { display: block; }
-  .crt::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, .085) 2px 3px); }
-  .grain { position: absolute; inset: -60px; background: var(--noise) 0 0 / 160px; opacity: .07; animation: grain .9s steps(1, end) infinite; }
+  .crt::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 2px, var(--scan) 2px 3px); }
+  .grain { position: absolute; inset: -60px; background: var(--noise) 0 0 / 160px; opacity: var(--grain); animation: grain .9s steps(1, end) infinite; }
   @keyframes grain { 0% { transform: none; } 20% { transform: translate(-37px, 21px); } 40% { transform: translate(23px, -41px); } 60% { transform: translate(-13px, 47px); } 80% { transform: translate(41px, 9px); } }
-  .band { position: absolute; left: 0; right: 0; top: 0; height: 22vh; background: linear-gradient(transparent, rgba(255, 255, 255, .22) 50%, transparent); animation: roll 9s linear infinite; }
+  .band { position: absolute; left: 0; right: 0; top: 0; height: 22vh; background: linear-gradient(transparent, var(--band) 50%, transparent); animation: roll 9s linear infinite; }
   @keyframes roll { from { transform: translateY(-25vh); } to { transform: translateY(105vh); } }
   /* the picture comes on: the dark tube opens from its centre line as the entry screen switches off */
   .boot { position: absolute; inset: 0; z-index: 8; opacity: 0; pointer-events: none; background: #000; }
@@ -329,9 +335,10 @@
   .tv .r-t { text-shadow: -.02em 0 rgba(255, 20, 60, .5), .02em 0 rgba(0, 190, 235, .5); }
   .tv .row { transition: none; }
   .tv .row.on { background: var(--ink); color: var(--paper); }
-  .tv .row.on .mono { color: #b5bab3; }
+  .tv .row.on .mono { color: var(--inv-mute); }
   .tv .row.on .r-n { color: var(--paper); }
   .tv .ls { border-top-width: 2px; }
+  .tv .theme { text-transform: uppercase; }
 
   /* project pages: the same screen; the piece changes with a tracking roll, the controls read as a deck */
   body.tv:has(#case:not([hidden])) .osd { display: none; }
@@ -346,7 +353,7 @@
   .tv .cs-n button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
   body.tv:has(#case:not([hidden])) .hd::after { display: none; }   /* nothing scrolls here: keep the header fade off the title */
   .stage::after { content: ''; position: absolute; left: -3%; right: -3%; top: 0; height: 14%; z-index: 3; pointer-events: none; opacity: 0;
-    background: linear-gradient(transparent, rgba(236, 238, 232, .82) 35%, rgba(236, 238, 232, .82) 65%, transparent), var(--noise) 0 0 / 160px; }
+    background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px; }
   .tv .stage.trk::after { animation: trk .5s cubic-bezier(.4, 0, .6, 1); }
   @keyframes trk { from { opacity: 1; transform: translateY(-100%); } to { opacity: 1; transform: translateY(720%); } }
 
@@ -372,7 +379,7 @@
   .tv .ov-x:hover { background: var(--ink); color: var(--paper); text-shadow: none; }
   .tv #info .copy:hover, .tv #info .copy.done { color: var(--ink); }
   .tv .ov.open::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 16vh; z-index: 2; pointer-events: none; opacity: 0;
-    background: linear-gradient(transparent, rgba(236, 238, 232, .82) 35%, rgba(236, 238, 232, .82) 65%, transparent), var(--noise) 0 0 / 160px;
+    background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px;
     animation: trk .55s cubic-bezier(.4, 0, .6, 1); }
 
   /* ---------- below desktop ---------- */
@@ -408,6 +415,8 @@
     .w-n { text-align: left; }
     .osd { font-size: 19px; }
     .lb-p { display: none; }
+    .tv .hd { font-size: 20px; }
+    .tv #themeT { display: none; }   /* the half-moon alone; the button keeps its label for screen readers */
     .osd-2 { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
