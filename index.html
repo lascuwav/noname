@@ -250,6 +250,8 @@
   .th:active .art { transform: scale(.9); }
   .th::after { content: ''; position: absolute; top: 0; bottom: 0; right: -10px; width: 2px; background: var(--ink); transform: scaleY(0); transition: transform .22s var(--spring); }
   .th[aria-current="true"]::after { transform: none; }
+  .th[aria-current="true"] { cursor: zoom-in; }
+  .stage.zoomed ~ .strip .th[aria-current="true"] { cursor: zoom-out; }
   .th.loading::after { animation: pulse .8s ease-in-out infinite alternate; }
   @keyframes pulse { to { opacity: .3; } }
   .cs-bot { position: fixed; left: var(--m); right: var(--m); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 4; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
@@ -988,7 +990,7 @@ document.body.classList.add('on-field', 'tv');
     cs.j = j; unzoom();
     // immediate feedback on the controls, before any pixels arrive
     const ths = $$('.th', view.case);
-    ths.forEach((b, i) => { b.setAttribute('aria-current', i === j); b.classList.toggle('loading', i === j); });
+    ths.forEach((b, i) => { b.setAttribute('aria-current', i === j); b.classList.toggle('loading', i === j); b.setAttribute('aria-label', `Image ${i + 1}: ${p.shots[i][1]}${i === j ? ', shown: press to zoom' : ''}`); });
     const on = ths[j]; if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     $('#csCnt').textContent = `${pad(j + 1)} / ${pad(p.shots.length)}`;
     $('[data-step="-1"]', view.case).disabled = j === 0;
@@ -1050,7 +1052,7 @@ document.body.classList.add('on-field', 'tv');
     });
   }
   view.case.addEventListener('click', e => {
-    const b = e.target.closest('.th'); if (b) return show(+b.dataset.j);
+    const b = e.target.closest('.th'); if (b) return +b.dataset.j === cs.j ? toggleZoom() : show(+b.dataset.j);   // the current thumbnail zooms the picture
     const s = e.target.closest('[data-step]'); if (s) return show(cs.j + +s.dataset.step);
     if (e.target.closest('.zoom') && !swiped && !zdragged) toggleZoom(e);
   });
