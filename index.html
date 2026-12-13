@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LASCU — Juan Lascurain</title>
-<meta name="claude:search" content="A designer and DJ's portfolio site. A CRT screen (light or dark) where apparel graphics drift behind the name LASCU, led by a small screen that flips through every project like changing channels. The Work index is a programme guide in two channels, Apparel and Identity; each project scrolls piece by piece. A click on the landing enlarges a piece in place, with a link to its project; on the index preview and on a project page a click zooms into the picture. It looks like an old television, with scanlines, grain and colour ghosting.">
+<meta name="claude:search" content="A designer and DJ's portfolio site. A CRT screen (light or dark) that opens on air: one featured project at a time fills the tube, as large as it fits, and the channel changes every few seconds, or by wheel, swipe, arrow keys or the channel numbers. The Work index is a programme guide in two channels, Apparel and Identity; each project scrolls piece by piece. A click on the landing enlarges a piece in place, with a link to its project; on the index preview and on a project page a click zooms into the picture. It looks like an old television, with scanlines, grain and colour ghosting.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, visual identity, motion and art direction.">
 <meta name="color-scheme" content="light dark">
@@ -84,42 +84,6 @@
   /* ---------- field: the work, drifting ---------- */
   #field { position: fixed; inset: 0; overflow: hidden; background: var(--paper); touch-action: none; user-select: none; -webkit-user-select: none; transition: opacity .2s var(--ease); }
   #field.leave { opacity: 0; }
-  #cols { position: absolute; inset: 0;
-    -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--hd) - 4px), #000 calc(var(--hd) + 60px), #000 calc(100% - 70px), transparent calc(100% - 14px));
-            mask-image: linear-gradient(to bottom, transparent calc(var(--hd) - 4px), #000 calc(var(--hd) + 60px), #000 calc(100% - 70px), transparent calc(100% - 14px)); }
-  .col { position: absolute; top: 0; left: 0; will-change: transform; }
-  .tile { position: absolute; display: block; opacity: 0; transform: scale(.94);
-    transition: opacity .5s var(--ease) var(--d, 0s), transform .6s var(--ease) var(--d, 0s); }
-  .tile img { width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
-  .tile.cut img { filter: var(--cut-s); }
-  .tile.flat img { box-shadow: 0 0 0 1px var(--line), 0 10px 26px -14px rgba(0, 0, 0, .45); }
-  .tile.vid::after { content: '▶'; position: absolute; left: 8px; bottom: 8px; font: 400 15px/1 'VT323', var(--mono); color: #fff; background: rgba(0, 0, 0, .62); padding: 3px 6px 2px; }
-  /* the scan: a channel-flipping screen in the drift */
-  .tile.scan img { position: absolute; width: auto; opacity: 0; }
-  .tile.scan img.on { opacity: 1; }
-  .tile.scan img.cut { filter: var(--cut-s); }
-  [data-theme="dark"] .tile.scan img.cut { filter: drop-shadow(0 0 .7px rgba(238, 240, 234, .38)) drop-shadow(0 0 10px rgba(238, 240, 234, .05)); }
-  .tile.scan img.flat { box-shadow: 0 0 0 1px var(--line), 0 10px 26px -14px rgba(0, 0, 0, .45); }
-  .tile.scan::before { content: ''; position: absolute; inset: -4%; z-index: 1; pointer-events: none; opacity: 0; background: var(--noise) 0 0 / 110px; mix-blend-mode: multiply; }
-  [data-theme="dark"] .tile.scan::before { mix-blend-mode: screen; }
-  .tile.scan.zap::before { animation: scz .22s steps(3, end); }
-  .tile.scan.zap img.on { animation: scj .22s steps(3, end); }
-  @keyframes scz { 0% { opacity: .95; background-position: 0 0; } 40% { opacity: .7; background-position: 37px 61px; } 75% { opacity: .35; background-position: 81px 13px; } 100% { opacity: 0; } }
-  @keyframes scj { 0% { translate: -7px 0; clip-path: inset(0 0 52% 0); }
-    40% { translate: 5px 0; clip-path: inset(18% 0 0 0); } 75% { translate: -2px 0; clip-path: none; } 100% { translate: 0 0; } }
-  .sc-b { position: absolute; left: 0; bottom: -22px; z-index: 2; display: flex; gap: 8px; font: 400 15px/1 'VT323', var(--mono); color: var(--mute); white-space: nowrap; letter-spacing: .02em; }
-  .sc-b b { font-weight: 400; color: var(--ink); text-transform: uppercase; }
-  #field.ready .tile { opacity: 1; transform: none; }
-  #field.live .tile { --d: 0s; transition-duration: .28s, .4s; }
-  #field.hover .tile { opacity: .3; }
-  #field.hover .tile.hot { opacity: 1; transform: scale(1.035); }
-  #field .tile.under { opacity: 0; pointer-events: none; transition-duration: .45s, .4s; }   /* nothing ever sits behind the name */
-  #field .tile.off { pointer-events: none; }
-  /* the faded bands under the header and the switch never pass a click through to a piece that is barely visible */
-  #field .guard { position: absolute; left: 0; right: 0; z-index: 2; }
-  #field .g-t { top: 0; height: calc(var(--hd) + 20px); }
-  #field .g-b { bottom: 0; height: 40px; }
-  .tile:active { transform: scale(.97) !important; }
   .name { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; width: max-content; max-width: calc(100vw - 2 * var(--m)); text-align: center; pointer-events: none; color: var(--ink); }
   .mark { font-weight: 800; font-stretch: 88%; text-transform: uppercase; letter-spacing: -.035em; line-height: .8; font-size: clamp(68px, 11vw, 176px); white-space: nowrap; }
   .mark span { display: inline-block; }
@@ -128,37 +92,57 @@
   .line .sym { width: .8em; height: .8em; margin: 0 1em; opacity: .7; }
   .line a { padding: 10px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 7px) / 0 1px no-repeat; transition: background-size .3s var(--ease); }
   .line a:hover, .line a:focus-visible { background-size: 100% 1px; outline: none; }
-  .tip { position: fixed; left: 0; top: 0; z-index: 7; pointer-events: none; padding: 5px 8px; background: var(--ink); color: var(--paper);
-    white-space: nowrap; opacity: 0; transition: opacity .14s var(--ease); }
-  .tip.on { opacity: 1; }
 
-  /* landing: a click lifts a piece out of the drift and enlarges it where you are; the tape pauses until you let go */
-  .peek { position: fixed; inset: 0; z-index: 46; cursor: zoom-out; -webkit-tap-highlight-color: transparent; }
-  .pk-art { position: absolute; transform-origin: 0 0; background: center / 100% 100% no-repeat; }
-  .pk-art img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0;
-    transition: opacity .2s var(--ease), width .34s var(--ease), height .34s var(--ease), left .34s var(--ease), top .34s var(--ease); }
-  /* and the enlarged piece zooms further, in place, across the whole screen */
-  .peek { overflow: hidden; touch-action: none; border-radius: clamp(12px, 2.6vw, 34px); }   /* the tube's corners still frame it */
-  .peek.can .pk-art { cursor: zoom-in; }
-  .peek.zoomed, .peek.zoomed .pk-art { cursor: zoom-out; }
-  .peek.zoomed .pk-art { background-image: none !important; }
-  .peek.zoomed .pk-art img { width: calc(100% * var(--z, 2)); height: calc(100% * var(--z, 2)); max-width: none; left: var(--zx, 0); top: var(--zy, 0); }
-  .peek.zoomed.settled .pk-art img { transition: opacity .2s var(--ease), left .14s var(--ease), top .14s var(--ease); }
-  .peek.zoomed.drag .pk-art img { transition: none; }
-  .pk-art img.on { opacity: 1; }
-  .pk-bar { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: calc(100vw - 2 * var(--m));
-    display: flex; align-items: center; gap: 16px; padding: 8px 8px 8px 14px; background: var(--bar); color: var(--bar-ink); cursor: default; white-space: nowrap;
-    font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-transform: uppercase; animation: fade .2s var(--ease) .18s both; }
-  .pk-bar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .pk-bar a { flex: none; padding: 6px 10px 4px; border: 1.5px solid currentColor; }
-  .pk-bar a:hover { background: var(--bar-ink); color: var(--bar); }
-  .peek.closing .pk-bar { opacity: 0; transition: opacity .1s; animation: none; }
-  [data-theme="dark"] .pk-bar { box-shadow: inset 0 0 0 1px var(--line); }
-  body.peeking #field .tile, body.peeking #field .name { opacity: .07 !important; transition: opacity .3s var(--ease); }
-  body.peeking .tip { opacity: 0 !important; pointer-events: none; }
-  #field .tile.lifted { opacity: 0 !important; transition: none; }
-  @media (max-width: 599px) {
-    .pk-bar { flex-direction: column; gap: 8px; white-space: normal; text-align: center; padding: 10px 12px; font-size: 20px; width: max-content; }
+  /* ---------- landing: on air ----------
+     One featured project fills the tube at a time: the picture as large as it fits, on a backdrop taken from its own edge,
+     so it reads full-bleed. The name and the way in sit below it; the channel changes on its own, or by hand. */
+  .air { position: absolute; inset: 0; background: #0d0e0d; }
+  .air-f { position: absolute; inset: 0; opacity: 0; transition: opacity .45s var(--ease); pointer-events: none; }
+  .air-f.on { opacity: 1; pointer-events: auto; z-index: 1; }
+  .air-f img { position: absolute; max-width: none; }
+  .air-f.fe img { --fx: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); --fy: linear-gradient(transparent, #000 5%, #000 95%, transparent);
+    -webkit-mask-image: var(--fx), var(--fy); -webkit-mask-composite: source-in; mask-image: var(--fx), var(--fy); mask-composite: intersect; }
+  .air-f.cut img { filter: drop-shadow(0 22px 34px rgba(0, 0, 0, .5)); }
+  .air-f.on img { animation: airIn .36s both; animation-timing-function: steps(1, end); }
+  @keyframes airIn { 0% { opacity: 0; } 20% { opacity: 1; translate: -9px 0; clip-path: inset(0 0 58% 0); } 45% { translate: 7px 0; clip-path: inset(30% 0 0 0); }
+    70% { translate: -2px 0; clip-path: inset(0); } 100% { opacity: 1; translate: 0 0; clip-path: none; } }
+  .on-field .hd, .on-field .name, .air-cap { color: #f2f4ee; }
+  .on-field .crt::before { opacity: .5; }   /* lighter lines over the picture: the work stays sharp */
+  .on-field .name { left: var(--m); top: auto; bottom: calc(24px + env(safe-area-inset-bottom)); transform: none; text-align: left; }
+  .on-field .mark { font-size: clamp(56px, 8.6vw, 136px); }
+  .on-field .line { justify-content: flex-start; margin-top: 14px; }
+  .on-field .line > :first-child { margin-left: 0; }
+  .air-cap { position: fixed; right: var(--m); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 6; display: grid; justify-items: end; gap: 14px; max-width: 44vw; text-align: right; }
+  .ac-go { display: grid; justify-items: end; gap: 8px; }
+  .ac-n, .ac-p, .ac-ch { font: 400 21px/1 'VT323', var(--mono); letter-spacing: .07em; text-transform: uppercase; text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
+  .ac-n { opacity: .72; }
+  .ac-t { font-weight: 800; font-stretch: 88%; text-transform: uppercase; letter-spacing: -.02em; line-height: .86; font-size: clamp(30px, 3.4vw, 52px);
+    text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75);
+    -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
+  .ac-p { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px; }
+  .ac-p i { font-style: normal; transition: translate .2s var(--ease); background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; }
+  .ac-go:hover .ac-p i, .ac-go:focus-visible .ac-p i { translate: 4px 0; }
+  .ac-go:focus-visible { outline: 1.5px solid currentColor; outline-offset: 6px; }
+  .ac-ch { display: flex; gap: 2px; margin-right: -6px; }
+  .ac-ch button { position: relative; padding: 8px 6px 11px; color: inherit; opacity: .45; transition: opacity .2s; }
+  .ac-ch button:hover, .ac-ch button.on { opacity: 1; }
+  .ac-ch button::after { content: ''; position: absolute; left: 6px; right: 6px; bottom: 3px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; }
+  .ac-ch button.on::after { transform: none; }
+  .ac-ch.run button.on::after { animation: prog var(--air-t) linear both; }
+  .ac-ch.run.hold button.on::after { animation-play-state: paused; }
+  @keyframes prog { from { transform: scaleX(0); } to { transform: none; } }
+  @media (max-width: 899px) { .on-field .line { align-items: flex-start; } }
+  @media (max-width: 699px) {
+    .on-field .name { bottom: calc(16px + env(safe-area-inset-bottom)); }
+    .on-field .mark { font-size: 56px; }
+    .on-field .line { flex-direction: row; gap: 0 14px; font-size: 16px; letter-spacing: .05em; margin-top: 8px; }
+    .on-field .line a { padding: 7px 0; }
+    .air-cap { left: var(--m); right: var(--m); max-width: none; justify-items: start; text-align: left; gap: 8px; }
+    .ac-go { justify-items: start; gap: 6px; }
+    .ac-p { justify-content: flex-start; }
+    .ac-n, .ac-p, .ac-ch { font-size: 18px; }
+    .ac-t { font-size: 30px; }
+    .ac-ch { position: absolute; right: -6px; top: -9px; margin: 0; }
   }
   /* entry: the name steps through a few widths once, always readable; then the line and the field arrive */
   .intro .mark span { animation: flick .34s steps(1, end) both; animation-delay: calc(var(--i) * 28ms); }
@@ -298,15 +282,12 @@
   /* type on the tube: VT323 readouts, red / cyan ghosting, titles sliced into scan rows */
   .tv .hd { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
   .tv .theme { text-transform: uppercase; }
-  .on-field .mark { color: var(--ink); text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75), var(--glow);
+  .on-field .mark { color: inherit; text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75), var(--glow);
     -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
   /* now and then a scan row slips, one letter at a time */
   #field:not(.intro) .mark span { animation: jit 7s steps(1, end) infinite; animation-delay: calc(var(--i) * -1.7s); }
   @keyframes jit { 0%, 93% { transform: none; } 94% { transform: translateX(.05em); } 95% { transform: translateX(-.035em) skewX(-8deg); } 96% { transform: none; } }
   .on-field .line { font: 400 21px/1 'VT323', var(--mono); letter-spacing: .08em; margin-top: 22px; text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
-  .on-field .tip { font: 400 20px/1 'VT323', var(--mono); letter-spacing: .06em; padding: 6px 9px 4px; }
-  .tv .tip { background: var(--bar); color: var(--bar-ink); }
-  [data-theme="dark"] .tv .tip { box-shadow: inset 0 0 0 1px var(--line); }
   .tv :is(.w-h, .cs-t, .in-h) { text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75);
     -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
   .tv :is(#list, #case, #info) .mono { font: 400 19px/1.1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .35), 1px 0 rgba(0, 190, 230, .35); }
@@ -327,7 +308,7 @@
   .boot { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: #000; }
   #field.booted .boot { display: none; }
   #field.boot-on .boot { animation: boot .42s cubic-bezier(.6, 0, .2, 1) both; }
-  #field.boot-on #cols { animation: tube .34s cubic-bezier(.2, .9, .25, 1) both .03s; }
+  #field.boot-on .air { animation: tube .34s cubic-bezier(.2, .9, .25, 1) both .03s; }
   @keyframes boot { 0%, 15% { transform: none; } 100% { transform: scaleY(0); } }
   @keyframes tube { from { transform: scale(1.04, .004); } }
 
@@ -369,9 +350,9 @@
     font: 400 30px/1 'VT323', var(--mono); letter-spacing: .08em; text-transform: uppercase; }
   /* pieces whose ink is near black glow faintly on the dark tube (near white: a soft shade on the light one) */
   /* on the dark tube a dark garment would sink into the glass: cut-outs get a hairline of light around the silhouette */
-  [data-theme="dark"] :is(#cols .tile.cut, .reel .art.cut, .pv-box .art.cut, .peek .pk-art.cut) img { filter: drop-shadow(0 0 .7px rgba(238, 240, 234, .38)) drop-shadow(0 0 10px rgba(238, 240, 234, .05)); }
-  [data-theme="dark"] :is(.pv-box, .reel, .strip, .peek) .ink-k img { filter: drop-shadow(0 0 .6px rgba(238, 240, 234, .5)) drop-shadow(0 0 5px rgba(238, 240, 234, .07)); }
-  :root:not([data-theme="dark"]) :is(.pv-box, .reel, .strip, .peek) .ink-w img { filter: drop-shadow(0 0 1px rgba(13, 14, 13, .55)) drop-shadow(0 0 10px rgba(13, 14, 13, .14)); }
+  [data-theme="dark"] :is(.reel .art.cut, .pv-box .art.cut) img { filter: drop-shadow(0 0 .7px rgba(238, 240, 234, .38)) drop-shadow(0 0 10px rgba(238, 240, 234, .05)); }
+  [data-theme="dark"] :is(.pv-box, .reel, .strip) .ink-k img { filter: drop-shadow(0 0 .6px rgba(238, 240, 234, .5)) drop-shadow(0 0 5px rgba(238, 240, 234, .07)); }
+  :root:not([data-theme="dark"]) :is(.pv-box, .reel, .strip) .ink-w img { filter: drop-shadow(0 0 1px rgba(13, 14, 13, .55)) drop-shadow(0 0 10px rgba(13, 14, 13, .14)); }
 
   /* info: section labels are lit bars */
   .tv #info .in-k { display: block; width: fit-content; margin-bottom: 14px; padding: 4px 8px 2px; background: var(--bar); color: var(--bar-ink); font-size: 21px; }
@@ -430,18 +411,18 @@
   </nav>
 </header>
 
-<section id="field" aria-label="All work">
-  <div id="cols"></div>
-  <i class="guard g-t" aria-hidden="true"></i><i class="guard g-b" aria-hidden="true"></i>
+<section id="field" aria-label="Featured work">
+  <div class="air" id="air"></div>
   <div class="name">
     <h1 class="mark" aria-label="LASCU"><span aria-hidden="true" style="--i:0">L</span><span aria-hidden="true" style="--i:1">A</span><span aria-hidden="true" style="--i:2">S</span><span aria-hidden="true" style="--i:3">C</span><span aria-hidden="true" style="--i:4">U</span></h1>
     <p class="line mono"><span>Designer &amp; DJ</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><span>Madrid</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="mailto:juanignacio@lascurain.com">juanignacio@lascurain.com</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="https://x.com/pelitrolio" target="_blank" rel="noopener">@pelitrolio</a></p>
   </div>
-  <div class="tip mono" id="tip" aria-hidden="true"></div>
+  <div class="air-cap" id="airCap">
+    <a class="ac-go" id="acGo" href="#/work"><span class="ac-n" id="acN"></span><span class="ac-t" id="acT"></span><span class="ac-p"><span id="acP"></span><i aria-hidden="true">View project →</i></span></a>
+    <div class="ac-ch" id="acCh" role="group" aria-label="Featured projects"></div>
+  </div>
   <i class="boot" aria-hidden="true"></i>
 </section>
-<div class="peek" id="peek" hidden role="dialog" aria-modal="true" aria-label="Enlarged piece"><div class="pk-art" id="pkArt"><img alt="" id="pkImg" decoding="async"></div>
-  <p class="pk-bar"><span id="pkCap"></span><a id="pkGo" href="#/work">Open project →</a></p></div>
 <div class="crt" aria-hidden="true"><i class="grain"></i><i class="band"></i></div>
 
 <main id="list" hidden aria-labelledby="workH">
@@ -541,7 +522,6 @@ document.body.classList.add('on-field', 'tv');
   const coverOf = p => (p.shots.find(sh => M[sh[0]][3]) || p.shots[0])[0];   // a project's cover: its first cut-out, else its first piece
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   history.scrollRestoration = 'manual';
-  let rand = 7; const rnd = () => ((rand = (rand * 16807) % 2147483647) - 1) / 2147483646; // seeded: same layout every visit
 
   // size a piece to fit its box without distortion, never more than `cap` css px per source px
   function fitBox(n, bw, bh, room = 1, cap = .8) {
@@ -585,242 +565,78 @@ document.body.classList.add('on-field', 'tv');
   paintTheme();
 
   /* ================= field ================= */
-  const field = $('#field'), colsEl = $('#cols'), tip = $('#tip');
-  const items = [];
-  // the landing is garments first, with a few identity pieces as accents. Listed in rows across the columns, the middle
-  // column first. It opens on the scan: one screen that flips through every project, channel by channel.
-  const FIELD = ['scan', 'summit-nitm', 'soviet-shhhh', 'ry-sobre', 'july-smile',
-    'reborn-tee', 'd420-cards', 'digital-jesus', 'soviet-sweater', 'safeplace-tee',
-    'july-summ1t', 'ecco-back', 'sp-cap', 'love-n-hate', 'lascu-poster-wall', 'summit-thankyou'];
+  const field = $('#field'), airEl = $('#air'), airCap = $('#airCap'), acCh = $('#acCh');
+  let ranIntro = false;
   const at = n => { const k = P.findIndex(p => p.shots.some(sh => sh[0] === n)); return k < 0 ? null : { n, k, j: P[k].shots.findIndex(sh => sh[0] === n) }; };
-  // the scan's channels: one piece per project, in the index's order (a different piece from the drift where there is one)
-  const SCAN_PICK = { 'summit-studios': 'summit-sun-back', 'soviet-angels': 'soviet-velour', 'sh-july-26': 'july-file', 'safeplace': 'safeplace-art',
-    'reborn': 'reborn-tags', 'selected-graphics': 'keagan', 'ecco': 'ecco-front', 'ryoku': 'ry-hoja', 'district-420': 'd420-cover',
-    'safe-place-ny': 'sp-signal', 'lascu': 'lascu-wild-posting' };
-  const SCAN = P.map(p => at(SCAN_PICK[p.s] || p.shots.find(sh => !V[sh[0]])[0])).filter(Boolean);
-  const SCAN_AR = 1.25;
-  FIELD.forEach(n => { if (n === 'scan') return items.push({ scan: true, n: SCAN[0].n, k: SCAN[0].k, j: SCAN[0].j, c: P[SCAN[0].k].shots[SCAN[0].j][1] });
-    const a = at(n); if (a) items.push({ ...a, c: P[a.k].shots[a.j][1] }); });
-  let cols = [], off = 0, boost = 0, speed = 0, hot = null, drag = null, dragged = false, ranIntro = false, NZ = null, H0 = 0;
-  function nameZone() { const nr = $('.name').getBoundingClientRect(), pd = innerWidth < 900 ? 6 : 14; NZ = { l: nr.left - pd, r: nr.right + pd, t: nr.top - pd, b: nr.bottom + pd }; }
-
-  // ---- the scan: a screen inside the screen that changes channel every few seconds, through every project.
-  // Each channel's piece is fitted inside the box; a click opens whichever piece is on.
-  function scanHTML(tw, th, x, y, copy) {
-    const it = SCAN[scanI], p = P[it.k];
-    const imgs = SCAN.map((f, i) => {
-      const [w, h] = M[f.n], k = Math.min(tw / w, th / h), iw = w * k, ih = h * k, q = P[f.k];
-      return `<img class="${M[f.n][3] ? 'cut' : 'flat'}${i === scanI ? ' on' : ''}" src="${url(f.n, M[f.n][2][0])}" srcset="${srcset(f.n)}" sizes="${Math.ceil(iw)}px" width="${w}" height="${h}"` +
-        ` style="left:${((tw - iw) / 2).toFixed(1)}px;top:${((th - ih) / 2).toFixed(1)}px;width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px" alt="${i === scanI ? esc(q.t + ', ' + q.shots[f.j][1]) : ''}" decoding="async"${copy || i > 1 ? ' loading="lazy"' : ''}>`;
+  // On air: the strongest picture of the strongest projects. The backdrop is the picture's own edge colour, so the picture
+  // reads full-bleed; fe feathers an edge that is not quite flat. Cut-out garments stand on the dark tube.
+  const AIR = [
+    ['d420-cards', '#181817', 1], ['summit-nitm', '#0d0e0d'], ['sp-portrait', '#141414', 1],
+    ['soviet-shhhh', '#0d0e0d'], ['ry-sobre', '#e4031b'], ['lascu-tote', 'linear-gradient(#dc451c, #bf3c19)', 1]
+  ].map(([n, bg, fe]) => ({ ...at(n), bg, fe })).filter(a => a.n);
+  const AIR_T = 6000;   // ms on each channel
+  const air = { i: 0, t: 0, hold: false };
+  function stageBox() {
+    const W = innerWidth, H = innerHeight, mob = W < 700, hd = W < 900 ? 52 : 56;
+    // on a phone the name, then the caption, stack under the picture: measure them rather than guess
+    airCap.style.bottom = '';
+    if (mob) airCap.style.bottom = (H - $('.name').getBoundingClientRect().top + 18).toFixed(0) + 'px';
+    const t = hd + (mob ? 14 : 26), b = mob ? H - airCap.getBoundingClientRect().top + 16 : Math.max(196, H * .22), side = mob ? 16 : Math.max(24, W * .06);
+    return { l: side, t, w: W - 2 * side, h: Math.max(120, H - t - b) };
+  }
+  function buildAir() {
+    airEl.innerHTML = AIR.map((a, i) => {
+      const p = P[a.k], [w, h] = M[a.n], cut = M[a.n][3];
+      return `<a class="air-f${cut ? ' cut' : ''}${a.fe ? ' fe' : ''}${i === air.i ? ' on' : ''}" href="#/work/${p.s}/${a.j + 1}" tabindex="-1" aria-hidden="true" style="background:${a.bg}">` +
+        `<img src="${url(a.n, M[a.n][2][0])}" srcset="${srcset(a.n)}" width="${w}" height="${h}" alt="" decoding="async"${i > 1 ? ' loading="lazy"' : ''}></a>`;
     }).join('');
-    return `<a class="tile scan" href="#/work/${p.s}/${it.j + 1}" tabindex="-1" data-k="${it.k}" data-j="${it.j}" data-c="${esc(scanCap(it))}"` +
-      ` style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${tw.toFixed(1)}px;height:${th.toFixed(1)}px"${copy ? ' aria-hidden="true"' : ''}>${imgs}` +
-      `<span class="sc-b mono" aria-hidden="true">CH ${p.n}<b>${esc(p.t)}</b></span></a>`;
+    acCh.innerHTML = AIR.map((a, i) => `<button type="button" data-i="${i}" aria-label="${esc(P[a.k].t)}">${P[a.k].n}</button>`).join('');
+    acCh.style.setProperty('--air-t', AIR_T + 'ms');
+    $$('img', airEl).forEach(holdOn);
+    layoutAir(); airShow(air.i);
   }
-  const scanCap = it => `${P[it.k].t} — ${P[it.k].shots[it.j][1]}`;
-  let scanI = 0, scanT = 0;
-  const SCAN_MS = 1700;
-  function scanStep() {
-    clearTimeout(scanT); scanT = setTimeout(scanStep, SCAN_MS);
-    // hold the channel while it is pointed at, opened, or off screen
-    if (field.hidden || document.hidden || reduce() || pk || (hot && hot.classList.contains('scan'))) return;
-    scanI = (scanI + 1) % SCAN.length;
-    const it = SCAN[scanI], p = P[it.k];
-    colsEl.querySelectorAll('.tile.scan').forEach(t => {
-      t.href = `#/work/${p.s}/${it.j + 1}`; t.dataset.k = it.k; t.dataset.j = it.j; t.dataset.c = scanCap(it);
-      t.querySelectorAll('img').forEach((im, i) => { im.classList.toggle('on', i === scanI); im.alt = i === scanI ? `${p.t}, ${p.shots[it.j][1]}` : ''; if (i === (scanI + 1) % SCAN.length) im.loading = 'eager'; });
-      t.querySelector('.sc-b').innerHTML = `CH ${p.n}<b>${esc(p.t)}</b>`;
-      t.classList.remove('zap'); void t.offsetWidth; t.classList.add('zap');
+  function layoutAir() {
+    const S = stageBox();
+    [...airEl.children].forEach((f, i) => {
+      const [w, h] = M[AIR[i].n], k = Math.min(S.w / w, S.h / h) * (M[AIR[i].n][3] ? .94 : 1), iw = w * k, ih = h * k, im = f.firstChild;
+      Object.assign(im.style, { left: ((innerWidth - iw) / 2).toFixed(1) + 'px', top: (S.t + (S.h - ih) / 2).toFixed(1) + 'px', width: iw.toFixed(1) + 'px', height: ih.toFixed(1) + 'px' });
+      im.sizes = Math.ceil(iw) + 'px';
     });
   }
-  scanT = setTimeout(scanStep, SCAN_MS + 1200);
-  const tileImg = t => t.querySelector('img.on') || t.querySelector('img');
-
-  let builtW = 0;
-  function buildField() {
-    rand = 7; builtW = innerWidth;
-    const W = innerWidth, H = innerHeight, mob = W < 900; H0 = H;
-    const nc = W < 600 ? 3 : W < 900 ? 4 : 5;  // few enough columns that no piece repeats within one screen
-    const cw = W / nc, unit = mob ? cw * .78 : Math.min(cw * .62, 190);
-    const order = [...Array(nc).keys()].sort((a, b) => Math.abs(a - (nc - 1) / 2) - Math.abs(b - (nc - 1) / 2) || a - b);
-    const lists = Array.from({ length: nc }, () => []);
-    items.forEach((it, i) => lists[order[i % nc]].push(it));
-    colsEl.innerHTML = ''; cols = [];
-    // Every piece sits in exactly one column. All columns share one loop length, longer than the
-    // screen, so a piece and its next repeat can never be on screen together.
-    const geo = lists.map((list, c) => {
-      let y = (c % 2 ? unit * .55 : unit * .1) + (mob ? 64 : 70);
-      const g = list.map(it => {
-        const ar = it.scan ? SCAN_AR : M[it.n][0] / M[it.n][1];
-        const tw = it.scan ? Math.min(unit * 1.6, cw * .94) : Math.min(unit * (M[it.n][3] ? 1.18 : ar > 1.2 ? 1.36 : 1) * (.9 + rnd() * .2), cw * .92), th = tw / ar;
-        const t = { it, tw, th, x: c * cw + (cw - tw) / 2 + (rnd() - .5) * cw * (mob ? .08 : .16), y };
-        y += th + unit * (mob ? .28 : .32) + rnd() * unit * (mob ? .3 : .55);
-        return t;
-      });
-      return { g, end: y };
-    });
-    const tallest = Math.max(...geo.flatMap(c => c.g.map(t => t.th)));
-    const period = Math.max(...geo.map(c => c.end), H + tallest + unit * .6);
-    geo.forEach(({ g, end }) => {
-      const extra = g.length ? (period - end) / g.length : 0;   // spread the slack between pieces
-      g.forEach((t, i) => t.y += extra * i);
-      const el = document.createElement('div'); el.className = 'col'; let html = ''; const tiles = [];
-      for (let rep = 0; rep * period < period + H; rep++) g.forEach(({ it, tw, th, x, y }) => {
-        const [w, h] = M[it.n], p = P[it.k], copy = rep > 0, ty = y + rep * period;
-        tiles.push({ x, y: ty, w: tw, h: th, s: 0 });
-        if (it.scan) { html += scanHTML(tw, th, x, ty, copy); return; }
-        html += `<a class="tile ${M[it.n][3] ? 'cut' : 'flat'}${V[it.n] ? ' vid' : ''}" href="#/work/${p.s}/${it.j + 1}" tabindex="-1" data-k="${it.k}" data-j="${it.j}"` +
-          ` data-c="${esc(p.t + ' — ' + it.c)}" style="left:${x.toFixed(1)}px;top:${ty.toFixed(1)}px;width:${tw.toFixed(1)}px;height:${th.toFixed(1)}px"` +
-          `${copy ? ' aria-hidden="true"' : ''}><img src="${url(it.n, M[it.n][2][0])}" srcset="${url(it.n, M[it.n][2][0])} ${M[it.n][2][0]}w${M[it.n][2][1] ? `, ${url(it.n, M[it.n][2][1])} ${M[it.n][2][1]}w` : ''}" sizes="${Math.ceil(tw)}px" width="${w}" height="${h}" alt="${esc(p.t + ', ' + it.c)}" decoding="async"${copy ? ' loading="lazy"' : ''}></a>`;
-      });
-      el.innerHTML = html; colsEl.appendChild(el);
-      [...el.children].forEach((a, i) => tiles[i].el = a);
-      cols.push({ el, period, tiles });
-    });
-    nameZone();
-    colsEl.querySelectorAll('.tile').forEach(t => {
-      const r = t.getBoundingClientRect(), dx = r.left + r.width / 2 - W / 2, dy = r.top + r.height / 2 - H / 2;
-      t.style.setProperty('--d', (Math.min(1, Math.hypot(dx, dy) / Math.hypot(W / 2, H / 2)) * .55).toFixed(3) + 's');
-    });
-    paint();
+  function airShow(i) {
+    const a = AIR[i], p = P[a.k];
+    [...airEl.children].forEach((f, x) => f.classList.toggle('on', x === i));
+    const nx = airEl.children[(i + 1) % AIR.length]; if (nx) nx.firstChild.loading = 'eager';
+    $('#acGo').href = `#/work/${p.s}/${a.j + 1}`;
+    $('#acGo').setAttribute('aria-label', `${p.t}, ${p.shots[a.j][1]}. View project`);
+    $('#acN').textContent = `CH ${p.n} · ${CH[p.c].t}`;
+    $('#acT').textContent = p.t;
+    $('#acP').textContent = `${p.shots[a.j][1]} · ${p.y}`;
+    $$('button', acCh).forEach((b, x) => { b.classList.toggle('on', x === i); x === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
+    acCh.classList.remove('run'); void acCh.offsetWidth; if (!reduce()) acCh.classList.add('run');
   }
-  function paint() {
-    const top = (innerWidth < 900 ? 52 : 56) + 24, bot = H0 - 36;
-    cols.forEach(c => {
-      const o = ((off % c.period) + c.period) % c.period;
-      c.el.style.transform = `translate3d(0,${(-o).toFixed(2)}px,0)`;
-      for (const t of c.tiles) {
-        const y = t.y - o;
-        // 2: behind the name, faded and not clickable; 1: under the header or the switch, not clickable
-        const s = y < NZ.b && y + t.h > NZ.t && t.x < NZ.r && t.x + t.w > NZ.l ? 2 : (y + t.h * .5 < top || y + t.h * .5 > bot) ? 1 : 0;
-        if (s !== t.s) { t.s = s; t.el.classList.toggle('under', s === 2); t.el.classList.toggle('off', s === 1); }
-      }
-    });
+  function airGo(i, byHand) {
+    i = (i + AIR.length) % AIR.length;
+    if (i !== air.i) { air.i = i; airShow(i); if (byHand) flick(); }
+    airPlay();
   }
-
-  let last = 0, running = false;
-  function frame(t) {
-    if (!running) return;
-    const dt = Math.min(48, t - (last || t)); last = t;
-    const base = reduce() ? 0 : (innerWidth < 900 ? .016 : .02);           // px per ms
-    const target = hot ? base * .12 : base;
-    speed += (target - speed) * Math.min(1, dt / 500);
-    if (!drag) { off += speed * dt + boost * dt; boost *= Math.pow(.94, dt / 16.7); if (Math.abs(boost) < .001) boost = 0; }
-    paint(); requestAnimationFrame(frame);
-  }
-  function startField() { if (running) return; running = true; last = 0; requestAnimationFrame(frame); }
-  function stopField() { running = false; }
-
-  field.addEventListener('wheel', e => { e.preventDefault(); if (reduce()) { off += e.deltaY; paint(); } else boost += (e.deltaY + e.deltaX) * .0016; }, { passive: false });
-  field.addEventListener('pointerdown', e => {
-    if (e.button) return;
-    drag = { y: e.clientY, o: off, t: performance.now(), v: 0, py: e.clientY }; dragged = false;
-  });
-  addEventListener('pointermove', e => {
-    if (drag) {
-      const dy = e.clientY - drag.y;
-      if (Math.abs(dy) > 8) dragged = true;
-      if (dragged) {
-        off = drag.o - dy; paint();
-        const now = performance.now(); drag.v = (drag.py - e.clientY) / Math.max(1, now - drag.t); drag.t = now; drag.py = e.clientY;
-      }
-    }
-    if (fine && !field.hidden) {
-      const t = e.target.closest && e.target.closest('.tile');
-      if (t !== hot) {
-        if (hot) hot.classList.remove('hot');
-        hot = t && !drag ? t : null;
-        if (hot) { hot.classList.add('hot'); tip.textContent = hot.dataset.c; }
-        field.classList.toggle('hover', !!hot); tip.classList.toggle('on', !!hot);
-      }
-      if (hot) {
-        const w = tip.offsetWidth, x = Math.min(e.clientX + 16, innerWidth - w - 8);
-        tip.style.transform = `translate(${x}px, ${e.clientY + 18}px)`;
-      }
-    }
-  });
-  addEventListener('pointerup', () => { if (drag && dragged && !reduce()) boost = drag.v * .9; drag = null; });
-  addEventListener('pointercancel', () => { drag = null; });
-  // a tap or click opens the piece directly; a drag only moves the field
-  field.addEventListener('click', e => {
-    const t = e.target.closest('.tile'); if (!t) return;
-    e.preventDefault();
-    if (dragged) return;
-    openPeek(t);
-  });
-
-  // the peek: the piece flies from its place in the drift to the middle of the screen, as large as fits, from a sharp source
-  const peek = $('#peek'), pkArt = $('#pkArt'), pkImg = $('#pkImg'), pkGo = $('#pkGo');
-  let pk = null;
-  function peekBox(n) {
-    const W = innerWidth, H = innerHeight, top = (W < 900 ? 52 : 56) + 18, bot = W < 600 ? 132 : 92, side = Math.max(16, W * .06);
-    const [w, h] = M[n], k = Math.min((W - 2 * side) / w, (H - top - bot) / h, 1), tw = w * k, th = h * k;
-    return { x: (W - tw) / 2, y: top + (H - top - bot - th) / 2, w: tw, h: th };
-  }
-  function openPeek(t) {
-    const k = +t.dataset.k, j = +t.dataset.j, [n, c] = P[k].shots[j], from = tileImg(t), r = from.getBoundingClientRect(), b = peekBox(n);
-    stopField();
-    if (hot) { hot.classList.remove('hot'); hot = null; } field.classList.remove('hover'); tip.classList.remove('on');
-    pkArt.className = 'pk-art ' + kind(n);
-    Object.assign(pkArt.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px', backgroundImage: `url("${from.currentSrc || from.src}")` });
-    pkImg.classList.remove('on'); pkImg.onload = () => pkImg.classList.add('on');
-    pkImg.width = M[n][0]; pkImg.height = M[n][1]; pkImg.alt = `${P[k].t}, ${c}`; pkImg.sizes = Math.round(b.w) + 'px'; pkImg.srcset = srcset(n);
-    $('#pkCap').textContent = `${P[k].t} — ${c}`; pkGo.href = t.getAttribute('href');
-    pkUnzoom(); peek.classList.toggle('can', M[n][0] / b.w >= 1.4);   // zoom further only where there are pixels to show
-    peek.classList.remove('closing'); peek.hidden = false; document.body.classList.add('peeking'); t.classList.add('lifted');
-    pk = { t };
-    if (!reduce() && r.width) pkArt.animate([{ transform: `translate(${r.left - b.x}px, ${r.top - b.y}px) scale(${r.width / b.w}, ${r.height / b.h})` }, { transform: 'none' }],
-      { duration: 320, easing: 'cubic-bezier(.22, 1, .36, 1)' });
-    pkGo.focus({ preventScroll: true, focusVisible: false });
-  }
-  function closePeek(instant) {
-    if (!pk || peek.classList.contains('closing') && !instant) return;
-    const { t } = pk;
-    const done = () => {
-      if (pk && pk.t !== t) return; pk = null;
-      peek.hidden = true; peek.classList.remove('closing'); t.classList.remove('lifted');
-      pkImg.removeAttribute('srcset'); pkImg.removeAttribute('src'); pkArt.style.backgroundImage = '';
-      if (!field.hidden) startField();
-    };
-    document.body.classList.remove('peeking'); pkUnzoom();
-    const r = tileImg(t).getBoundingClientRect(), b = pkArt.getBoundingClientRect();
-    if (instant || reduce() || !r.width) { pkArt.getAnimations().forEach(a => a.cancel()); return done(); }
-    peek.classList.add('closing');
-    const a = pkArt.animate([{ transform: 'none' }, { transform: `translate(${r.left - b.left}px, ${r.top - b.top}px) scale(${r.width / b.width}, ${r.height / b.height})` }],
-      { duration: 230, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
-    a.onfinish = () => { done(); a.cancel(); };
-  }
-  peek.addEventListener('click', e => {
-    if (e.target.closest('#pkGo')) { pendingFrom = pkArt.getBoundingClientRect(); closePeek(true); return; }   // the link itself goes to the project
-    if (e.target.closest('.pk-bar')) return;
-    if (pkDragged) return;
-    if (pkz) return pkUnzoom();
-    if (peek.classList.contains('can') && pkArt.contains(e.target)) return pkZoom(e);
-    closePeek();
-  });
-  let pkz = null, pkDg = null, pkDragged = false;
-  function pkZoom(e) {
-    const n = P[+pk.t.dataset.k].shots[+pk.t.dataset.j][0], aw = pkArt.offsetWidth, z = Math.min(3, M[n][0] / aw), set = zoomSet(n, aw * z * (devicePixelRatio || 1));
-    pkz = { z }; peek.style.setProperty('--z', z.toFixed(3));
-    pkImg.sizes = Math.round(aw * z) + 'px'; if (pkImg.srcset !== set) pkImg.srcset = set;
-    if (e.pointerType === 'touch' || !e.clientX) { const r = pkArt.getBoundingClientRect(), px = e.clientX ? e.clientX - r.left : aw / 2, py = e.clientX ? e.clientY - r.top : r.height / 2;
-      place(peek, px * (1 - z), py * (1 - z), pkArt, pkz); }
-    else aimAt(peek, e.clientX, e.clientY, pkArt, pkz);
-    peek.classList.add('zoomed'); pkz.t = setTimeout(() => pkz && peek.classList.add('settled'), 360);
-  }
-  function pkUnzoom() { if (pkz) clearTimeout(pkz.t); pkz = null; peek.classList.remove('zoomed', 'settled', 'drag'); }
-  peek.addEventListener('pointerdown', e => { pkDragged = false; if (pkz && e.pointerType !== 'mouse') pkDg = { x: e.clientX, y: e.clientY, zx: pkz.x, zy: pkz.y, id: e.pointerId }; });
-  peek.addEventListener('pointermove', e => {
-    if (!pkz) return;
-    if (e.pointerType === 'mouse') return aimAt(peek, e.clientX, e.clientY, pkArt, pkz);
-    if (!pkDg || e.pointerId !== pkDg.id) return;
-    const dx = e.clientX - pkDg.x, dy = e.clientY - pkDg.y;
-    if (!pkDragged && Math.hypot(dx, dy) > 6) { pkDragged = true; peek.classList.add('drag'); }
-    if (pkDragged) place(peek, pkDg.zx + dx, pkDg.zy + dy, pkArt, pkz);
-  });
-  const pkEnd = () => { pkDg = null; peek.classList.remove('drag'); };
-  peek.addEventListener('pointerup', pkEnd); peek.addEventListener('pointercancel', pkEnd);
-  field.addEventListener('pointerleave', () => { if (hot) { hot.classList.remove('hot'); hot = null; field.classList.remove('hover'); tip.classList.remove('on'); } });
+  function airPlay() { clearTimeout(air.t); if (reduce() || field.hidden) return; air.t = setTimeout(() => { if (air.hold || document.hidden) return airPlay(); airGo(air.i + 1); }, AIR_T); }
+  function airStop() { clearTimeout(air.t); }
+  function airHold(on) { air.hold = on; acCh.classList.toggle('hold', on); if (!on) airShow(air.i), airPlay(); }
+  acCh.addEventListener('click', e => { const b = e.target.closest('button'); if (b) airGo(+b.dataset.i, true); });
+  // pointing at the picture or the way in holds the channel
+  const holdOn = el => { el.addEventListener('pointerenter', e => e.pointerType === 'mouse' && airHold(true)); el.addEventListener('pointerleave', e => e.pointerType === 'mouse' && airHold(false)); };
+  holdOn(airCap);
+  // the picture flies into its project
+  field.addEventListener('click', e => { if (e.target.closest('.air-f, #acGo')) pendingFrom = airEl.children[air.i].firstChild.getBoundingClientRect(); });
+  // a wheel turn or a swipe changes channel, one per gesture
+  let wheelAt = 0;
+  field.addEventListener('wheel', e => { e.preventDefault(); const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (Math.abs(d) < 8) return; const now = performance.now(); if (now - wheelAt > 650) airGo(air.i + Math.sign(d), true); wheelAt = now; }, { passive: false });
+  let sw = null;
+  field.addEventListener('touchstart', e => { const t = e.touches[0]; sw = { x: t.clientX, y: t.clientY }; }, { passive: true });
+  field.addEventListener('touchend', e => { if (!sw) return; const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y; sw = null;
+    const d = Math.abs(dx) > Math.abs(dy) ? -dx : -dy; if (Math.abs(d) > 40) airGo(air.i + Math.sign(d), true); }, { passive: true });
 
   function intro() {
     if (ranIntro) return; ranIntro = true;
@@ -1090,8 +906,8 @@ document.body.classList.add('on-field', 'tv');
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (pz && e.key === 'Escape') return pvUnzoom();
-    if (pk) { if (e.key === 'Escape') { if (pkz) pkUnzoom(); else closePeek(); } if (e.key === 'Tab') { e.preventDefault(); pkGo.focus(); } return; }
     if (!ov.hidden) { if (e.key === 'Escape') closeInfo(); return; }
+    if (shown === 'field') { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); airGo(air.i + d, true); } }
     if (!view.case.hidden && cs) {
       const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key] || (e.key === ' ' && !e.target.closest('button, a') ? (e.shiftKey ? -1 : 1) : 0);
       if (d) { e.preventDefault(); goSlide(cs.j + d); }
@@ -1121,7 +937,6 @@ document.body.classList.add('on-field', 'tv');
   const crt = $('.crt');
   function flick() { if (reduce()) return; crt.classList.remove('hit'); void crt.offsetWidth; crt.classList.add('hit'); }
   function route() {
-    if (pk) closePeek(true);
     $$('video', view.case).forEach(v => v.pause()); unzoom();
     pvUnzoom();
     const h = location.hash || '#/';
@@ -1153,8 +968,8 @@ document.body.classList.add('on-field', 'tv');
       });
       document.body.classList.toggle('on-field', name === 'field');
       document.body.classList.add('tv');
-      if (name === 'field') { if (innerWidth !== builtW) buildField(); else nameZone(); startField(); fontsReady.then(intro); }
-      else if (!leavingField) stopField(); else setTimeout(stopField, 220);
+      if (name === 'field') { layoutAir(); airShow(air.i); airPlay(); fontsReady.then(intro); }
+      else airStop();
       if (name === 'case') {
         const j = m[2] ? +m[2] - 1 : 0;
         if (!cs || cs.k !== k || prev !== 'case') {
@@ -1185,16 +1000,16 @@ document.body.classList.add('on-field', 'tv');
   addEventListener('resize', () => {
     clearTimeout(rz);
     rz = setTimeout(() => {
-      if (!field.hidden) { if (innerWidth !== builtW) { buildField(); field.classList.add('ready', 'live'); } else { H0 = innerHeight; nameZone(); } } // height-only changes (phone URL bar) keep the layout
-      unzoom(); fitAll(document); if (pk) closePeek(true);
+      layoutAir();
+      unzoom(); fitAll(document);
       if (cs) { cs.lock = null; cs.reel.scrollTop = cs.j * cs.reel.clientHeight; }   // the same piece stays up
       if (!listV.hidden) preview(sel, true);
     }, 120);
   });
-  if (document.fonts) document.fonts.ready.then(() => { if (!field.hidden) nameZone(); fitAll(document); });
+  if (document.fonts) document.fonts.ready.then(() => { fitAll(document); if (!field.hidden) layoutAir(); });
 
   /* ================= start ================= */
-  buildField();
+  buildAir();
   route();
   // the screen's grain: one tile of static, drawn once and shaken by CSS
   {
