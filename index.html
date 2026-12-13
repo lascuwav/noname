@@ -1,14 +1,13 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LASCU — Juan Lascurain</title>
-<meta name="claude:search" content="A designer and DJ's portfolio site. A CRT screen (light or dark) that opens on one endless dark table of all the work: garments as cut-outs and branding pieces as cards in alternating columns, wrapping in every direction. It glides on its own; you can drag and fling it, and it tilts with your speed, while the LASCU name stands large in the bottom left on a dark edge. Pointing at a piece stops the glide, lifts it and names its project; a click opens it. The Work index is a programme guide in two channels, Apparel and Identity; each project scrolls piece by piece. On the index preview and on a project page a click zooms into the picture. It looks like an old television, with scanlines, grain and colour ghosting.">
+<meta name="claude:search" content="A designer and DJ's portfolio site on a dark CRT screen. It opens on one endless dark table of all the work: garments as cut-outs and branding pieces as cards, wrapping in every direction. It glides on its own; you can drag and fling it, and it tilts with your speed, while the LASCU name stands large in the bottom left. Pointing at a piece stops the glide, lifts it and names its project; a click opens it. The Work page is a grid of projects on the same dark set, filtered by All, Apparel or Identity; pointing at a project plays through its pieces. Each project scrolls piece by piece, a click zooms into the picture, and an X closes it. Small hints say how each page works (drag to explore, scroll for more pieces, click to zoom).">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, visual identity, motion and art direction.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cstyle%3E*%7Bcolor:%230b0b0b%7D@media(prefers-color-scheme:dark)%7B*%7Bcolor:%23ecebe6%7D%7D%3C/style%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210.2%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222.6%22/%3E%3Cpath d=%22M6.6 12a5.4 5.4 0 0 1 10.8 0z%22 fill=%22currentColor%22/%3E%3C/svg%3E">
 <script>
   // theme before first paint: light unless the visitor chose dark (the work reads clearest on paper)
-  (function () { var t; try { t = localStorage.getItem('lascu-theme'); } catch (e) {}
-    document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'; })();
+  document.documentElement.dataset.theme = 'dark';   // one screen: the dark tube
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,8 +106,7 @@
   .tl.cut img { filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .62)); }
   .tl:not(.cut) img { border-radius: 3px; box-shadow: 0 22px 44px -14px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .07); }
   .tl-l { position: absolute; left: -40px; right: -40px; top: calc(100% + 12px); text-align: center; white-space: nowrap; pointer-events: none;
-    font: 400 18px/1 'VT323', var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #f2f4ee; opacity: 0; transition: opacity .3s var(--ease);
-    text-shadow: -1px 0 rgba(255, 30, 70, .5), 1px 0 rgba(0, 190, 230, .5); }
+    font: 400 18px/1 'VT323', var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #f2f4ee; opacity: 0; transition: opacity .3s var(--ease); }
   .cv.hover .tl:not(.hot) .tl-i { opacity: .32; }
   .tl.hot { z-index: 2; }
   .tl.hot .tl-i { transform: scale(1.1); }
@@ -139,11 +137,9 @@
   .on-field .crt::before { opacity: .7; }   /* lighter lines over the screens: the work stays sharp */
   .air-cap { position: fixed; right: var(--m); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 6; display: grid; justify-items: end; gap: 14px; max-width: 44vw; text-align: right; }
   .ac-go { display: grid; justify-items: end; gap: 8px; }
-  .ac-n, .ac-p { font: 400 21px/1 'VT323', var(--mono); letter-spacing: .07em; text-transform: uppercase; text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
+  .ac-n, .ac-p { font: 400 21px/1 'VT323', var(--mono); letter-spacing: .07em; text-transform: uppercase; }
   .ac-n { opacity: .72; }
-  .ac-t { font-weight: 800; font-stretch: 88%; text-transform: uppercase; letter-spacing: -.02em; line-height: .86; font-size: clamp(30px, 3.4vw, 52px);
-    text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75);
-    -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
+  .ac-t { font-weight: 800; font-stretch: 88%; text-transform: uppercase; letter-spacing: -.02em; line-height: .9; font-size: clamp(30px, 3.4vw, 52px); }
   .ac-p { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px; }
   .ac-p i { font-style: normal; transition: translate .2s var(--ease); background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; }
   .ac-go:hover .ac-p i, .ac-go:focus-visible .ac-p i { translate: 4px 0; }
@@ -153,38 +149,60 @@
   @media (max-width: 699px) {
     .on-field .line { bottom: calc(14px + env(safe-area-inset-bottom)); gap: 0 14px; font-size: 16px; letter-spacing: .05em; }
     .on-field .line a { padding: 7px 0; }
-    .air-cap { left: var(--m); right: var(--m); max-width: none; justify-items: start; text-align: left; gap: 8px; }
-    .ac-go { justify-items: start; gap: 6px; }
-    .ac-p { justify-content: flex-start; }
-    .ac-n, .ac-p { font-size: 18px; }
-    .ac-t { font-size: 30px; }
+    .air-cap { left: var(--m); right: var(--m); max-width: none; justify-items: stretch; text-align: left; gap: 0; }
+    .ac-go { justify-items: stretch; gap: 0; }
+    .ac-n, .ac-t { display: none; }   /* on a phone: just how to use it and the way to the index */
+    .ac-p { justify-content: space-between; font-size: 18px; }
+    .on-field .line a, .on-field .line .sym { display: none; }   /* the address and the handle are one tap away, under Info / Contact */
   }
   /* entry: the name steps through a few widths once, always readable; then the line and the field arrive */
   .intro .mark span { animation: flick .34s steps(1, end) both; animation-delay: calc(var(--i) * 28ms); }
   @keyframes flick { 0% { font-stretch: 125%; } 22% { font-stretch: 62%; } 44% { font-stretch: 112%; font-weight: 600; } 66% { font-stretch: 75%; } 88% { font-stretch: 96%; } }
   .intro .line { animation: up .4s var(--ease) both .2s; }
 
-  /* ---------- list ---------- */
-  #list { min-height: 100svh; padding: calc(var(--hd) + 26px) var(--m) calc(48px + env(safe-area-inset-bottom)); }
-  .w-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 20px; }
-  .w-h { font-size: clamp(44px, 6.4vw, 96px); line-height: .85; }
-  .w-n { color: var(--mute); text-align: right; }
-  .lv { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4vw; align-items: start; }
-  .pv { position: sticky; top: calc(var(--hd) + 26px); height: calc(100svh - var(--hd) - 72px); display: flex; flex-direction: column; }
-  .pv-box { position: relative; flex: 1; min-height: 0; }
-  .pv-box .art { transition: opacity .16s var(--ease); }
-  .pv-box .art.old { opacity: 0; }
-  .pv-box .art.cut img { filter: var(--cut); }
-  /* the preview zooms in place too: click to magnify, move to look around, click (or move to another project) to let go */
-  .pv-box .art { cursor: zoom-in; }
-  .pv-box .art img { position: absolute; left: 0; top: 0; transition: width .34s var(--ease), height .34s var(--ease), left .34s var(--ease), top .34s var(--ease); }
-  .pv-box.zoomed { overflow: hidden; }
-  .pv:has(.pv-box.zoomed) { z-index: 46; }   /* sticky makes its own layer: lift it whole above the scanlines while zoomed */
-  .pv-box.zoomed .art { cursor: zoom-out; }
-  .pv-box.zoomed .art img { width: calc(100% * var(--z, 2)); height: calc(100% * var(--z, 2)); max-width: none; left: var(--zx, 0); top: var(--zy, 0); }
-  .pv-box.zoomed.settled .art img { transition: left .14s var(--ease), top .14s var(--ease); }
-  .pv-cap { display: flex; justify-content: space-between; gap: 16px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--mute); }
-  .pv-cap b { color: var(--ink); font-weight: 500; }
+  /* ---------- work: every project as a piece on the same dark set as the landing ----------
+     A plain grid: the cover floats, the name and the facts sit under it. Pointing at a project dims the rest and plays through its pieces. */
+  #list { min-height: 100svh; padding: calc(var(--hd) + 30px) var(--m) calc(40px + env(safe-area-inset-bottom)); }
+  .w-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap; padding-bottom: 34px; }
+  .w-h { font-size: clamp(56px, 8.6vw, 132px); line-height: .8; }
+  .w-side { display: grid; justify-items: end; gap: 10px; }
+  .fl { display: flex; gap: 24px; }
+  .fl button { padding: 8px 0 6px; font: 400 22px/1 'VT323', var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--mute);
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: color .2s var(--ease), background-size .3s var(--ease); }
+  .fl button sup { font-size: 15px; margin-left: 3px; vertical-align: top; }
+  .fl button:hover { color: var(--ink); }
+  .fl button[aria-pressed="true"] { color: var(--ink); background-size: 100% 1.5px; }
+  .hint { font: 500 11px/1.35 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  .gr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 28px; }
+  .gr > li { min-width: 0; transition: opacity .35s var(--ease); }
+  .gr.hov > li:not(.hot) { opacity: .38; }
+  .pj { display: grid; gap: 16px; color: var(--ink); }
+  .pj-a { position: relative; display: block; aspect-ratio: 1 / 1.06; }
+  .pj-a .art { transition: transform .6s var(--ease), opacity .35s var(--ease); }
+  .pj-a .art.old { opacity: 0; }
+  .pj-a .art.cut img { filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .62)); }
+  .pj-a .art:not(.cut) img { border-radius: 3px; box-shadow: 0 24px 46px -14px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .07); }
+  .pj:hover .pj-a .art, .pj:focus-visible .pj-a .art { transform: scale(1.05); }
+  .pj:focus-visible { outline: none; }
+  .pj:focus-visible .pj-t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .pj-c { position: absolute; right: 0; bottom: -2px; z-index: 1; font: 400 18px/1 'VT323', var(--mono); letter-spacing: .06em; color: var(--mute); }
+  .pj-tx { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 12px; align-items: baseline; padding-top: 14px; border-top: 1px solid var(--line); }
+  .pj-n { font: 400 19px/1 'VT323', var(--mono); color: var(--mute); }
+  .pj-t { font-weight: 800; font-stretch: 84%; text-transform: uppercase; letter-spacing: -.01em; line-height: .95; font-size: clamp(20px, 1.75vw, 28px); }
+  .pj-m { grid-column: 2; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  .w-end { margin-top: 56px; text-align: center; }
+  .pj:active .pj-a .art { transform: scale(.98); }
+  @media (max-width: 1099px) { .gr { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 20px; } }
+  @media (max-width: 699px) {
+    .w-top { flex-direction: column; align-items: flex-start; padding-bottom: 26px; }
+    .w-side { justify-items: start; }
+    .gr { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+    .pj { gap: 10px; }
+    .pj-tx { grid-template-columns: minmax(0, 1fr); gap: 5px; padding-top: 10px; }
+    .pj-n { display: none; }
+    .pj-m { grid-column: 1; font-size: 10px; }
+    .pj-t { font-size: 18px; }
+  }
 
   /* ---------- project: a scroll reel ----------
      The title holds at the top, the way out at the bottom. Between them a window scrolls, one piece per screen, and snaps.
@@ -244,6 +262,10 @@
   .cs-nx .nx-a .art { transition: transform .3s var(--ease); }
   .cs-nx:hover .nx-a .art { transform: scale(1.08); }
   .cs-c { display: flex; align-items: baseline; gap: 14px; color: var(--mute); white-space: nowrap; }
+  /* how it works, said once, quietly, just above the way out */
+  .cs-h { position: fixed; left: var(--m); right: var(--m); bottom: calc(66px + env(safe-area-inset-bottom)); z-index: 4; text-align: center; pointer-events: none; transition: opacity .3s var(--ease); }
+  .cs-h:empty { opacity: 0; }
+  .reel { bottom: 92px; }
   .cs-c .cnt { color: var(--ink); font-variant-numeric: tabular-nums; }
   /* ordered arrival: name, credits, the work, then the way around */
   .case-in .cs-t { animation: wide .36s var(--ease) both; }
@@ -302,33 +324,24 @@
   /* an opened piece is locked: it sits above the scanlines, sharp */
   .tv #case .reel { z-index: 46; }
   .tv #case .strip { z-index: 47; }   /* the thumbnails stay reachable over the locked picture */
-  .pv:has(.pv-box.zoomed) { z-index: 46; }
 
   /* type on the tube: VT323 readouts, red / cyan ghosting, titles sliced into scan rows */
-  .tv .hd { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
+  .tv .hd { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; }
   .tv .theme { text-transform: uppercase; }
   .on-field .mark { color: inherit; text-shadow: -.02em 0 rgba(255, 20, 60, .6), .02em 0 rgba(0, 190, 235, .6);
     -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
   /* now and then a scan row slips, one letter at a time */
   #field:not(.intro) .mark span { animation: jit 19s steps(1, end) infinite; animation-delay: calc(var(--i) * -3.9s); }
   @keyframes jit { 0%, 93% { transform: none; } 94% { transform: translateX(.05em); } 95% { transform: translateX(-.035em) skewX(-8deg); } 96% { transform: none; } }
-  .on-field .line { font: 400 21px/1 'VT323', var(--mono); letter-spacing: .08em; margin: 0; text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
-  .tv :is(.w-h, .cs-t, .in-h) { text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75);
-    -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
-  .tv :is(#list, #case, #info) .mono { font: 400 19px/1.1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .35), 1px 0 rgba(0, 190, 230, .35); }
-  .tv #case .cs-bot.lab { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .4), 1px 0 rgba(0, 190, 230, .4); }
+  .on-field .line { font: 400 21px/1 'VT323', var(--mono); letter-spacing: .08em; margin: 0; }
+  .tv :is(#case, #info) .mono { font: 400 19px/1.1 'VT323', var(--mono); letter-spacing: .06em; }
+  .tv #case .cs-bot.lab { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; }
   .tv #case .cs-c .cnt { font-size: 24px; }
-  .tv .in-mail, .tv .in-p { text-shadow: -.02em 0 rgba(255, 20, 60, .35), .02em 0 rgba(0, 190, 235, .35); }
   .tv .case-in .cs-t { animation: tubeT .26s cubic-bezier(.2, .9, .25, 1) both; }
   .tv .ov.open .in-h { animation: tubeT .28s cubic-bezier(.2, .9, .25, 1) both; transform-origin: 0 50%; }
   @keyframes tubeT { from { opacity: 0; transform: scale(1.06, .03); } }
   .tv .ov.open::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 16vh; z-index: 2; pointer-events: none; opacity: 0;
     background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px; animation: trk .3s cubic-bezier(.4, 0, .6, 1); }
-  /* the preview tracks in when it changes, like a deck */
-  .pv-box::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14%; z-index: 3; pointer-events: none; opacity: 0;
-    background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px; }
-  .tv .pv-box.trk::after { animation: trk .26s cubic-bezier(.4, 0, .6, 1); }
-  .pv-box.zoomed::after { display: none; }
   /* the set comes on: the dark tube opens from its centre line, then the name settles */
   .boot { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: #000; }
   #field.booted .boot { display: none; }
@@ -337,42 +350,7 @@
   @keyframes boot { 0%, 15% { transform: none; } 100% { transform: scaleY(0); } }
   @keyframes tube { from { transform: scale(1.04, .004); } }
 
-  /* ---------- the guide: two channels side by side, a slot per project ---------- */
-  [data-ch="identity"] { --cc: #2fbf55; } [data-ch="apparel"] { --cc: #ff4a2e; }
-  .chs { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
-  .ch { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2px 10px; padding: 9px 12px 8px; border: 1.5px solid var(--line); border-top: 3px solid var(--line); text-align: left;
-    font: 400 19px/1 'VT323', var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); transition: border-color .2s var(--ease), background-color .2s var(--ease); }
-  .ch-n { grid-column: 1 / -1; font-size: 16px; }
-  .ch-t { font-size: 26px; color: var(--ink); }
-  .ch:hover { border-color: var(--ink); }
-  .ch[aria-selected="true"] { background: var(--bar); border-color: var(--bar); border-top-color: var(--cc, var(--ink)); color: var(--inv-mute); }
-  .ch[aria-selected="true"] .ch-t { color: var(--bar-ink); text-shadow: -1px 0 rgba(255, 30, 70, .5), 1px 0 rgba(0, 190, 230, .5); }
-  [data-theme="dark"] .ch[aria-selected="true"] { border-color: var(--mute); border-top-color: var(--cc); }
-  .tv #list.zap::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 14vh; z-index: 38; pointer-events: none; opacity: 0;
-    background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px; animation: trk .26s cubic-bezier(.4, 0, .6, 1); }
   @keyframes trk { from { opacity: 1; transform: translateY(-100%); } to { opacity: 1; transform: translateY(720%); } }
-  #list .ls.guide { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); grid-auto-rows: minmax(84px, auto); gap: 8px; }
-  #list .ls.guide > li { min-width: 0; }
-  .row.cell { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 14px; align-items: center;
-    height: 100%; min-height: 84px; padding: 9px 12px 9px 9px; border: 1.5px solid var(--line); border-top: 3px solid var(--cc, var(--ink));
-    transition: background-color .18s var(--ease), color .18s var(--ease), transform .18s var(--ease); }
-  .row.cell .c-a { position: relative; width: 64px; height: 64px; }
-  .row.cell .c-a .art { transition: transform .3s var(--ease); }
-  .row.cell:hover .c-a .art, .row.cell.on .c-a .art { transform: scale(1.06); }
-  .row.cell .c-tx { display: grid; gap: 7px; min-width: 0; }
-  .row.cell .c-m { display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; }
-  .row.cell .c-d { display: none; }
-  .row.cell .c-t { font-size: 22px; line-height: .95; text-transform: uppercase; letter-spacing: -.01em; overflow-wrap: anywhere; }
-  .tv #list .row.cell .c-m { font-size: 17px; color: var(--mute); }
-  .row.cell .c-m .r-n { color: var(--cc); }
-  .tv #list .row.cell.on, .tv #list .row.cell:focus-visible { background: var(--bar); color: var(--bar-ink); border-color: var(--bar); border-top-color: var(--cc); outline: none; }
-  .tv #list .row.cell.on .c-m { color: var(--inv-mute); }
-  .row.cell:active { transform: scale(.985); }
-  .off { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 84px; color: var(--mute); border: 1.5px dashed var(--line); opacity: .7;
-    font: 400 16px/1 'VT323', var(--mono); text-transform: uppercase; letter-spacing: .08em; }
-  .lv:has(.guide) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4vw; }
-  .pv-box[data-none]::after { content: attr(data-none); position: absolute; inset: 0; display: grid; place-items: center; color: var(--mute);
-    font: 400 30px/1 'VT323', var(--mono); letter-spacing: .08em; text-transform: uppercase; }
   /* pieces whose ink is near black glow faintly on the dark tube (near white: a soft shade on the light one) */
   /* on the dark tube a dark garment would sink into the glass: cut-outs get a hairline of light around the silhouette */
   [data-theme="dark"] :is(.reel .art.cut, .pv-box .art.cut) img { filter: drop-shadow(0 0 .7px rgba(238, 240, 234, .38)) drop-shadow(0 0 10px rgba(238, 240, 234, .05)); }
@@ -385,13 +363,13 @@
   .tv #info .copy:hover, .tv #info .copy.done { color: var(--ink); }
 
   /* ---------- below desktop ---------- */
-  @media (max-width: 1099px) { .lv:has(.guide) { display: block; } .lv:has(.guide) .pv { display: none; } }   /* the guide needs the width more than the preview */
   @media (max-width: 1023px) {
     .in-g { grid-template-columns: 1fr 1fr; }
     .in-g > :first-child { grid-column: 1 / -1; }
   }
   @media (max-width: 899px) {
-    .reel { top: calc(var(--hd) + 84px); bottom: calc(66px + env(safe-area-inset-bottom)); }
+    .reel { top: calc(var(--hd) + 84px); bottom: calc(84px + env(safe-area-inset-bottom)); }
+    .cs-h { bottom: calc(58px + env(safe-area-inset-bottom)); }
     .sl-box { left: var(--m); right: var(--m); top: 14px; bottom: 14px; }
     .strip { display: none; }   /* on a phone the reel is the navigation: swipe up */
     .cs-bot { gap: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); }
@@ -401,20 +379,10 @@
     .line .sym { display: none; }
   }
   @media (max-width: 699px) {
-    #list .ls.guide { grid-template-columns: minmax(0, 1fr); }
-    #list .ls.guide > li { grid-column: 1 !important; grid-row: auto !important; }
-    #list .ls.guide > .off-li { display: none; }
-    .row.cell .c-d { display: inline; }
-    .row.cell { grid-template-columns: 64px minmax(0, 1fr); }
   }
   @media (max-width: 599px) {
     .in-g { grid-template-columns: 1fr; }
-    .w-top { flex-direction: column; align-items: flex-start; gap: 10px; }
-    .w-n { text-align: left; }
-    .ch { padding: 8px 9px 7px; }
-    .ch-t { font-size: 22px; }
     .tv .hd { font-size: 20px; }
-    .tv #themeT { display: none; }   /* the half-moon alone; the button keeps its label for screen readers */
     .cs-bot > a .mono { display: none; }
     .cs-nx .nx-f { display: none; } .cs-nx .nx-s { display: inline; } .cs-bot > a.cs-nx { gap: 10px; } .cs-nx .nx-a { width: 40px; height: 34px; }
   }
@@ -432,7 +400,6 @@
   <nav aria-label="Main">
     <a href="#/work" data-nav="work"><span class="u">Work</span></a>
     <a href="#/info" data-nav="info"><span class="u">Info / Contact</span></a>
-    <button class="theme" type="button" id="theme"><i aria-hidden="true"></i><span id="themeT">Dark</span></button>
   </nav>
 </header>
 
@@ -451,12 +418,12 @@
 <div class="crt" aria-hidden="true"><i class="grain"></i><i class="band"></i></div>
 
 <main id="list" hidden aria-labelledby="workH">
-  <div class="lv">
-    <div><div class="w-top"><h1 class="w-h title" id="workH">Work</h1><p class="w-n mono" id="workN"></p></div>
-    <div class="chs" id="chs" role="tablist" aria-label="Channels"></div>
-    <ol class="ls guide" id="ls" role="tabpanel"></ol></div>
-    <aside class="pv" aria-hidden="true"><div class="pv-box" id="pvBox"></div><p class="pv-cap mono" id="pvCap"></p></aside>
+  <div class="w-top">
+    <h1 class="w-h title" id="workH">Work</h1>
+    <div class="w-side"><div class="fl" id="fl" role="group" aria-label="Show"></div><p class="hint" id="workHint"></p></div>
   </div>
+  <ol class="gr" id="ls"></ol>
+  <p class="hint w-end" id="workEnd"></p>
 </main>
 
 <main id="case" hidden></main>
@@ -574,15 +541,7 @@ document.body.classList.add('on-field', 'tv');
     if (k >= 0) warm(k, m[2] ? +m[2] - 1 : 0);
   }, { capture: true, passive: true }));
 
-  /* ================= theme ================= */
-  const root = document.documentElement, themeBtn = $('#theme');
-  function paintTheme() {
-    const dark = root.dataset.theme === 'dark';
-    $('#themeT').textContent = dark ? 'Light' : 'Dark';
-    themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-  }
-  themeBtn.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('lascu-theme', root.dataset.theme); paintTheme(); });
-  paintTheme();
+  const root = document.documentElement;
 
   /* ================= field ================= */
   const field = $('#field'), cvEl = $('#cv'), cvIn = $('#cvIn'), airCap = $('#airCap'), lineEl = $('#field .line'), cur = $('#cur');
@@ -770,103 +729,58 @@ document.body.classList.add('on-field', 'tv');
   }
 
   /* ================= list ================= */
-  const listV = $('#list'), ls = $('#ls'), pvBox = $('#pvBox'), pvCap = $('#pvCap');
-  $('#workN').textContent = `${P.length} projects · 2021\u2060–\u20602026`;   // the years never split across lines
-  // the index is a programme guide: one column per channel, one slot per project (cover, title, number, runtime); empty slots are off air
-  const count = p => `${pad(p.shots.length)} pcs`;
-  const slotRow = P.map((p, k) => P.slice(0, k).filter(q => q.c === p.c).length);
-  const ROWS = Math.max(...CH.map((c, i) => P.filter(p => p.c === i).length));
-  ls.style.setProperty('--n', CH.length);
-  ls.innerHTML = P.map((p, k) => `<li style="grid-column:${p.c + 1};grid-row:${slotRow[k] + 1}"><a class="row cell" href="#/work/${p.s}" data-k="${k}" data-ch="${CH[p.c].id}" aria-label="${esc(p.t)}, ${esc(p.d)}, ${p.y}, ${p.shots.length} piece${p.shots.length === 1 ? "" : "s"}">` +
-    `<span class="c-a" aria-hidden="true">${artHTML(coverOf(p), .94)}</span><span class="c-tx"><span class="c-t title">${esc(p.t)}</span>` +
-    `<span class="c-m mono"><span><span class="r-n">${p.n}</span><span class="c-d"> · ${esc(p.d)}</span> · ${p.y}</span><span class="c-r" aria-hidden="true">${count(p)}</span></span></span></a></li>`).join('') +
-    // a short channel ends with one off-air slot, so it reads as the end of the schedule, not a gap
-    CH.map((c, i) => { const used = P.filter(p => p.c === i).length; return used < ROWS ?
-      `<li class="off-li" aria-hidden="true" style="grid-column:${i + 1};grid-row:${used + 1}"><span class="off mono">Off air</span></li>` : ''; }).join('');
-  const narrow = matchMedia('(max-width: 699px)');
-  const rows = $$('.row', ls), chs = $('#chs');
-  let sel = 0, ch = 0;
-  chs.innerHTML = CH.map((c, i) => `<button type="button" role="tab" class="ch" id="ch${i}" data-c="${i}" data-ch="${c.id}" aria-controls="ls">` +
-    `<span class="ch-n">CH ${pad(i + 1)}</span><span class="ch-t">${c.t}</span><span class="ch-c">${P.filter(p => p.c === i).length}</span></button>`).join('');
-  const tabs = $$('.ch', chs); chs.style.setProperty('--n', CH.length);
-  // switching channel: only that channel's projects show, its first one previews, and the picture rolls like a tuner
-  function setCh(c, { pick = true, zap = true } = {}) {
-    ch = c;
-    tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === c); t.tabIndex = i === c ? 0 : -1; });
-    ls.setAttribute('aria-labelledby', 'ch' + c);
-    rows.forEach(r => r.parentElement.hidden = narrow.matches && P[+r.dataset.k].c !== c);   // wide screens show every channel side by side
-    if (pick) { sel = P.findIndex(p => p.c === c); preview(sel, true); }
-    if (zap && !reduce()) { listV.classList.remove('zap'); void listV.offsetWidth; listV.classList.add('zap'); }
+  // every project as a card: its cover floats on the dark; pointing at one dims the rest and plays through its pieces
+  const listV = $('#list'), ls = $('#ls'), fl = $('#fl');
+  const roomOf = n => M[n][3] ? .9 : .8;
+  ls.innerHTML = P.map((p, k) => `<li data-c="${p.c}"><a class="pj" href="#/work/${p.s}" data-k="${k}" aria-label="${esc(p.t)}, ${esc(p.d)}, ${p.y}, ${p.shots.length} piece${p.shots.length === 1 ? '' : 's'}">` +
+    `<span class="pj-a" aria-hidden="true">${artHTML(coverOf(p), roomOf(coverOf(p)))}<span class="pj-c"></span></span>` +
+    `<span class="pj-tx"><span class="pj-n">${p.n}</span><span class="pj-t">${esc(p.t)}</span>` +
+    `<span class="pj-m">${esc(p.d)} · ${p.y} · ${p.shots.length} piece${p.shots.length === 1 ? '' : 's'}</span></span></a></li>`).join('');
+  $('#workHint').textContent = fine ? 'Point at a project to preview it · Click to open' : 'Tap a project to see its pieces';
+  $('#workEnd').textContent = `${P.length} projects · ${NPIECES} pieces · 2021⁠–⁠2026`;
+  // show: all, or one channel
+  let flt = -1;
+  fl.innerHTML = [{ t: 'All', c: -1 }, ...CH.map((c, i) => ({ t: c.t, c: i }))].map(f =>
+    `<button type="button" data-c="${f.c}" aria-pressed="false">${f.t}<sup>${f.c < 0 ? P.length : P.filter(p => p.c === f.c).length}</sup></button>`).join('');
+  function setFlt(c) {
+    flt = c;
+    $$('button', fl).forEach(b => b.setAttribute('aria-pressed', +b.dataset.c === c));
+    $$('li', ls).forEach(li => li.hidden = c >= 0 && +li.dataset.c !== c);
+    fitAll(ls);
   }
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => setCh(i));
-    t.addEventListener('keydown', e => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-      e.preventDefault(); const j = (i + d + CH.length) % CH.length; setCh(j); tabs[j].focus();
-    });
-  });
-  // a remote: 1, 2, 3 change channel on the Work page
-  document.addEventListener('keydown', e => {
-    if (listV.hidden || e.metaKey || e.ctrlKey || e.altKey || !ov.hidden) return;
-    const c = +e.key - 1; if (c >= 0 && c < CH.length && /^[1-9]$/.test(e.key)) { setCh(c); tabs[c].focus({ focusVisible: false }); }
-  });
-  narrow.addEventListener('change', () => setCh(ch, { pick: false, zap: false }));
-  const visibleRows = () => rows.filter(r => !r.parentElement.hidden);
-  // the incoming cover replaces the current one only once it is decoded; the latest choice wins
-  let pvTok = 0, pvK = -1;
-  function preview(k, force) {
-    rows.forEach((r, i) => r.classList.toggle('on', i === k));
-    if (k !== pvK || force) pvUnzoom();
-    if (k === pvK && !force) return; pvK = k;
-    if (!pvBox.clientWidth) return;
-    // only pieces without a background are shown here; a project with none gets the deck's prompt instead
-    const p = P[k], shot = p.shots.find(sh => M[sh[0]][3]) || p.shots.find(sh => SHEETS.has(sh[0])), tok = ++pvTok;
-    if (!shot) {
-      $$('.art', pvBox).forEach(o => { o.classList.add('old'); setTimeout(() => o.remove(), 180); });
-      pvBox.dataset.none = 'Open to view';
-      pvCap.innerHTML = `<b>${esc(p.t)}</b><span>${esc(p.shots[0][1])} · ${p.shots.length} img</span>`;
-      return;
-    }
-    delete pvBox.dataset.none;
-    const n = shot[0];
-    const wrap = document.createElement('div'); wrap.innerHTML = artHTML(n, M[n][3] ? .9 : .82, true);
-    const a = wrap.firstChild; a.style.visibility = 'hidden'; a.classList.add('old');
-    pvBox.appendChild(a); fitAll(pvBox);
-    const img = a.querySelector('img');
-    const done = () => {
-      if (tok !== pvTok) { a.remove(); return; }
-      a.style.visibility = ''; requestAnimationFrame(() => a.classList.remove('old'));
-      $$('.art', pvBox).forEach(o => { if (o !== a) { o.classList.add('old'); setTimeout(() => o.remove(), 180); } });
-      if (!reduce()) { pvBox.classList.remove('trk'); void pvBox.offsetWidth; pvBox.classList.add('trk'); }   // the preview tracks in, like a deck
-      pvCap.innerHTML = `<b>${esc(p.t)}</b><span>${CH[p.c].t} · ${esc(p.meta[0])} · ${p.y}</span>`;
+  fl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setFlt(+b.dataset.c); flick(); } });
+  // a card shows a piece: the new one comes in once it is decoded, the latest wins
+  function showPiece(a, j) {
+    const k = +a.dataset.k, p = P[k], box = $('.pj-a', a), n = j < 0 ? coverOf(p) : p.shots[j][0], tok = box.tok = (box.tok || 0) + 1;
+    $('.pj-c', box).textContent = j < 0 ? '' : `${pad(j + 1)} / ${pad(p.shots.length)}`;
+    a.href = j < 0 ? `#/work/${p.s}` : `#/work/${p.s}/${j + 1}`;   // a click opens the piece on show
+    const cur = $$('.art:not(.old)', box).at(-1); if (cur && cur.dataset.n === n) return;
+    const w = document.createElement('span'); w.innerHTML = artHTML(n, roomOf(n), true);
+    const el = w.firstChild; el.classList.add('old'); box.insertBefore(el, $('.pj-c', box)); fitAll(box);
+    const im = $('img', el), done = () => {
+      if (tok !== box.tok) return el.remove();
+      requestAnimationFrame(() => el.classList.remove('old'));
+      $$('.art', box).forEach(o => { if (o !== el) { o.classList.add('old'); setTimeout(() => o.remove(), 360); } });
     };
-    (img.decode ? img.decode() : Promise.resolve()).then(done, done);
+    (im.decode ? im.decode() : Promise.resolve()).then(done, done);
   }
-  let pz = null;
-  const pvArt = () => $$('.art:not(.old)', pvBox).at(-1);
-  function pvUnzoom() { if (!pz) return; clearTimeout(pz.t); pz = null; pvBox.classList.remove('zoomed', 'settled'); }
-  pvBox.addEventListener('click', e => {
-    const a = pvArt(); if (!a || !a.contains(e.target) && !pz) return;
-    if (pz) return pvUnzoom();
-    const n = a.dataset.n, aw = a.offsetWidth, z = Math.min(3, Math.max(2, M[n][0] / aw)), im = a.querySelector('img'), set = zoomSet(n, aw * z * (devicePixelRatio || 1));
-    pz = { z }; pvBox.style.setProperty('--z', z.toFixed(3));
-    im.sizes = Math.round(aw * z) + 'px'; if (im.srcset !== set) im.srcset = set;
-    aimAt(pvBox, e.clientX, e.clientY, a, pz);
-    pvBox.classList.add('zoomed'); pz.t = setTimeout(() => pz && pvBox.classList.add('settled'), 360);
-  });
-  pvBox.addEventListener('pointermove', e => { if (pz) aimAt(pvBox, e.clientX, e.clientY, pvArt(), pz); });
-  pvBox.addEventListener('pointerleave', pvUnzoom);   // leaving the picture lets go of it
-  rows.forEach((r, k) => {
-    if (fine) r.addEventListener('pointerenter', () => { sel = k; preview(k); });
-    r.addEventListener('focus', () => { sel = k; preview(k); if (P[k].c !== ch) setCh(P[k].c, { pick: false, zap: false }); });
-    r.addEventListener('keydown', e => {
-      const h = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (h && !narrow.matches) {   // across the guide: the same slot on the next channel, or its last one
-        e.preventDefault(); const c = (P[k].c + h + CH.length) % CH.length, col = rows.filter(x => P[+x.dataset.k].c === c);
-        const t = col[Math.min(slotRow[k], col.length - 1)]; setCh(c, { pick: false }); t.focus(); return; }
-      const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
-      e.preventDefault(); const v = visibleRows(), i = v.indexOf(r); v[(i + d + v.length) % v.length].focus();
-    });
+  let cyc = null;
+  function cycleStop() {
+    if (!cyc) return; clearInterval(cyc.t); const a = cyc.a; cyc = null;
+    a.parentElement.classList.remove('hot'); ls.classList.remove('hov'); showPiece(a, -1);
+  }
+  function cycleStart(a) {
+    cycleStop();
+    const p = P[+a.dataset.k], seq = p.shots.map((sh, i) => i).filter(i => !V[p.shots[i][0]]);
+    cyc = { a, i: Math.max(0, seq.indexOf(p.shots.findIndex(sh => sh[0] === coverOf(p)))) };
+    a.parentElement.classList.add('hot'); ls.classList.add('hov');
+    if (seq.length < 2 || reduce()) return;
+    seq.slice(0, 3).forEach(i => warm(+a.dataset.k, i));
+    cyc.t = setInterval(() => { cyc.i = (cyc.i + 1) % seq.length; showPiece(a, seq[cyc.i]); }, 950);
+  }
+  if (fine) $$('.pj', ls).forEach(a => {
+    a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') cycleStart(a); });
+    a.addEventListener('pointerleave', () => { if (cyc && cyc.a === a) cycleStop(); });
   });
 
   /* ================= case: a scroll reel ================= */
@@ -890,6 +804,7 @@ document.body.classList.add('on-field', 'tv');
       `<div class="cs-bot lab"><a class="cs-all" href="#/work"><span class="mono">${P.length} projects</span><span><span class="u">← Index</span></span></a>` +
         `<p class="cs-c mono" aria-hidden="true"><span class="cs-cap" id="csCap"></span><span class="cnt" id="csCnt"></span></p>` +
         `<a class="cs-nx" href="#/work/${nx.s}" aria-label="Next project: ${esc(nx.t)}"><span class="nx-tx"><span class="mono">Next project</span><span><span class="u nx-f">${esc(nx.t)}</span><span class="u nx-s">Next</span> →</span></span><span class="nx-a" aria-hidden="true">${artHTML(coverOf(nx), .96)}</span></a></div>`;
+    view.case.insertAdjacentHTML('beforeend', '<p class="cs-h hint" id="csHint" aria-hidden="true"></p>');
     document.title = `${p.t} — LASCU`;
     const reel = $('.reel', view.case);
     cs = { k, j: -1, reel, slides: $$('.slide', reel), lock: null };
@@ -908,6 +823,7 @@ document.body.classList.add('on-field', 'tv');
     $$('.th', view.case).forEach((b, i) => b.setAttribute('aria-current', i === j));
     const on = $$('.th', view.case)[j]; if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     $('#csCnt').textContent = `${pad(j + 1)} / ${pad(p.shots.length)}`; $('#csCap').textContent = c;
+    caseHint();
     $('#live').textContent = `${c}, ${j + 1} of ${p.shots.length}`;
     history.replaceState(history.state, '', `#/work/${p.s}/${j + 1}`);
     cs.slides.forEach((s, i) => {
@@ -998,8 +914,17 @@ document.body.classList.add('on-field', 'tv');
     else { const r = a.getBoundingClientRect(), px = e.clientX ? e.clientX - r.left : aw / 2, py = e.clientX ? e.clientY - r.top : a.offsetHeight / 2;
       place(box, px * (1 - z), py * (1 - z), a, zm); }   // a tap magnifies around the point that was tapped
     box.classList.add('zoomed'); zm.t = setTimeout(() => zm && box.classList.add('settled'), 360);
+    caseHint();
   }
-  function unzoom() { if (!zm) return; clearTimeout(zm.t); zm.box.classList.remove('zoomed', 'settled', 'drag'); zm = null; }
+  function unzoom() { if (!zm) return; clearTimeout(zm.t); zm.box.classList.remove('zoomed', 'settled', 'drag'); zm = null; caseHint(); }
+  // the line above the way out says what can be done with what is on screen
+  function caseHint() {
+    const h = $('#csHint'); if (!h || !cs) return;
+    const p = P[cs.k], n = p.shots[cs.j][0], last = cs.j === p.shots.length - 1, one = p.shots.length === 1;
+    const look = V[n] ? (fine ? 'Click to pause' : 'Tap to pause') : (fine ? 'Click to zoom' : 'Tap to zoom');
+    h.textContent = zm ? (fine ? 'Move to look around · Click to close' : 'Drag to look around · Tap to close')
+      : one ? look : last ? `Last piece · ${look}` : `${fine ? 'Scroll' : 'Swipe up'} for more pieces ↓ · ${look}`;
+  }
   view.case.addEventListener('pointerdown', e => {
     zdragged = false; if (!zm || e.pointerType === 'mouse' || !zm.box.contains(e.target)) return;
     dg = { x: e.clientX, y: e.clientY, zx: zm.x, zy: zm.y, id: e.pointerId };
@@ -1028,7 +953,6 @@ document.body.classList.add('on-field', 'tv');
 
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (pz && e.key === 'Escape') return pvUnzoom();
     if (!ov.hidden) { if (e.key === 'Escape') closeInfo(); return; }
     if (!view.case.hidden && cs) {
       const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key] || (e.key === ' ' && !e.target.closest('button, a') ? (e.shiftKey ? -1 : 1) : 0);
@@ -1042,13 +966,12 @@ document.body.classList.add('on-field', 'tv');
   let shown = null, lastHash = null;
   const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]) : Promise.resolve();
   function go(h) { remember(); location.hash = h; }
-  function remember() { history.replaceState({ ...(history.state || {}), y: scrollY, sel }, ''); }
+  function remember() { history.replaceState({ ...(history.state || {}), y: scrollY, flt }, ''); }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#/"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    if (a.classList.contains('row')) {
-      sel = +a.dataset.k;
-      const r = [a.querySelector('.art img'), pvBox.querySelector('.art:last-child img')].map(i => i && i.getBoundingClientRect()).find(r => r && r.width > 0);
-      pendingFrom = r || null;
+    if (a.classList.contains('pj')) {
+      const im = $$('.pj-a .art:not(.old) img', a).at(-1), r = im && im.getBoundingClientRect();
+      pendingFrom = r && r.width ? r : null;
     }
     remember();
   }, true);
@@ -1060,7 +983,7 @@ document.body.classList.add('on-field', 'tv');
   function flick() { if (reduce()) return; crt.classList.remove('hit'); void crt.offsetWidth; crt.classList.add('hit'); }
   function route() {
     $$('video', view.case).forEach(v => v.pause()); unzoom();
-    pvUnzoom();
+    cycleStop();
     const h = location.hash || '#/';
     if (!history.state || !('from' in history.state)) history.replaceState({ ...(history.state || {}), from: lastHash }, '');
     lastHash = h;
@@ -1101,13 +1024,9 @@ document.body.classList.add('on-field', 'tv');
         } else goSlide(j);
       } else cs = null;
       if (name === 'list') {
-        fitAll(listV);
-        if (typeof st.sel === 'number') sel = st.sel;
-        else if (prev === 'case' && cs0 >= 0) sel = cs0;
-        setCh(P[sel].c, { pick: false, zap: false });
-        preview(sel, true);
+        setFlt(typeof st.flt === 'number' ? st.flt : flt);
         scrollTo(0, st.y || 0);
-        if (prev === 'case' && typeof st.sel === 'number' && rows[st.sel]) rows[st.sel].focus({ preventScroll: true });
+        if (prev === 'case' && cs0 >= 0) { const a = $(`.pj[data-k="${cs0}"]`, ls); if (a) a.focus({ preventScroll: true, focusVisible: false }); }
       } else if (name !== 'case') scrollTo(0, 0);
       if (name !== 'case' && ov.hidden) document.title = name === 'list' ? 'Work — LASCU' : 'LASCU — Juan Lascurain';
     }
@@ -1126,7 +1045,6 @@ document.body.classList.add('on-field', 'tv');
       if (!field.hidden) buildCanvas();
       unzoom(); fitAll(document);
       if (cs) { cs.lock = null; cs.reel.scrollTop = cs.j * cs.reel.clientHeight; }   // the same piece stays up
-      if (!listV.hidden) preview(sel, true);
     }, 120);
   });
   if (document.fonts) document.fonts.ready.then(() => { fitAll(document); if (!field.hidden) layoutCap(); });
