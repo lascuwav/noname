@@ -95,7 +95,7 @@
   .mode i { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: var(--ink); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .26s var(--spring); }
 
   /* ---------- field: the work, drifting ---------- */
-  #field { position: fixed; inset: 0; overflow: hidden; background: var(--paper); touch-action: none; user-select: none; -webkit-user-select: none; transition: opacity .32s var(--ease); }
+  #field { position: fixed; inset: 0; overflow: hidden; background: var(--paper); touch-action: none; user-select: none; -webkit-user-select: none; transition: opacity .2s var(--ease); }
   #field.leave { opacity: 0; }
   #cols { position: absolute; inset: 0;
     -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--hd) - 4px), #000 calc(var(--hd) + 60px), #000 calc(100% - 110px), transparent calc(100% - 58px));
@@ -173,9 +173,9 @@
     body.peeking .osd { opacity: 0; }
   }
   /* entry: the name steps through a few widths once, always readable; then the line and the field arrive */
-  .intro .mark span { animation: flick .5s steps(1, end) both; animation-delay: calc(var(--i) * 45ms); }
+  .intro .mark span { animation: flick .34s steps(1, end) both; animation-delay: calc(var(--i) * 28ms); }
   @keyframes flick { 0% { font-stretch: 125%; } 22% { font-stretch: 62%; } 44% { font-stretch: 112%; font-weight: 600; } 66% { font-stretch: 75%; } 88% { font-stretch: 96%; } }
-  .intro .name .tick { animation: up .42s var(--ease) both .28s; }
+  .intro .name .tick { animation: up .3s var(--ease) both .14s; }
 
   /* ---------- list ---------- */
   #list { min-height: 100svh; padding: calc(var(--hd) + 26px) var(--m) calc(110px + env(safe-area-inset-bottom)); }
@@ -194,7 +194,7 @@
   .r-t { font-size: clamp(24px, 2.5vw, 38px); line-height: .95; padding-top: .08em; }
   .pv { position: sticky; top: calc(var(--hd) + 26px); height: calc(100svh - var(--hd) - 132px); display: flex; flex-direction: column; }
   .pv-box { position: relative; flex: 1; min-height: 0; }
-  .pv-box .art { transition: opacity .24s var(--ease); }
+  .pv-box .art { transition: opacity .16s var(--ease); }
   .pv-box .art.old { opacity: 0; }
   .pv-box .art.cut img { filter: var(--cut); }
   /* the preview zooms in place too: click to magnify, move to look around, click (or move to another project) to let go */
@@ -226,12 +226,12 @@
   .stage.zoomed.settled .layer img { transition: left .14s var(--ease), top .14s var(--ease); }
   .stage.zoomed .vcap { opacity: 0; }
   .stage.zoomed.drag .layer img { transition: none; }
-  .layer { position: absolute; inset: 0; margin: auto; transition: opacity .26s var(--ease), transform .36s var(--ease); }
+  .layer { position: absolute; inset: 0; margin: auto; transition: opacity .18s var(--ease), transform .26s var(--ease); }
   .layer img { width: 100%; height: 100%; }
   .layer.cut img { filter: var(--cut); }
   .layer.sheet img { box-shadow: var(--sheet); }
   .layer.enter { opacity: 0; transform: translateX(calc(var(--dir, 1) * 14px)); }
-  .layer.leave { opacity: 0; transform: translateX(calc(var(--dir, 1) * -10px)); transition-duration: .16s, .2s; }
+  .layer.leave { opacity: 0; transform: translateX(calc(var(--dir, 1) * -10px)); transition-duration: .12s, .16s; }
   .layer.miss { border: 1px dashed var(--line); display: grid; place-items: center; text-align: center; color: var(--mute); padding: 16px; }
   .vcap { position: absolute; left: 100%; top: 0; margin-left: 12px; writing-mode: vertical-rl; white-space: nowrap; color: var(--ink); text-align: left; }
   .vcap span { color: var(--mute); }
@@ -287,9 +287,9 @@
   .tv .stage.ff::after { animation: trk .26s linear infinite; }
   .stage.ff .layer { transform: skewX(-1.2deg); }
   /* ordered arrival: name, credits, the work, then the controls */
-  .case-in .cs-t { animation: wide .44s var(--ease) both; }
-  .case-in .cs-m { animation: up .28s var(--ease) both .12s; }
-  .case-in .strip, .case-in .cs-bot, .case-in .tp-row { animation: fade .3s var(--ease) both .3s; }
+  .case-in .cs-t { animation: wide .3s var(--ease) both; }
+  .case-in .cs-m { animation: up .22s var(--ease) both .06s; }
+  .case-in .strip, .case-in .cs-bot, .case-in .tp-row { animation: fade .22s var(--ease) both .12s; }
   @keyframes wide { from { opacity: 0; font-stretch: 62%; letter-spacing: .02em; } }
   @keyframes up { from { opacity: 0; transform: translateY(6px); } }
   @keyframes fade { from { opacity: 0; } }
@@ -297,8 +297,8 @@
   /* ---------- info: a solid page over whatever was showing ---------- */
   .ov { position: fixed; inset: 0; z-index: 35; overflow: auto; background: var(--paper); display: flex; flex-direction: column;
     padding: calc(var(--hd) + 26px) var(--m) calc(32px + env(safe-area-inset-bottom)); }
-  .ov.open .in-h { animation: up .4s var(--ease) both; }
-  .ov.open .in-g > * { animation: up .4s var(--ease) both; animation-delay: calc(.06s + var(--i) * 50ms); }
+  .ov.open .in-h { animation: up .28s var(--ease) both; }
+  .ov.open .in-g > * { animation: up .28s var(--ease) both; animation-delay: calc(.04s + var(--i) * 34ms); }
   .in-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
   .in-h { font-size: clamp(42px, 6.6vw, 108px); max-width: 13ch; }
   .ov-x { padding: 10px 0; flex: none; }
@@ -336,9 +336,9 @@
   #gate.lt .g-enter:focus-visible { outline-color: #0d0e0d; }
   #gate.lt.flat::after { background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, .09) 2px 3px); }
   #gate.off .g-ui { opacity: 0; transition: opacity .12s; }
-  #gate.off canvas { animation: crt-off .46s cubic-bezier(.7, 0, .3, 1) forwards; }
+  #gate.off canvas { animation: crt-off .3s cubic-bezier(.7, 0, .3, 1) forwards; }
   @keyframes crt-off { 0% { transform: none; } 55% { transform: scale(1, .006); filter: brightness(3); } 100% { transform: scale(0, .006); filter: brightness(5); } }
-  #gate.off { animation: g-fade .32s ease .4s forwards; }
+  #gate.off { animation: g-fade .18s ease .24s forwards; }
   @keyframes g-fade { to { opacity: 0; } }
 
   /* ---------- landing: the tape is playing ----------
@@ -389,8 +389,8 @@
   @keyframes roll { from { transform: translateY(-25vh); } to { transform: translateY(105vh); } }
   /* the picture comes on: the dark tube opens from its centre line as the entry screen switches off */
   .boot { position: absolute; inset: 0; z-index: 8; opacity: 0; pointer-events: none; background: #000; }
-  #field.boot-on .boot { animation: boot .7s cubic-bezier(.6, 0, .2, 1) both; }
-  #field.boot-on #cols { animation: tube .55s cubic-bezier(.2, .9, .25, 1) both .08s; }
+  #field.boot-on .boot { animation: boot .42s cubic-bezier(.6, 0, .2, 1) both; }
+  #field.boot-on #cols { animation: tube .34s cubic-bezier(.2, .9, .25, 1) both .03s; }
   @keyframes boot { 0%, 15% { opacity: 1; transform: none; } 100% { opacity: 1; transform: scaleY(0); } }
   @keyframes tube { from { transform: scale(1.04, .004); } }
 
@@ -419,7 +419,7 @@
   .ch[aria-selected="true"] .ch-t { color: var(--bar-ink); text-shadow: -1px 0 rgba(255, 30, 70, .5), 1px 0 rgba(0, 190, 230, .5); }
   [data-theme="dark"] .ch[aria-selected="true"] { border-color: var(--mute); }
   .tv #list.zap::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 16vh; z-index: 38; pointer-events: none; opacity: 0;
-    background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px; animation: trk .5s cubic-bezier(.4, 0, .6, 1); }
+    background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px; animation: trk .28s cubic-bezier(.4, 0, .6, 1); }
   .pv-box[data-none]::after { content: attr(data-none); position: absolute; inset: 0; display: grid; place-items: center; color: var(--mute);
     font: 400 30px/1 'VT323', var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 
@@ -433,7 +433,7 @@
   body.tv:has(#case:not([hidden])) .osd { display: none; }
   .tv .cs-t { text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75);
     -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
-  .tv.case-in .cs-t, .tv .case-in .cs-t { animation: tubeT .42s cubic-bezier(.2, .9, .25, 1) both; }
+  .tv.case-in .cs-t, .tv .case-in .cs-t { animation: tubeT .26s cubic-bezier(.2, .9, .25, 1) both; }
   @keyframes tubeT { from { opacity: 0; transform: scale(1.06, .03); } }
   .tv #case .mono { font: 400 19px/1.05 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .35), 1px 0 rgba(0, 190, 230, .35); }
   .tv #case .cs-bot.lab { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .4), 1px 0 rgba(0, 190, 230, .4); }
@@ -444,14 +444,16 @@
   body.tv:has(#case:not([hidden])) .hd::after { display: none; }   /* nothing scrolls here: keep the header fade off the title */
   .stage::after { content: ''; position: absolute; left: -3%; right: -3%; top: 0; height: 14%; z-index: 3; pointer-events: none; opacity: 0;
     background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px; }
-  .tv .stage.trk::after { animation: trk .5s cubic-bezier(.4, 0, .6, 1); }
+  .tv .stage.trk::after { animation: trk .3s cubic-bezier(.4, 0, .6, 1); }
+  .tv .stage.trk.back::after { animation-name: trkUp; }   /* stepping back rolls the other way */
+  @keyframes trkUp { from { opacity: 1; transform: translateY(720%); } to { opacity: 1; transform: translateY(-100%); } }
   @keyframes trk { from { opacity: 1; transform: translateY(-100%); } to { opacity: 1; transform: translateY(720%); } }
 
   /* info: the same screen as a deck's menu page; section labels are lit bars, the readouts are VT323 */
   body:has(#info:not([hidden])) .osd { display: none; }
   .tv .in-h { text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75);
     -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
-  .tv .ov.open .in-h { animation: tubeT .46s cubic-bezier(.2, .9, .25, 1) both; transform-origin: 0 50%; }
+  .tv .ov.open .in-h { animation: tubeT .28s cubic-bezier(.2, .9, .25, 1) both; transform-origin: 0 50%; }
   .tv #info .mono { font: 400 19px/1.15 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .35), 1px 0 rgba(0, 190, 230, .35); }
   .tv #info .in-k { display: block; width: fit-content; margin-bottom: 14px; padding: 4px 8px 2px; background: var(--bar); color: var(--bar-ink); text-shadow: none; font-size: 21px; }
   .tv .in-g > * { border-top-width: 2px; }
@@ -462,14 +464,58 @@
   .tv #info .copy:hover, .tv #info .copy.done { color: var(--ink); }
   .tv .ov.open::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 16vh; z-index: 2; pointer-events: none; opacity: 0;
     background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px;
-    animation: trk .55s cubic-bezier(.4, 0, .6, 1); }
+    animation: trk .3s cubic-bezier(.4, 0, .6, 1); }
+
+  /* ---------- the index as a shelf of VHS spines ---------- */
+  .tv .ls, .ls.sp { border-top: 0; display: grid; gap: 7px; padding-top: 2px; }
+  [data-ch="apparel"] { --cc: #ff4a2e; } [data-ch="flyers"] { --cc: #19c3ea; } [data-ch="identity"] { --cc: #2fbf55; } [data-ch="motion"] { --cc: #f4c400; }
+  .tv #list .spine { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr) 9ch; align-items: stretch; column-gap: 0; min-height: 68px; padding: 0;
+    border: 0; border-radius: 3px; color: #e9ebe5; background: linear-gradient(#262826, #161716 38%, #0c0d0c);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), inset 0 -2px 0 rgba(0, 0, 0, .55), 0 8px 16px -10px rgba(0, 0, 0, .55);
+    transition: transform .2s var(--spring), box-shadow .2s var(--ease); -webkit-tap-highlight-color: transparent; }
+  [data-theme="dark"] .tv #list .spine { background: linear-gradient(#2a2d2b, #1a1c1b 38%, #111312); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px #2e3230, 0 8px 18px -10px #000; }
+  .sp-grip { margin: 9px 0 9px 9px; border-radius: 2px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .09) 0 1px, transparent 1px 4px); }
+  .sp-lab { display: grid; grid-template-columns: 4.2ch minmax(0, 1fr) auto auto; align-items: center; column-gap: 14px; margin: 8px 0 8px 10px; padding-right: 14px;
+    background: linear-gradient(#f3f2ea, #e7e6dd); color: #121312; border-radius: 1px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); overflow: hidden; }
+  .tv #list .spine .r-n { align-self: stretch; display: grid; place-items: center; background: var(--cc); color: #0d0e0d; text-shadow: none; font-size: 22px; padding: 0; }
+  .tv #list .spine .r-t { color: #121312; font-size: clamp(22px, 2.1vw, 32px); line-height: 1; padding-top: .1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-shadow: -.02em 0 rgba(255, 20, 60, .35), .02em 0 rgba(0, 190, 235, .35); }
+  .tv #list .spine .r-d, .tv #list .spine .r-y { color: #5d625c; text-shadow: none; }
+  .sp-end { display: grid; align-content: center; justify-items: end; gap: 4px; padding-right: 14px; }
+  .tv #list .spine .sp-end, .tv #list .spine .r-c { color: #9ea49c; }
+  .sp-sp { padding: 1px 5px 0; border: 1px solid currentColor; font-size: 15px; line-height: 1; }
+  .tv #list .spine.on, .tv #list .spine:focus-visible { transform: translateX(16px); background: linear-gradient(#2c2f2c, #181a18 38%, #0d0e0d); color: #f4f6f0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -2px 0 rgba(0, 0, 0, .55), -16px 0 0 -12px var(--cc), 0 12px 22px -10px rgba(0, 0, 0, .6); }
+  .tv #list .spine.on .sp-end { color: #f4f6f0; }
+  .tv #list .spine.on .sp-sp { color: var(--cc); }
+  .tv #list .spine:active { transform: translateX(26px); transition-duration: .08s; }
+  .tv #list .spine.on .r-n, .tv #list .spine.on .r-c, .tv #list .spine.on .mono { color: inherit; }
+  .tv #list .spine.on .r-n { color: #0d0e0d; }
+  .tv #list .spine.on .r-d, .tv #list .spine.on .r-y { color: #3f443f; }
+  .tv #list .spine:focus-visible { outline: 2px solid var(--cc); outline-offset: 2px; }
+  .pv-box::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14%; z-index: 3; pointer-events: none; opacity: 0;
+    background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px; }
+  .tv .pv-box.trk::after { animation: trk .26s cubic-bezier(.4, 0, .6, 1); }
+  .pv-box.zoomed::after { display: none; }
+
+  /* every move answers on screen like a deck's function readout; the cut between views happens under a burst of static */
+  .vfn { position: fixed; z-index: 44; top: calc(var(--hd) + 12px); right: var(--m); pointer-events: none; opacity: 0;
+    font: 400 26px/1 'VT323', var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink);
+    text-shadow: -1px 0 rgba(255, 30, 70, .5), 1px 0 rgba(0, 190, 230, .5), var(--glow); }
+  .vfn.on { animation: vfn .9s steps(1, end) both; }
+  @keyframes vfn { 0% { opacity: 1; } 8% { opacity: .4; } 12%, 82% { opacity: 1; } 100% { opacity: 0; } }
+  .crt::after { content: ''; position: absolute; inset: -60px; background: var(--noise) 0 0 / 120px; opacity: 0; mix-blend-mode: multiply; }
+  [data-theme="dark"] .crt::after { mix-blend-mode: screen; }
+  .crt.hit::after { animation: hit .16s steps(2, end); }
+  @keyframes hit { 0% { opacity: .55; transform: translate(-17px, 9px); } 50% { opacity: .3; transform: translate(11px, -23px); } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .crt.hit::after, .vfn.on, .pv-box.trk::after { animation: none; } .vfn.on { opacity: 1; } }
 
   /* ---------- below desktop ---------- */
   @media (max-width: 1023px) {
     .lv { display: block; }
     .pv { display: none; }
     .row { min-height: 76px; }
-    .row.on { background: none; }
+    .row.on:not(.spine) { background: none; }
     .in-g { grid-template-columns: 1fr 1fr; }
     .in-g > :first-child { grid-column: 1 / -1; }
   }
@@ -487,6 +533,17 @@
     .deck .cnt { min-width: 5.5ch; }
   }
   @media (max-width: 599px) {
+    .tv #list .spine { grid-template-columns: 16px minmax(0, 1fr) 5.6ch; min-height: 62px; }
+    .sp-grip { margin: 8px 0 8px 6px; }
+    .sp-lab { grid-template-columns: 3.4ch minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; row-gap: 1px; margin-left: 7px; padding: 6px 8px 5px 0; align-content: center; }
+    .tv #list .spine .r-n { grid-row: 1 / 3; margin: -6px 0 -5px; font-size: 20px; }
+    .tv #list .spine .r-t { font-size: clamp(18px, 5.6vw, 22px); grid-column: 2; white-space: normal; line-height: .95; overflow: visible; }
+    #list .ls { padding-right: 8px; }
+    .tv #list .spine .r-d { grid-column: 2; grid-row: 2; margin: 0; font-size: 16px; }
+    .tv #list .spine .r-y { display: none; }
+    .tv #list .spine .r-c { grid-column: auto; grid-row: auto; padding: 0; }
+    .sp-end { padding-right: 9px; }
+    .tv #list .spine.on, .tv #list .spine:focus-visible { transform: translateX(8px); }
     .row { grid-template-columns: 3ch minmax(0, 1fr) auto; column-gap: 12px; padding: 16px 2px; min-height: 0; align-items: start; }
     .r-n { grid-column: 1; grid-row: 1; padding-top: .45em; }
     .r-y { display: none; }
@@ -571,13 +628,14 @@
   </div>
 </div>
 
+<p class="vfn" id="vfn" aria-hidden="true"></p>
 <p class="vh" aria-live="polite" id="live"></p>
 
 <script>
 document.body.classList.add('on-field', 'tv');
 (() => {
   // name: [width, height, available widths, transparent cut-out?]
-  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-sun-front":[2898,2655,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"summit-range":[3743,3429,[400,800,1400,2400],1],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-file-art":[3629,2162,[400,800,1400,2400],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"reborn-tags":[2956,3000,[400,800,1400,2400],1,"w"],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"safeplace-art":[2400,2400,[400,800,1400,2400],1],"ecco-back":[2090,1668,[400,800,1400,2090],1],"ecco-front":[2091,1653,[400,800,1400,2091],1],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"keagan":[1977,1694,[400,800,1400,1977],1],"looped":[2160,2700,[400,800,1400,2160],1,"k"],"boiler-crew":[2160,3745,[400,800,1400,2160],1,"k"],"golden-circle":[1997,3349,[400,800,1400,1997],1]};
+  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-sun-front":[2898,2655,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"summit-range":[3743,3429,[400,800,1400,2400],1],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-file-art":[3629,2162,[400,800,1400,2400],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"reborn-tags":[2956,3000,[400,800,1400,2400],1,"w"],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"safeplace-art":[2400,2400,[400,800,1400,2400],1],"ecco-back":[2090,1668,[400,800,1400,2090],1],"ecco-front":[2091,1653,[400,800,1400,2091],1],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"keagan":[1977,1694,[400,800,1400,1977],1],"looped":[2160,2700,[400,800,1400,2160],1,"k"],"boiler-crew":[2160,3745,[400,800,1400,2160],1,"k"],"golden-circle":[1997,3349,[400,800,1400,1997],1],"sp-signal":[3840,2160,[400,800,1400,2400],0],"sp-portrait":[2048,2290,[400,800,1400,2048],0],"sp-raptor":[3840,2160,[400,800,1400,2400],0],"sp-scale":[2048,2290,[400,800,1400,2048],0],"sp-seal":[2048,2290,[400,800,1400,2048],0],"sp-trail":[2048,2290,[400,800,1400,2048],0],"sp-trims":[3840,2160,[400,800,1400,2400],0],"sp-cap":[2048,2290,[400,800,1400,2048],0],"sp-posters":[3840,2160,[400,800,1400,2400],0],"sp-depot":[2048,2290,[400,800,1400,2048],0],"sp-crown":[2048,2290,[400,800,1400,2048],0],"sp-registry":[2048,2290,[400,800,1400,2048],0],"d420-cover":[2501,1405,[400,800,1400,2400],0],"d420-system":[2501,1405,[400,800,1400,2400],0],"d420-smoke":[1240,1554,[400,800,1240],0],"d420-mark":[2501,1405,[400,800,1400,2400],0],"d420-palette":[2501,1405,[400,800,1400,2400],0],"d420-script":[2501,1405,[400,800,1400,2400],0],"d420-flyers":[2501,1405,[400,800,1400,2400],0],"d420-cards":[2501,1405,[400,800,1400,2400],0],"d420-passes":[2501,1405,[400,800,1400,2400],0],"d420-bylaws":[2501,1405,[400,800,1400,2400],0],"d420-tags":[2501,1405,[400,800,1400,2400],0],"d420-stickers":[2501,1405,[400,800,1400,2400],0],"d420-tray":[2501,1405,[400,800,1400,2400],0],"d420-ledger":[1240,1554,[400,800,1240],0]};
 
   const LASCU = 'Design + DJ set as LASCU';
   // Each project opens on its strongest application, then the artwork, then further applications.
@@ -607,11 +665,22 @@ document.body.classList.add('on-field', 'tv');
       ['digital-jesus', 'Digital Jesus, tee'], ['love-n-hate', 'Love N Hate, hoodie'], ['keagan', 'Graphic']] },
     { s: 'ecco', t: 'Ecco', d: 'Concept', y: '2021', meta: ['Apparel concept', 'Design'], shots: [
       ['ecco-front', 'Front'], ['ecco-back', 'Back']] },
+    { s: 'district-420', t: 'District 420', d: 'Identity', y: '2026', meta: ['Private social club', 'Brand identity', 'Design'], shots: [
+      ['d420-cards', 'Cards'], ['d420-cover', 'Key visual'], ['d420-system', 'Wordmark, script and monogram'],
+      ['d420-smoke', 'Poster, {Smoke} meets silence'], ['d420-mark', 'Monogram construction'], ['d420-palette', 'Colour'],
+      ['d420-script', 'Script'], ['d420-flyers', 'Flyers'], ['d420-passes', 'Plot pass and day lease'],
+      ['d420-bylaws', 'House books'], ['d420-tags', 'Tags'], ['d420-stickers', 'Sticker set'],
+      ['d420-tray', 'Tray and matches'], ['d420-ledger', 'The Ledger, members\u2019 menu']] },
+    { s: 'safe-place-ny', t: 'Safe Place NY', d: 'Identity', y: '2026', meta: ['Refuge', 'Identity system', 'Art direction'], shots: [
+      ['sp-signal', 'Signal'], ['sp-portrait', 'Field portrait'], ['sp-raptor', 'Raptor, chest print'],
+      ['sp-trims', 'Trims and labels'], ['sp-seal', 'Refuge seal'], ['sp-scale', 'Visibility scale'],
+      ['sp-trail', 'Trail'], ['sp-cap', 'Watch cap, woven label'], ['sp-posters', 'Poster series'],
+      ['sp-depot', 'Depot'], ['sp-crown', 'Crown embroidery'], ['sp-registry', 'Shelter registry card']] },
   ];
   // the work is split into channels; projects keep their order inside each channel and are numbered straight through
   // only channels that hold work are on the dial; a project not listed here is Apparel
   const CH_ALL = [{ id: 'apparel', t: 'Apparel' }, { id: 'flyers', t: 'Flyers' }, { id: 'identity', t: 'Identity' }, { id: 'motion', t: 'Motion' }];
-  const CH_OF = { 'boiler-crew': 'flyers', 'golden-circle': 'flyers', 'looped': 'flyers' };
+  const CH_OF = { 'boiler-crew': 'flyers', 'golden-circle': 'flyers', 'looped': 'flyers', 'district-420': 'identity', 'safe-place-ny': 'identity' };
   const CH = CH_ALL.filter(c => P.some(p => (CH_OF[p.s] || 'apparel') === c.id));
   P.forEach(p => p.c = CH.findIndex(c => c.id === (CH_OF[p.s] || 'apparel')));
   // Motion pieces: name -> [file, seconds]. The poster is the image of the same name in M (that also gives the size and the thumbnail).
@@ -620,7 +689,7 @@ document.body.classList.add('on-field', 'tv');
   P.sort((a, b) => a.c - b.c);
   P.forEach((p, k) => p.n = String(k + 1).padStart(2, '0'));
   // full-bleed printed matter (no plain background to take out) gets a hairline paper edge
-  const SHEETS = new Set(['soviet-s0brazy']);
+  const SHEETS = new Set(['soviet-s0brazy', ...Object.keys(M).filter(n => /^(d420|sp)-/.test(n))]);
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -828,7 +897,7 @@ document.body.classList.add('on-field', 'tv');
     peek.classList.remove('closing'); peek.hidden = false; document.body.classList.add('peeking'); t.classList.add('lifted');
     oPlay.innerHTML = '❚❚ PAUSE'; pk = { t };
     if (!reduce() && r.width) pkArt.animate([{ transform: `translate(${r.left - b.x}px, ${r.top - b.y}px) scale(${r.width / b.w}, ${r.height / b.h})` }, { transform: 'none' }],
-      { duration: 460, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      { duration: 320, easing: 'cubic-bezier(.22, 1, .36, 1)' });
     pkGo.focus({ preventScroll: true, focusVisible: false });
   }
   function closePeek(instant) {
@@ -845,7 +914,7 @@ document.body.classList.add('on-field', 'tv');
     if (instant || reduce() || !r.width) { pkArt.getAnimations().forEach(a => a.cancel()); return done(); }
     peek.classList.add('closing');
     const a = pkArt.animate([{ transform: 'none' }, { transform: `translate(${r.left - b.left}px, ${r.top - b.top}px) scale(${r.width / b.width}, ${r.height / b.height})` }],
-      { duration: 320, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
+      { duration: 230, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
     a.onfinish = () => { done(); a.cancel(); };
   }
   peek.addEventListener('click', e => {
@@ -885,16 +954,20 @@ document.body.classList.add('on-field', 'tv');
     requestAnimationFrame(() => requestAnimationFrame(() => field.classList.add('ready')));
     setTimeout(() => field.classList.add('live'), 1300);
     if (!reduce()) {
-      field.classList.add('intro', 'boot-on'); setTimeout(() => field.classList.remove('intro'), 1200);
-      setTimeout(() => field.classList.remove('boot-on'), 900);
+      field.classList.add('intro', 'boot-on'); setTimeout(() => field.classList.remove('intro'), 760);
+      setTimeout(() => field.classList.remove('boot-on'), 520);
     }
   }
 
   /* ================= list ================= */
   const listV = $('#list'), ls = $('#ls'), pvBox = $('#pvBox'), pvCap = $('#pvCap');
   $('#workN').textContent = `${P.length} projects · ${CH.length} channels · 2021\u2060–\u20602026`;   // the years never split across lines
-  ls.innerHTML = P.map((p, k) => `<li><a class="row" href="#/work/${p.s}" data-k="${k}">` +
-    `<span class="r-n mono">${p.n}</span><span class="r-t title">${esc(p.t)}</span><span class="r-d mono">${p.d}</span><span class="r-y mono">${p.y}</span><span class="r-c mono">${p.shots.length}&thinsp;img</span></a></li>`).join('');
+  // the index is a shelf of tapes, spine out: a paper label in the channel's colour, the running time at the end
+  const runtime = p => { const t = p.shots.reduce((a, [n]) => a + (V[n] ? V[n][1] : IMG_T), 0); return `${Math.floor(t / 60)}:${pad(t % 60)}`; };
+  ls.innerHTML = P.map((p, k) => `<li><a class="row spine" href="#/work/${p.s}" data-k="${k}" data-ch="${CH[p.c].id}" aria-label="${esc(p.t)}, ${esc(p.d)}, ${p.y}, ${p.shots.length} ${V[p.shots[0][0]] ? 'pieces' : 'images'}">` +
+    `<span class="sp-grip" aria-hidden="true"></span><span class="sp-lab"><span class="r-n mono">${p.n}</span><span class="r-t title">${esc(p.t)}</span>` +
+    `<span class="r-d mono">${p.d}</span><span class="r-y mono">${p.y}</span></span>` +
+    `<span class="sp-end mono" aria-hidden="true"><span class="sp-sp">SP</span><span class="r-c">${runtime(p)}</span></span></a></li>`).join('');
   const rows = $$('.row', ls), chs = $('#chs');
   let sel = 0, ch = 0;
   chs.innerHTML = CH.map((c, i) => `<button type="button" role="tab" class="ch" id="ch${i}" data-c="${i}" aria-controls="ls">` +
@@ -908,6 +981,7 @@ document.body.classList.add('on-field', 'tv');
     rows.forEach(r => r.parentElement.hidden = P[+r.dataset.k].c !== c);
     if (pick) { sel = P.findIndex(p => p.c === c); preview(sel, true); }
     if (zap && !reduce()) { listV.classList.remove('zap'); void listV.offsetWidth; listV.classList.add('zap'); }
+    if (zap) fn(`CH ${pad(c + 1)} ${CH[c].t}`);
   }
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => setCh(i));
@@ -931,9 +1005,9 @@ document.body.classList.add('on-field', 'tv');
     if (k === pvK && !force) return; pvK = k;
     if (!pvBox.clientWidth) return;
     // only pieces without a background are shown here; a project with none gets the deck's prompt instead
-    const p = P[k], shot = p.shots.find(sh => M[sh[0]][3]), tok = ++pvTok;
+    const p = P[k], shot = p.shots.find(sh => M[sh[0]][3]) || p.shots.find(sh => SHEETS.has(sh[0])), tok = ++pvTok;
     if (!shot) {
-      $$('.art', pvBox).forEach(o => { o.classList.add('old'); setTimeout(() => o.remove(), 260); });
+      $$('.art', pvBox).forEach(o => { o.classList.add('old'); setTimeout(() => o.remove(), 180); });
       pvBox.dataset.none = '▶ Play to view';
       pvCap.innerHTML = `<b>${esc(p.t)}</b><span>${esc(p.shots[0][1])} · ${p.shots.length} img</span>`;
       return;
@@ -947,7 +1021,8 @@ document.body.classList.add('on-field', 'tv');
     const done = () => {
       if (tok !== pvTok) { a.remove(); return; }
       a.style.visibility = ''; requestAnimationFrame(() => a.classList.remove('old'));
-      $$('.art', pvBox).forEach(o => { if (o !== a) { o.classList.add('old'); setTimeout(() => o.remove(), 260); } });
+      $$('.art', pvBox).forEach(o => { if (o !== a) { o.classList.add('old'); setTimeout(() => o.remove(), 180); } });
+      if (!reduce()) { pvBox.classList.remove('trk'); void pvBox.offsetWidth; pvBox.classList.add('trk'); }   // the preview tracks in, like the deck
       pvCap.innerHTML = `<b>${esc(p.t)}</b><span>${esc(shot[1])} · ${p.shots.length} img</span>`;
     };
     (img.decode ? img.decode() : Promise.resolve()).then(done, done);
@@ -1049,7 +1124,7 @@ document.body.classList.add('on-field', 'tv');
     history.replaceState(history.state, '', `#/work/${p.s}/${j + 1}`);
 
     const stage = $('.stage', view.case), zoom = $('.zoom', stage), hi = makeLayer(n, c, j, false);
-    stage.classList.remove('trk'); void stage.offsetWidth; stage.classList.add('trk');   // a tracking roll each time the picture changes
+    stage.classList.remove('trk', 'back'); void stage.offsetWidth; stage.classList.add('trk'); stage.classList.toggle('back', dir < 0);   // a tracking roll each time the picture changes
     const waitT = setTimeout(() => { if (tok === cs.tok) stage.classList.add('wait'); }, 160);
     const settle = () => { clearTimeout(waitT); if (tok === cs.tok) { stage.classList.remove('wait'); on && on.classList.remove('loading'); } };
     const put = (el, animate) => {
@@ -1057,7 +1132,7 @@ document.body.classList.add('on-field', 'tv');
       el.style.setProperty('--dir', dir);
       if (animate && !reduce()) {
         el.classList.add('enter'); zoom.appendChild(el); void el.offsetWidth; el.classList.remove('enter');
-        olds.forEach(o => { o.style.setProperty('--dir', dir); o.classList.add('leave'); setTimeout(() => o.remove(), 220); });
+        olds.forEach(o => { o.style.setProperty('--dir', dir); o.classList.add('leave'); setTimeout(() => o.remove(), 170); });
       } else { zoom.appendChild(el); olds.forEach(o => o.remove()); }
       $('#live').textContent = `${c}, image ${j + 1} of ${p.shots.length}`; cs.shown = j;
       startVid(el);
@@ -1102,7 +1177,7 @@ document.body.classList.add('on-field', 'tv');
     requestAnimationFrame(() => {
       const t = el.getBoundingClientRect(); if (!t.width) return;
       el.animate([{ transform: `translate(${r.left + r.width / 2 - (t.left + t.width / 2)}px, ${r.top + r.height / 2 - (t.top + t.height / 2)}px) scale(${r.width / t.width})` }, { transform: 'none' }],
-        { duration: 520, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+        { duration: 380, easing: 'cubic-bezier(.22, 1, .36, 1)' });
     });
   }
   view.case.addEventListener('click', e => {
@@ -1302,6 +1377,12 @@ document.body.classList.add('on-field', 'tv');
     remember();
   }, true);
 
+  // the deck's function readout: says what the last move did, then clears; the static masks the swap
+  const vfn = $('#vfn'), crt = $('.crt');
+  function fn(t) {
+    vfn.textContent = t; vfn.classList.remove('on'); void vfn.offsetWidth; vfn.classList.add('on');
+    if (!reduce()) { crt.classList.remove('hit'); void crt.offsetWidth; crt.classList.add('hit'); }
+  }
   function route() {
     if (pk) closePeek(true);
     $$('video', view.case).forEach(v => v.pause()); if (cs) cs.play = false; scan = 0;
@@ -1319,7 +1400,7 @@ document.body.classList.add('on-field', 'tv');
     // info is a solid page over whatever was showing
     ov.hidden = name !== 'info';
     if (name === 'info') {
-      ov.classList.remove('open'); void ov.offsetWidth; ov.classList.add('open'); ov.scrollTop = 0; document.title = 'Info / Contact — LASCU';
+      ov.classList.remove('open'); void ov.offsetWidth; ov.classList.add('open'); ov.scrollTop = 0; document.title = 'Info / Contact — LASCU'; if (shown) fn('MENU · INFO');
       setTimeout(() => $('#ovX').focus({ preventScroll: true, focusVisible: false }), 30);
       navCurrent('info'); mode.hidden = true;
       if (shown) return;            // keep whatever is underneath exactly as it was
@@ -1331,13 +1412,13 @@ document.body.classList.add('on-field', 'tv');
       const leavingField = prev === 'field' && name === 'case' && from && !reduce();
       Object.entries(view).forEach(([n, v]) => {
         if (n === name) { v.hidden = false; v.classList.remove('leave'); }
-        else if (n === 'field' && leavingField) { v.classList.add('leave'); setTimeout(() => { if (shown !== 'field') { v.hidden = true; v.classList.remove('leave'); } }, 340); }
+        else if (n === 'field' && leavingField) { v.classList.add('leave'); setTimeout(() => { if (shown !== 'field') { v.hidden = true; v.classList.remove('leave'); } }, 220); }
         else v.hidden = true;
       });
       document.body.classList.toggle('on-field', name === 'field');
       document.body.classList.add('tv');
       if (name === 'field') { if (innerWidth !== builtW) buildField(); else nameZone(); startField(); Promise.all([fontsReady, gateDone]).then(intro); }
-      else if (!leavingField) stopField(); else setTimeout(stopField, 340);
+      else if (!leavingField) stopField(); else setTimeout(stopField, 220);
       if (name === 'case') {
         const j = m[2] ? +m[2] - 1 : 0;
         if (!cs || cs.k !== k || prev !== 'case') {
@@ -1356,6 +1437,8 @@ document.body.classList.add('on-field', 'tv');
       } else if (name !== 'case') scrollTo(0, 0);
       if (name !== 'case' && ov.hidden) document.title = name === 'list' ? 'Work — LASCU' : 'LASCU — Juan Lascurain';
     }
+    if (prev && prev !== name) fn(name === 'case' ? `▶ PLAY ${P[k].n}` : name === 'list' ? '■ STOP · INDEX' : '◀◀ REW · HOME');
+    else if (name === 'case' && cs0 !== k) fn(`▶ PLAY ${P[k].n}`);
     shown = name;
     if (!ov.hidden) return;
     mode.hidden = !(name === 'field' || name === 'list');
@@ -1566,8 +1649,8 @@ void main() {
       if (!ready || leaving) return; leaving = true;
       others.forEach(e => e.inert = false);
       gateEl.classList.add('off');
-      setTimeout(gateResolve, still ? 0 : 380);       // the name on the field takes over as the screen switches off
-      setTimeout(() => gateEl.remove(), still ? 0 : 760);
+      setTimeout(gateResolve, still ? 0 : 200);       // the name on the field takes over as the screen switches off
+      setTimeout(() => gateEl.remove(), still ? 0 : 460);
     }
     enterBtn.addEventListener('click', enter);
     gateEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); } });
