@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LASCU — Juan Lascurain</title>
-<meta name="claude:search" content="A designer and DJ's portfolio site. A CRT screen (light or dark) that opens on a wall of small monitors showing every piece of work at once: they switch on from the middle out, cut to other pieces on a 120 BPM beat, and two play the motion reels live. Pointing at a monitor holds it and names it; a click opens that piece in its project. The Work index is a programme guide in two channels, Apparel and Identity; each project scrolls piece by piece. A click on the landing enlarges a piece in place, with a link to its project; on the index preview and on a project page a click zooms into the picture. It looks like an old television, with scanlines, grain and colour ghosting.">
+<meta name="claude:search" content="A designer and DJ's portfolio site. A CRT screen (light or dark) that opens on a calm wall of large monitors, each showing one piece whole and naming its project: they switch on from the middle out and one fades to another piece every few seconds. Pointing at a monitor holds it and names it; a click opens that piece in its project. The Work index is a programme guide in two channels, Apparel and Identity; each project scrolls piece by piece. A click on the landing enlarges a piece in place, with a link to its project; on the index preview and on a project page a click zooms into the picture. It looks like an old television, with scanlines, grain and colour ghosting.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, visual identity, motion and art direction.">
 <meta name="color-scheme" content="light dark">
@@ -94,30 +94,31 @@
   .line a:hover, .line a:focus-visible { background-size: 100% 1px; outline: none; }
 
   /* ---------- landing: the monitor wall ----------
-     Every piece at once, on a wall of small screens. They switch on from the middle out, then cut to other pieces
-     on the beat (120 BPM); the reels play live. Pointing at a screen holds it and names it; a click opens it. */
-  .wall { position: absolute; display: grid; gap: 4px; background: #050505; }
+     A few large screens, each showing one piece whole on the same dark glass, named underneath. They switch on from
+     the middle out; then, every few beats, one screen fades to another piece, never two of a project at once. Pointing at a
+     screen holds it and names the piece; a click opens it. */
+  .wall { position: absolute; display: grid; }
   .tv.on-field .glass { background: radial-gradient(120% 95% at 50% 45%, #121513, #070808 55%, #020202) fixed; }   /* the wall is always on a dark set */
   html:has(body.on-field) { background: #070808 !important; }
-  .mon { position: relative; display: block; overflow: hidden; border-radius: 3px; background: #000; transition: opacity .25s var(--ease); }
-  .mon.cut { background: #1d1f1c; }
-  .mon img, .mon video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .mon.cut img { object-fit: contain; padding: 9%; box-sizing: border-box; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .55)); }
-  .mon::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; box-shadow: inset 0 0 22px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .04); border-radius: inherit; }
+  .mon { position: relative; display: block; overflow: hidden; border-radius: 6px; background: radial-gradient(90% 80% at 50% 42%, #22241f, #141513 70%); transition: opacity .35s var(--ease); }
+  .mon img { position: absolute; left: 7%; right: 7%; top: 8%; bottom: 17%; width: 86%; height: 75%; object-fit: contain; display: block;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .55)); transition: transform .5s var(--ease); }
+  .mon.cut img { filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .6)); }
+  .mon.hot img { transform: scale(1.035); }
+  .mon-l { position: absolute; left: 12px; right: 12px; bottom: 9px; z-index: 3; display: flex; align-items: center; gap: 7px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    font: 400 17px/1 'VT323', var(--mono); letter-spacing: .07em; text-transform: uppercase; color: #f2f4ee; opacity: .62; transition: opacity .3s var(--ease); }
+  .mon.hot .mon-l { opacity: 1; }
+  .mon::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; box-shadow: inset 0 0 30px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .05); border-radius: inherit; }
   .mon::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: var(--noise) 0 0 / 90px; mix-blend-mode: screen; }
-  .mon.cutting::after { animation: monCut .2s steps(3, end); }
-  .mon.cutting > :is(img, video) { animation: monSlip .2s steps(3, end); }
-  @keyframes monCut { 0% { opacity: .95; background-position: 0 0; } 50% { opacity: .55; background-position: 33px 57px; } 100% { opacity: 0; background-position: 71px 12px; } }
-  @keyframes monSlip { 0% { translate: -7px 0; filter: brightness(1.7) contrast(1.3); } 50% { translate: 4px 0; } 100% { translate: 0 0; } }
+  .mon.cutting::after { animation: monCut .5s var(--ease); }
+  .mon.cutting > img { animation: monIn .6s var(--ease); }
+  .mon.cutting .mon-l { animation: monIn .6s var(--ease); }
+  @keyframes monCut { 0% { opacity: .5; } 100% { opacity: 0; } }
+  @keyframes monIn { 0% { opacity: 0; } 100% { opacity: 1; } }
   .wall.on .mon { animation: monOn .34s cubic-bezier(.2, .9, .25, 1) both; animation-delay: var(--d, 0s); }
   @keyframes monOn { 0% { opacity: 0; transform: scale(1, .02); filter: brightness(4); } 35% { opacity: 1; } 100% { transform: none; filter: none; } }
-  .wall.hover .mon:not(.hot) { opacity: .38; }
-  .mon.hot { z-index: 3; outline: 1.5px solid #f2f4ee; outline-offset: -1.5px; }
-  .mon.tall video { object-fit: contain; }
-  .mon.vid::before { box-shadow: inset 0 0 22px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .04); }
-  .mon .rec { position: absolute; left: 7px; top: 6px; z-index: 3; font: 400 15px/1 'VT323', var(--mono); letter-spacing: .06em; color: #f2f4ee; text-shadow: 0 0 4px #000; }
-  .mon .rec::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #ff3b30; margin-right: 5px; vertical-align: 1px; animation: blink 1s steps(1, end) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
+  .wall.hover .mon:not(.hot) { opacity: .5; }
+  .mon.hot { z-index: 3; outline: 1.5px solid rgba(242, 244, 238, .8); outline-offset: -1.5px; }
   .on-field .hd, .on-field .name, .air-cap { color: #f2f4ee; }
   .on-field .crt::before { opacity: .45; }   /* lighter lines over the screens: the work stays sharp */
   .on-field .name { max-width: calc(100vw - 2 * var(--m) - 360px); left: var(--m); top: auto; bottom: calc(24px + env(safe-area-inset-bottom)); transform: none; text-align: left; }
@@ -569,20 +570,26 @@ document.body.classList.add('on-field', 'tv');
   // ---- the monitor wall: every piece at first glance. Pieces are dealt project by project so neighbours differ;
   // the two reels play live in their own screens; on each beat a couple of screens cut to a piece not yet on the wall.
   const BEAT = 500;   // ms: 120 BPM
+  const CUT_EVERY = 5;   // beats between changes: one screen at a time, calmly
   const POOL = (() => {
     const QUIET = new Set(['sp-signal', 'sp-scale', 'reborn-tags', 'd420-mark']);   // boards that say little at this size
-    const lists = P.map((p, k) => p.shots.map((sh, j) => ({ n: sh[0], k, j })).filter(x => !V[x.n] && !QUIET.has(x.n)));
-    const out = []; for (let r = 0; lists.some(l => l.length); r++) lists.forEach(l => { if (l.length) out.push(l.shift()); });
+    // the first screens show the strongest piece of each project, identity and apparel alternating
+    const LEAD = ['d420-cards', 'summit-nitm', 'ry-sobre', 'soviet-shhhh', 'sp-crown', 'july-smile', 'ry-hoodie', 'safeplace-tee',
+      'sp-portrait', 'digital-jesus', 'd420-smoke', 'reborn-tee', 'ry-mesa', 'ecco-back'];
+    const at = n => { const k = P.findIndex(p => p.shots.some(sh => sh[0] === n)); return k < 0 ? null : { n, k, j: P[k].shots.findIndex(sh => sh[0] === n) }; };
+    const lead = LEAD.map(at).filter(Boolean), used = new Set(LEAD);
+    const lists = P.map((p, k) => p.shots.map((sh, j) => ({ n: sh[0], k, j })).filter(x => !V[x.n] && !QUIET.has(x.n) && !used.has(x.n)));
+    const out = [...lead]; for (let r = 0; lists.some(l => l.length); r++) lists.forEach(l => { if (l.length) out.push(l.shift()); });
     return out;
   })();
-  const REELS = Object.keys(V).map(n => { const k = P.findIndex(p => p.shots.some(sh => sh[0] === n)); return k < 0 ? null : { n, k, j: P[k].shots.findIndex(sh => sh[0] === n), v: 1 }; }).filter(Boolean);
   const NPIECES = P.reduce((a, p) => a + p.shots.length, 0);
   const wall = { mons: [], on: new Set(), next: 0, beat: 0, t: 0, hot: null, cols: 0, rows: 0, last: [] };
+  // every screen shows its piece whole, on the same dark glass, with the project named quietly underneath
   const monHTML = (x, w) => {
     const p = P[x.k], cap = `${p.t} — ${p.shots[x.j][1]}`;
-    const media = x.v ? `<video muted loop playsinline preload="none" poster="${url(x.n, M[x.n][2][0])}" data-src="${V[x.n][0]}"></video><span class="rec" aria-hidden="true">Reel</span>`
-      : `<img src="${url(x.n, M[x.n][2][0])}" srcset="${srcset(x.n)}" sizes="${Math.ceil(w)}px" alt="" decoding="async">`;
-    return `<a class="mon${M[x.n][3] ? ' cut' : ''}${x.v ? ' vid' : ''}${x.v && M[x.n][1] > M[x.n][0] ? ' tall' : ''}" href="#/work/${p.s}/${x.j + 1}" tabindex="-1" aria-label="${esc(cap)}" data-k="${x.k}" data-j="${x.j}">${media}</a>`;
+    const media = `<img src="${url(x.n, M[x.n][2][0])}" srcset="${srcset(x.n)}" sizes="${Math.ceil(w)}px" alt="" decoding="async">`;
+    return `<a class="mon${M[x.n][3] ? ' cut' : ''}" href="#/work/${p.s}/${x.j + 1}" tabindex="-1" aria-label="${esc(cap)}" data-k="${x.k}" data-j="${x.j}">${media}` +
+      `<span class="mon-l" aria-hidden="true">${esc(p.t)}</span></a>`;
   };
   function wallArea() {
     const W = innerWidth, H = innerHeight, mob = W < 700, hd = W < 900 ? 52 : 56;
@@ -594,47 +601,49 @@ document.body.classList.add('on-field', 'tv');
     return { l: side, t, w: W - 2 * side, h: Math.max(160, H - t - b), mob };
   }
   function buildWall(first) {
-    const A = wallArea(), gap = 4;
-    const cols = A.mob ? 3 : Math.max(4, Math.round(A.w / 182));
+    const A = wallArea(), gap = A.mob ? 6 : 10;
+    const cols = A.mob ? 2 : innerWidth < 1100 ? 3 : 4;
     const cw = (A.w - gap * (cols - 1)) / cols;
-    const rows = Math.max(2, Math.round((A.h + gap) / (cw * .76 + gap)));
+    const rows = Math.min(3, Math.max(2, Math.round((A.h + gap) / (cw * .82 + gap))));
     const ch = (A.h - gap * (rows - 1)) / rows;
-    Object.assign(wallEl.style, { left: A.l + 'px', top: A.t + 'px', width: A.w + 'px', height: A.h + 'px',
+    Object.assign(wallEl.style, { left: A.l + 'px', top: A.t + 'px', width: A.w + 'px', height: A.h + 'px', gap: gap + 'px',
       gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)` });
     if (!first && cols === wall.cols && rows === wall.rows) return;
     wall.cols = cols; wall.rows = rows;
     const n = cols * rows;
-    // the reels sit off-centre, one high on the left, one low on the right
-    const reelAt = new Map();
-    if (REELS[0]) reelAt.set(Math.min(n - 1, cols + Math.max(0, Math.floor(cols / 4) - 1)), REELS[0]);
-    if (REELS[1] && !A.mob) reelAt.set(Math.min(n - 1, (rows - 1) * cols - Math.max(2, Math.floor(cols / 4) + 1)), REELS[1]);
     wall.on.clear(); wall.next = 0;
     const items = [];
-    for (let i = 0; i < n; i++) items.push(reelAt.get(i) || takeNext());
+    for (let i = 0; i < n; i++) items.push(takeNext());
     wallEl.innerHTML = items.map(x => monHTML(x, cw)).join('');
     wall.mons = [...wallEl.children];
     // switch on from the middle out
     const cx = (cols - 1) / 2, cy = (rows - 1) / 2, far = Math.hypot(cx, cy) || 1;
     wall.mons.forEach((m, i) => m.style.setProperty('--d', (Math.hypot(i % cols - cx, Math.floor(i / cols) - cy) / far * .5).toFixed(3) + 's'));
-    playReels();
   }
+  // the next piece in line that is not on the wall, preferring a project the wall is not showing yet
   function takeNext() {
-    for (let g = 0; g < POOL.length; g++) {
-      const x = POOL[wall.next]; wall.next = (wall.next + 1) % POOL.length;
-      if (!wall.on.has(x.n)) { wall.on.add(x.n); return x; }
+    const onK = new Set([...wall.on].map(n => P.findIndex(p => p.shots.some(sh => sh[0] === n))));
+    for (const strict of [true, false]) for (let g = 0; g < POOL.length; g++) {
+      const i = (wall.next + g) % POOL.length, x = POOL[i];
+      if (wall.on.has(x.n) || strict && onK.has(x.k)) continue;
+      if (g === 0 || !strict) wall.next = (i + 1) % POOL.length;
+      else { POOL.splice(i, 1); POOL.splice(wall.next, 0, x); wall.next = (wall.next + 1) % POOL.length; }   // keep the line's order for the rest
+      wall.on.add(x.n); return x;
     }
     return POOL[0];
   }
-  function playReels() { $$('video', wallEl).forEach(v => { if (field.hidden || reduce()) return v.pause(); if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }); }
   function cutMon(m) {
-    if (!m || m === wall.hot || m.classList.contains('vid')) return;
-    const old = m.querySelector('img'), x = takeNext(), p = P[x.k];
-    wall.on.delete(P[+m.dataset.k].shots[+m.dataset.j][0]);
+    if (!m || m === wall.hot) return;
+    const old = m.querySelector('img'), out = P[+m.dataset.k].shots[+m.dataset.j][0];
+    wall.on.add(out);   // still showing until the swap; not chosen again meanwhile
+    const x = takeNext(), p = P[x.k];
+    wall.on.delete(out);
     const im = new Image(); im.decoding = 'async'; im.alt = ''; im.sizes = old.sizes; im.srcset = srcset(x.n); im.src = url(x.n, M[x.n][2][0]);
     const swap = () => {
-      if (m === wall.hot) { wall.on.delete(x.n); return; }   // pointed at meanwhile: keep what it shows
+      if (m === wall.hot) { wall.on.delete(x.n); wall.on.add(out); return; }   // pointed at meanwhile: keep what it shows
       m.replaceChild(im, m.querySelector('img'));
       m.classList.toggle('cut', !!M[x.n][3]);
+      m.querySelector('.mon-l').textContent = p.t;
       m.href = `#/work/${p.s}/${x.j + 1}`; m.dataset.k = x.k; m.dataset.j = x.j; m.setAttribute('aria-label', `${p.t} — ${p.shots[x.j][1]}`);
       m.classList.remove('cutting'); void m.offsetWidth; m.classList.add('cutting');
     };
@@ -645,20 +654,14 @@ document.body.classList.add('on-field', 'tv');
     if (reduce() || field.hidden) return;
     wall.t = setTimeout(tick, BEAT);
     if (document.hidden) return;
-    wall.beat++;
-    const ms = wall.mons.filter(m => !m.classList.contains('vid') && m !== wall.hot && !wall.last.includes(m));
-    if (wall.beat % 16 === 0) {
-      // every four bars a row sweeps across, screen by screen
-      const r = (wall.beat / 16) % wall.rows;
-      wall.mons.slice(r * wall.cols, (r + 1) * wall.cols).forEach((m, i) => setTimeout(() => cutMon(m), i * 45));
-      wall.last = [];
-      return;
-    }
-    const pick = []; for (let i = 0; i < 2 && ms.length; i++) pick.push(ms.splice(Math.random() * ms.length | 0, 1)[0]);
-    pick.forEach(cutMon); wall.last = pick;
+    if (++wall.beat % CUT_EVERY) return;
+    // one screen changes, never the one that just did, nor one pointed at
+    const ms = wall.mons.filter(m => m !== wall.hot && !wall.last.includes(m));
+    const m = ms[Math.random() * ms.length | 0]; if (!m) return;
+    cutMon(m); wall.last = [m];
   }
-  function wallStart() { wallEl.classList.toggle('on', !ranIntro && !reduce()); playReels(); clearTimeout(wall.t); if (!reduce()) wall.t = setTimeout(tick, ranIntro ? BEAT : 1400); }
-  function wallStop() { clearTimeout(wall.t); $$('video', wallEl).forEach(v => v.pause()); }
+  function wallStart() { wallEl.classList.toggle('on', !ranIntro && !reduce()); clearTimeout(wall.t); if (!reduce()) wall.t = setTimeout(tick, ranIntro ? BEAT : 1800); }
+  function wallStop() { clearTimeout(wall.t); }
   // the caption names what is pointed at; otherwise it is the way into the index
   function capAll() {
     $('#acGo').href = '#/work'; $('#acGo').removeAttribute('aria-label');
@@ -1041,7 +1044,7 @@ document.body.classList.add('on-field', 'tv');
   addEventListener('resize', () => {
     clearTimeout(rz);
     rz = setTimeout(() => {
-      if (!field.hidden) { buildWall(); playReels(); }
+      if (!field.hidden) buildWall();
       unzoom(); fitAll(document);
       if (cs) { cs.lock = null; cs.reel.scrollTop = cs.j * cs.reel.clientHeight; }   // the same piece stays up
       if (!listV.hidden) preview(sel, true);
