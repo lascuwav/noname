@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LASCU — Juan Lascurain</title>
-<meta name="claude:search" content="A designer and DJ's portfolio site. A CRT screen (light or dark) that opens on a calm wall of large monitors, each showing one piece whole and naming its project: they switch on from the middle out and one fades to another piece every few seconds. Pointing at a monitor holds it and names it; a click opens that piece in its project. The Work index is a programme guide in two channels, Apparel and Identity; each project scrolls piece by piece. A click on the landing enlarges a piece in place, with a link to its project; on the index preview and on a project page a click zooms into the picture. It looks like an old television, with scanlines, grain and colour ghosting.">
+<meta name="claude:search" content="A designer and DJ's portfolio site. A CRT screen (light or dark) that opens on a calm wall of large monitors showing the branding work, each showing one picture whole and naming its project: they switch on from the middle out and one fades to another piece every few seconds. Pointing at a monitor holds it and names it; a click opens that piece in its project. The Work index is a programme guide in two channels, Apparel and Identity; each project scrolls piece by piece. A click on the landing enlarges a piece in place, with a link to its project; on the index preview and on a project page a click zooms into the picture. It looks like an old television, with scanlines, grain and colour ghosting.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, visual identity, motion and art direction.">
 <meta name="color-scheme" content="light dark">
@@ -94,13 +94,13 @@
   .line a:hover, .line a:focus-visible { background-size: 100% 1px; outline: none; }
 
   /* ---------- landing: the monitor wall ----------
-     A few large screens, each showing one piece whole on the same dark glass, named underneath. They switch on from
-     the middle out; then, every few beats, one screen fades to another piece, never two of a project at once. Pointing at a
+     A few large screens of the branding work, each showing one picture whole on the same dark glass, named underneath. They switch on from
+     the middle out; then, every few beats, one screen fades to another picture of its project. Pointing at a
      screen holds it and names the piece; a click opens it. */
   .wall { position: absolute; display: grid; }
   .tv.on-field .glass { background: radial-gradient(120% 95% at 50% 45%, #121513, #070808 55%, #020202) fixed; }   /* the wall is always on a dark set */
   html:has(body.on-field) { background: #070808 !important; }
-  .mon { position: relative; display: block; overflow: hidden; border-radius: 6px; background: radial-gradient(90% 80% at 50% 42%, #22241f, #141513 70%); transition: opacity .35s var(--ease); }
+  .mon { position: relative; display: block; overflow: hidden; border-radius: 6px; background: radial-gradient(90% 80% at 50% 42%, #2c2e2a, #1d1f1c 70%); transition: opacity .35s var(--ease); }
   .mon img { position: absolute; left: 7%; right: 7%; top: 8%; bottom: 17%; width: 86%; height: 75%; object-fit: contain; display: block;
     filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .55)); transition: transform .5s var(--ease); }
   .mon.cut img { filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .6)); }
@@ -120,7 +120,7 @@
   .wall.hover .mon:not(.hot) { opacity: .5; }
   .mon.hot { z-index: 3; outline: 1.5px solid rgba(242, 244, 238, .8); outline-offset: -1.5px; }
   .on-field .hd, .on-field .name, .air-cap { color: #f2f4ee; }
-  .on-field .crt::before { opacity: .45; }   /* lighter lines over the screens: the work stays sharp */
+  .on-field .crt::before { opacity: .7; }   /* lighter lines over the screens: the work stays sharp */
   .on-field .name { max-width: calc(100vw - 2 * var(--m) - 360px); left: var(--m); top: auto; bottom: calc(24px + env(safe-area-inset-bottom)); transform: none; text-align: left; }
   .on-field .mark { font-size: clamp(56px, 8.6vw, 136px); }
   .on-field .line { justify-content: flex-start; margin-top: 14px; }
@@ -254,11 +254,11 @@
      rounded tube corners; the name and the titles are sliced into scan rows with colour ghosting. An opened piece is
      locked sharp above the lines. The work keeps its own colour. */
   body.tv { --paper: #e8eae4; --ink: #0d0e0d; --mute: #5f645e; --line: #c4c8c1; --hi: #dadcd5; color-scheme: light; --bar: #0d0e0d; --bar-ink: #e8eae4;
-    --scr: #f6f7f2, #e6e8e2 55%, #c9ccc4; --vig: rgba(20, 24, 20, .32); --scan: rgba(0, 0, 0, .085); --band: rgba(255, 255, 255, .22);
-    --grain: .07; --trk: rgba(236, 238, 232, .82); --inv-mute: #b5bab3; --glow: 0 0 0 transparent; }
+    --scr: #f6f7f2, #e6e8e2 55%, #c9ccc4; --vig: rgba(20, 24, 20, .32); --scan: rgba(0, 0, 0, .05); --band: rgba(255, 255, 255, .12);
+    --grain: .035; --trk: rgba(236, 238, 232, .82); --inv-mute: #b5bab3; --glow: 0 0 0 transparent; }
   [data-theme="dark"] body.tv { --paper: #070808; --ink: #eef0ea; --mute: #8b908a; --line: #2b2e2c; --hi: #141615; color-scheme: dark; --bar: #1f2422; --bar-ink: #f4f6f0;
-    --scr: #141816, #080909 55%, #020202; --vig: rgba(0, 0, 0, .7); --scan: rgba(0, 0, 0, .3); --band: rgba(220, 255, 235, .05);
-    --grain: .06; --trk: rgba(26, 29, 27, .88); --inv-mute: #9aa099; --glow: 0 0 .22em rgba(225, 255, 235, .35); }
+    --scr: #141816, #080909 55%, #020202; --vig: rgba(0, 0, 0, .7); --scan: rgba(0, 0, 0, .17); --band: rgba(220, 255, 235, .03);
+    --grain: .03; --trk: rgba(26, 29, 27, .88); --inv-mute: #9aa099; --glow: 0 0 .22em rgba(225, 255, 235, .35); }
   body.tv { --glass-bg: radial-gradient(120% 95% at 50% 45%, var(--scr)) fixed; }
   html:has(body.tv) { background: #e8eae4; }
   html[data-theme="dark"]:has(body.tv) { background: #070808; }
@@ -571,19 +571,16 @@ document.body.classList.add('on-field', 'tv');
   // the two reels play live in their own screens; on each beat a couple of screens cut to a piece not yet on the wall.
   const BEAT = 500;   // ms: 120 BPM
   const CUT_EVERY = 5;   // beats between changes: one screen at a time, calmly
-  const POOL = (() => {
-    const QUIET = new Set(['sp-signal', 'sp-scale', 'reborn-tags', 'd420-mark']);   // boards that say little at this size
-    // the first screens show the strongest piece of each project, identity and apparel alternating
-    const LEAD = ['d420-cards', 'summit-nitm', 'ry-sobre', 'soviet-shhhh', 'sp-crown', 'july-smile', 'ry-hoodie', 'safeplace-tee',
-      'sp-portrait', 'digital-jesus', 'd420-smoke', 'reborn-tee', 'ry-mesa', 'ecco-back'];
-    const at = n => { const k = P.findIndex(p => p.shots.some(sh => sh[0] === n)); return k < 0 ? null : { n, k, j: P[k].shots.findIndex(sh => sh[0] === n) }; };
-    const lead = LEAD.map(at).filter(Boolean), used = new Set(LEAD);
-    const lists = P.map((p, k) => p.shots.map((sh, j) => ({ n: sh[0], k, j })).filter(x => !V[x.n] && !QUIET.has(x.n) && !used.has(x.n)));
-    const out = [...lead]; for (let r = 0; lists.some(l => l.length); r++) lists.forEach(l => { if (l.length) out.push(l.shift()); });
-    return out;
-  })();
+  // The wall shows the branding work: the applications and photographs, not the system boards. Each screen keeps to
+  // one project and moves through its pictures; projects are dealt so that no two neighbouring screens share one.
+  const WALL_SETS = [
+    ['d420-cards', 'd420-passes', 'd420-cover', 'd420-stickers', 'd420-tray', 'd420-smoke', 'd420-system', 'd420-ledger'],
+    ['sp-crown', 'sp-portrait', 'sp-raptor', 'sp-depot', 'sp-cap', 'sp-trail', 'sp-posters', 'sp-seal'],
+    ['ry-sobre', 'ry-hoodie', 'ry-mesa', 'ry-tarro', 'ry-flatlay', 'ry-espalda', 'ry-hoja', 'ry-marcas']
+  ].map(set => set.map(n => { const k = P.findIndex(p => p.shots.some(sh => sh[0] === n)); return k < 0 ? null : { n, k, j: P[k].shots.findIndex(sh => sh[0] === n) }; }).filter(Boolean))
+   .filter(set => set.length);
   const NPIECES = P.reduce((a, p) => a + p.shots.length, 0);
-  const wall = { mons: [], on: new Set(), next: 0, beat: 0, t: 0, hot: null, cols: 0, rows: 0, last: [] };
+  const wall = { mons: [], on: new Set(), next: WALL_SETS.map(() => 0), beat: 0, t: 0, hot: null, cols: 0, rows: 0, last: [] };
   // every screen shows its piece whole, on the same dark glass, with the project named quietly underneath
   const monHTML = (x, w) => {
     const p = P[x.k], cap = `${p.t} — ${p.shots[x.j][1]}`;
@@ -611,32 +608,31 @@ document.body.classList.add('on-field', 'tv');
     if (!first && cols === wall.cols && rows === wall.rows) return;
     wall.cols = cols; wall.rows = rows;
     const n = cols * rows;
-    wall.on.clear(); wall.next = 0;
+    wall.on.clear(); wall.next = WALL_SETS.map(() => 0);
     const items = [];
-    for (let i = 0; i < n; i++) items.push(takeNext());
+    const S = WALL_SETS.length;
+    for (let i = 0; i < n; i++) { const r = Math.floor(i / cols), c = i % cols; items.push(takeNext((r * cols + c + (cols % S === 0 ? r : 0)) % S)); }
     wallEl.innerHTML = items.map(x => monHTML(x, cw)).join('');
     wall.mons = [...wallEl.children];
     // switch on from the middle out
     const cx = (cols - 1) / 2, cy = (rows - 1) / 2, far = Math.hypot(cx, cy) || 1;
     wall.mons.forEach((m, i) => m.style.setProperty('--d', (Math.hypot(i % cols - cx, Math.floor(i / cols) - cy) / far * .5).toFixed(3) + 's'));
   }
-  // the next piece in line that is not on the wall, preferring a project the wall is not showing yet
-  function takeNext() {
-    const onK = new Set([...wall.on].map(n => P.findIndex(p => p.shots.some(sh => sh[0] === n))));
-    for (const strict of [true, false]) for (let g = 0; g < POOL.length; g++) {
-      const i = (wall.next + g) % POOL.length, x = POOL[i];
-      if (wall.on.has(x.n) || strict && onK.has(x.k)) continue;
-      if (g === 0 || !strict) wall.next = (i + 1) % POOL.length;
-      else { POOL.splice(i, 1); POOL.splice(wall.next, 0, x); wall.next = (wall.next + 1) % POOL.length; }   // keep the line's order for the rest
-      wall.on.add(x.n); return x;
+  // the next picture of a set that is not already on the wall
+  function takeNext(si) {
+    const set = WALL_SETS[si];
+    for (let g = 0; g < set.length; g++) {
+      const x = set[wall.next[si]]; wall.next[si] = (wall.next[si] + 1) % set.length;
+      if (!wall.on.has(x.n)) { wall.on.add(x.n); return x; }
     }
-    return POOL[0];
+    return set[0];
   }
   function cutMon(m) {
     if (!m || m === wall.hot) return;
     const old = m.querySelector('img'), out = P[+m.dataset.k].shots[+m.dataset.j][0];
     wall.on.add(out);   // still showing until the swap; not chosen again meanwhile
-    const x = takeNext(), p = P[x.k];
+    const si = WALL_SETS.findIndex(set => set.some(y => y.k === +m.dataset.k));
+    const x = takeNext(Math.max(0, si)), p = P[x.k];
     wall.on.delete(out);
     const im = new Image(); im.decoding = 'async'; im.alt = ''; im.sizes = old.sizes; im.srcset = srcset(x.n); im.src = url(x.n, M[x.n][2][0]);
     const swap = () => {
