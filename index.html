@@ -350,6 +350,23 @@
   .tv .stage.trk::after { animation: trk .5s cubic-bezier(.4, 0, .6, 1); }
   @keyframes trk { from { opacity: 1; transform: translateY(-100%); } to { opacity: 1; transform: translateY(720%); } }
 
+  /* info: the same screen as a deck's menu page; section labels are lit bars, the readouts are VT323 */
+  body:has(#info:not([hidden])) .osd { display: none; }
+  .tv .in-h { text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75);
+    -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
+  .tv .ov.open .in-h { animation: tubeT .46s cubic-bezier(.2, .9, .25, 1) both; transform-origin: 0 50%; }
+  .tv #info .mono { font: 400 19px/1.15 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .35), 1px 0 rgba(0, 190, 230, .35); }
+  .tv #info .in-k { display: block; width: fit-content; margin-bottom: 14px; padding: 4px 8px 2px; background: var(--ink); color: var(--paper); text-shadow: none; font-size: 21px; }
+  .tv .in-g > * { border-top-width: 2px; }
+  .tv .in-mail, .tv .in-p { text-shadow: -.02em 0 rgba(255, 20, 60, .35), .02em 0 rgba(0, 190, 235, .35); }
+  .tv .ov-x, .tv .in-tel { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .4), 1px 0 rgba(0, 190, 230, .4); }
+  .tv .ov-x { padding: 9px 12px 7px; border: 1.5px solid var(--ink); }
+  .tv .ov-x:hover { background: var(--ink); color: var(--paper); text-shadow: none; }
+  .tv #info .copy:hover, .tv #info .copy.done { color: var(--ink); }
+  .tv .ov.open::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 16vh; z-index: 2; pointer-events: none; opacity: 0;
+    background: linear-gradient(transparent, rgba(236, 238, 232, .82) 35%, rgba(236, 238, 232, .82) 65%, transparent), var(--noise) 0 0 / 160px;
+    animation: trk .55s cubic-bezier(.4, 0, .6, 1); }
+
   /* ---------- below desktop ---------- */
   @media (max-width: 1023px) {
     .lv { display: block; }
