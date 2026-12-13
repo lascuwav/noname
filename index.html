@@ -179,10 +179,13 @@
   .zoom { position: absolute; inset: 0; cursor: zoom-in; }
   .zoom:focus-visible { outline-offset: -2px; }
   /* in-place zoom: the same picture, magnified inside the stage; the pointer (or a finger) moves around it */
-  .layer img { transition: transform .34s var(--ease); }
-  .stage.zoomed { overflow: hidden; touch-action: none; }
+  /* the picture is laid out at its magnified size (not a scaled bitmap), so the browser draws it from a full-size source and it stays crisp */
+  .layer img { position: absolute; left: 0; top: 0; transition: width .34s var(--ease), height .34s var(--ease), left .34s var(--ease), top .34s var(--ease); }
+  .stage.zoomed { overflow: hidden; touch-action: none; z-index: 46; }   /* above the scanlines and grain: the zoomed picture is clean */
   .stage.zoomed .zoom { cursor: zoom-out; }
-  .stage.zoomed .layer img { transform: scale(var(--z, 2)); transform-origin: var(--ox, 50%) var(--oy, 50%); }
+  .stage.zoomed .layer img { width: calc(100% * var(--z, 2)); height: calc(100% * var(--z, 2)); max-width: none;
+    left: var(--zx, 0); top: var(--zy, 0); }
+  .stage.zoomed.settled .layer img { transition: left .14s var(--ease), top .14s var(--ease); }
   .stage.zoomed .vcap { opacity: 0; }
   .stage.zoomed.drag .layer img { transition: none; }
   .layer { position: absolute; inset: 0; margin: auto; transition: opacity .26s var(--ease), transform .36s var(--ease); }
@@ -937,37 +940,42 @@ document.body.classList.add('on-field', 'tv');
   const stageEl = () => cs && $('.stage', view.case);
   const isZoomed = () => { const st = stageEl(); return !!(st && st.classList.contains('zoomed')); };
   const curLayer = () => { const l = $$('.layer:not(.leave):not(.miss)', view.case); return l[l.length - 1]; };
-  function aim(st, ox, oy) {
+  // place the magnified picture (x, y: its top-left corner, relative to the unmagnified one); it always covers the stage where it can
+  function place(st, x, y) {
     const l = curLayer(); if (!l || !zm) return;
-    const lw = l.offsetWidth, lh = l.offsetHeight, r = st.getBoundingClientRect();
-    zm.ox = lw * zm.z <= r.width ? lw / 2 : Math.max(0, Math.min(lw, ox));
-    zm.oy = lh * zm.z <= r.height ? lh / 2 : Math.max(0, Math.min(lh, oy));
-    st.style.setProperty('--ox', zm.ox + 'px'); st.style.setProperty('--oy', zm.oy + 'px');
+    const W = l.offsetWidth * zm.z, H = l.offsetHeight * zm.z, SW = st.clientWidth, SH = st.clientHeight, Lx = l.offsetLeft, Ly = l.offsetTop;
+    zm.x = W <= SW ? (SW - W) / 2 - Lx : Math.min(-Lx, Math.max(SW - W - Lx, x));
+    zm.y = H <= SH ? (SH - H) / 2 - Ly : Math.min(-Ly, Math.max(SH - H - Ly, y));
+    st.style.setProperty('--zx', zm.x + 'px'); st.style.setProperty('--zy', zm.y + 'px');
   }
-  // the mouse steers by where it is on the stage: the left edge shows the left of the piece, and so on
-  function aimAt(st, x, y) {
+  // the mouse steers by where it is on the stage: at the left edge the left edge of the piece shows, and so on
+  function aimAt(st, cx, cy) {
     const l = curLayer(), r = st.getBoundingClientRect(); if (!l) return;
-    aim(st, Math.max(0, Math.min(1, (x - r.left) / r.width)) * l.offsetWidth, Math.max(0, Math.min(1, (y - r.top) / r.height)) * l.offsetHeight);
+    const fx = Math.max(0, Math.min(1, (cx - r.left) / r.width)), fy = Math.max(0, Math.min(1, (cy - r.top) / r.height));
+    place(st, fx * (r.width - l.offsetWidth * zm.z) - l.offsetLeft, fy * (r.height - l.offsetHeight * zm.z) - l.offsetTop);
   }
   function toggleZoom(e) {
     const st = stageEl(), l = curLayer(), b = st && $('.zoom', st); if (!st || !l) return;
     if (isZoomed()) return unzoom();
-    const lw = l.offsetWidth, z = Math.min(3, Math.max(2, M[l.dataset.n][0] / lw));
+    const n = l.dataset.n, lw = l.offsetWidth, z = Math.min(3, Math.max(2, M[n][0] / lw)), need = lw * z * (devicePixelRatio || 1);
     zm = { z }; st.style.setProperty('--z', z.toFixed(3));
-    $$('.layer img', st).forEach(im => { if (im.srcset) im.sizes = Math.round(lw * z) + 'px'; });   // the sharper source for the magnified size
+    // the sharpest source for the magnified size: past the largest web size, the full-resolution master
+    const set = srcset(n) + (M[n][2].at(-1) < M[n][0] && need > M[n][2].at(-1) ? `, img/m/${n}.webp ${M[n][0]}w` : '');
+    $$('.layer img', st).forEach(im => { im.sizes = Math.round(lw * z) + 'px'; if (im.srcset !== set) im.srcset = set; });
     if (e && e.clientX && e.pointerType !== 'touch') aimAt(st, e.clientX, e.clientY);
-    else if (e && e.clientX) { const r = l.getBoundingClientRect(); aim(st, e.clientX - r.left, e.clientY - r.top); }
-    else aim(st, lw / 2, l.offsetHeight / 2);
+    else { const r = l.getBoundingClientRect(), px = e && e.clientX ? e.clientX - r.left : lw / 2, py = e && e.clientX ? e.clientY - r.top : l.offsetHeight / 2;
+      place(st, px * (1 - z), py * (1 - z)); }   // a tap magnifies around the point that was tapped
     st.classList.add('zoomed'); b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', 'Zoom out');
+    clearTimeout(zm.t); zm.t = setTimeout(() => isZoomed() && st.classList.add('settled'), 360);   // once in, panning follows quickly
   }
   function unzoom() {
-    const st = stageEl(); zm = null; if (!st || !st.classList.contains('zoomed')) return;
-    st.classList.remove('zoomed', 'drag'); const b = $('.zoom', st); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Zoom in');
+    const st = stageEl(); if (zm) clearTimeout(zm.t); zm = null; if (!st || !st.classList.contains('zoomed')) return;
+    st.classList.remove('zoomed', 'drag', 'settled'); const b = $('.zoom', st); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Zoom in');
   }
   let dg = null;
   view.case.addEventListener('pointerdown', e => {
     zdragged = false; if (!isZoomed() || e.pointerType === 'mouse' || !e.target.closest('.stage')) return;
-    dg = { x: e.clientX, y: e.clientY, ox: zm.ox, oy: zm.oy, id: e.pointerId };
+    dg = { x: e.clientX, y: e.clientY, zx: zm.x, zy: zm.y, id: e.pointerId };
   });
   view.case.addEventListener('pointermove', e => {
     const st = stageEl(); if (!st || !zm || !isZoomed()) return;
@@ -975,7 +983,7 @@ document.body.classList.add('on-field', 'tv');
     if (!dg || e.pointerId !== dg.id) return;
     const dx = e.clientX - dg.x, dy = e.clientY - dg.y;
     if (!zdragged && Math.hypot(dx, dy) > 6) { zdragged = true; st.classList.add('drag'); }
-    if (zdragged) aim(st, dg.ox - dx / (zm.z - 1), dg.oy - dy / (zm.z - 1));   // the piece follows the finger
+    if (zdragged) place(st, dg.zx + dx, dg.zy + dy);   // the piece follows the finger
   });
   const endDrag = () => { dg = null; const st = stageEl(); if (st) st.classList.remove('drag'); };
   view.case.addEventListener('pointerup', endDrag);
