@@ -1,8 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LASCU — Juan Lascurain</title>
-<meta name="claude:search" content="A designer and DJ's portfolio site. A VHS-style entry screen opens onto a CRT screen (light or dark) where apparel graphics, flyers and artwork, cut out from their backgrounds, drift behind the name LASCU. The Work page is split into two channels: Apparel and Flyers. On the landing screen a click enlarges a piece in place, with a link to its project; on the Work list's preview and on a project page a click zooms into the picture in place. Visitors can also switch to a list of projects, or open the contact page. It looks like tape playback on an old television, with scanlines, colour ghosting and a camcorder readout.">
+<meta name="claude:search" content="A designer and DJ's portfolio site. A VHS-style entry screen opens onto a CRT screen (light or dark) where apparel, identity, motion and web work drift behind the name LASCU. The Work page is split into channels: Apparel, Identity, Motion and Web. On the landing screen a click enlarges a piece in place, with a link to its project; on the Work list's preview and on a project page a click zooms into the picture in place. Visitors can also switch to a list of projects, or open the contact page. It looks like tape playback on an old television, with scanlines, colour ghosting and a camcorder readout.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, flyers, visual identity and art direction.">
+<meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, visual identity, motion and art direction.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cstyle%3E*%7Bcolor:%230b0b0b%7D@media(prefers-color-scheme:dark)%7B*%7Bcolor:%23ecebe6%7D%7D%3C/style%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210.2%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222.6%22/%3E%3Cpath d=%22M6.6 12a5.4 5.4 0 0 1 10.8 0z%22 fill=%22currentColor%22/%3E%3C/svg%3E">
 <script>
@@ -105,6 +105,8 @@
     transition: opacity .5s var(--ease) var(--d, 0s), transform .6s var(--ease) var(--d, 0s); }
   .tile img { width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
   .tile.cut img { filter: var(--cut-s); }
+  .tile.flat img { box-shadow: 0 0 0 1px var(--line), 0 10px 26px -14px rgba(0, 0, 0, .45); }
+  .tile.vid::after { content: '▶'; position: absolute; left: 8px; bottom: 8px; font: 400 15px/1 'VT323', var(--mono); color: #fff; background: rgba(0, 0, 0, .62); padding: 3px 6px 2px; }
   #field.ready .tile { opacity: 1; transform: none; }
   #field.live .tile { --d: 0s; transition-duration: .28s, .4s; }
   #field.hover .tile { opacity: .22; }
@@ -468,7 +470,7 @@
 
   /* ---------- the index as a shelf of VHS spines ---------- */
   .tv .ls, .ls.sp { border-top: 0; display: grid; gap: 7px; padding-top: 2px; }
-  [data-ch="apparel"] { --cc: #ff4a2e; } [data-ch="flyers"] { --cc: #19c3ea; } [data-ch="identity"] { --cc: #2fbf55; } [data-ch="motion"] { --cc: #f4c400; } [data-ch="web"] { --cc: #d23fd0; }
+  [data-ch="apparel"] { --cc: #ff4a2e; } [data-ch="identity"] { --cc: #2fbf55; } [data-ch="motion"] { --cc: #f4c400; } [data-ch="web"] { --cc: #d23fd0; }
   .tv #list .spine { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr) 9ch; align-items: stretch; column-gap: 0; min-height: 68px; padding: 0;
     border: 0; border-radius: 3px; color: #e9ebe5; background: linear-gradient(#262826, #161716 38%, #0c0d0c);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), inset 0 -2px 0 rgba(0, 0, 0, .55), 0 8px 16px -10px rgba(0, 0, 0, .55);
@@ -510,6 +512,16 @@
   @keyframes hit { 0% { opacity: .55; transform: translate(-17px, 9px); } 50% { opacity: .3; transform: translate(11px, -23px); } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .crt.hit::after, .vfn.on, .pv-box.trk::after { animation: none; } .vfn.on { opacity: 1; } }
 
+  /* project page: the opened piece sits above the scanlines (the signal is locked), and the way to more work is plain */
+  .tv #case .stage { z-index: 46; }
+  .tv #case .tp-row .rd { display: none; }
+  .cs-bot > a.cs-all, .cs-bot > a.cs-nx { color: var(--ink); }
+  .cs-all .u, .cs-nx .u { color: var(--ink); }
+  .cs-nx { display: flex !important; align-items: center; gap: 12px; }
+  .cs-nx .nx-a { position: relative; flex: none; width: 56px; height: 42px; display: flex; align-items: center; justify-content: center; }
+  .cs-nx .nx-s { display: none; }
+  .cs-nx .nx-tx { display: grid; gap: 2px; text-align: right; }
+  .cs-nx:hover .nx-a { outline: 1.5px solid var(--ink); outline-offset: 3px; }
   /* signal strength: a fast pointer tears the picture, a still one clears it, an open piece locks it sharp */
   .tear { position: absolute; left: -3%; right: -3%; top: var(--ty, 40%); height: 5vh; opacity: calc(var(--sig, 0) * .9); mix-blend-mode: multiply;
     background: linear-gradient(transparent, var(--trk) 30%, var(--trk) 70%, transparent), var(--noise) 0 0 / 160px; translate: calc(var(--jx, 0px) * 3) 0; }
@@ -572,6 +584,7 @@
     .in-g { grid-template-columns: 1fr; }
     .cs-bot > a .mono { display: none; }
     .cs-bot .nx-t { display: none; }
+    .cs-nx { gap: 8px; } .cs-nx .nx-f { display: none; } .cs-nx .nx-s { display: inline; } .cs-nx .nx-a { width: 40px; height: 34px; }
     .w-top { flex-direction: column; align-items: flex-start; gap: 10px; }
     .w-n { text-align: left; }
     .osd { font-size: 19px; }
@@ -612,7 +625,7 @@
   <i class="guard g-t" aria-hidden="true"></i><i class="guard g-b" aria-hidden="true"></i>
   <div class="name">
     <h1 class="mark" aria-label="LASCU"><span aria-hidden="true" style="--i:0">L</span><span aria-hidden="true" style="--i:1">A</span><span aria-hidden="true" style="--i:2">S</span><span aria-hidden="true" style="--i:3">C</span><span aria-hidden="true" style="--i:4">U</span></h1>
-    <div class="tick mono" role="group" aria-label="Designer and DJ in Madrid: contact"><div class="tick-run"><span class="tick-set"><span>Designer &amp; DJ</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><span>Madrid</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="mailto:juanlascuraincontact@gmail.com">juanlascuraincontact@gmail.com</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="https://x.com/pelitrolio" target="_blank" rel="noopener">@pelitrolio</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg></span><span class="tick-set" aria-hidden="true"><span>Designer &amp; DJ</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><span>Madrid</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="mailto:juanlascuraincontact@gmail.com" tabindex="-1">juanlascuraincontact@gmail.com</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="https://x.com/pelitrolio" target="_blank" rel="noopener" tabindex="-1">@pelitrolio</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg></span></div></div>
+    <div class="tick mono" role="group" aria-label="Designer and DJ in Madrid: contact"><div class="tick-run"><span class="tick-set"><span>Designer &amp; DJ</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><span>Madrid</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="mailto:juanignacio@lascurain.com">juanignacio@lascurain.com</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="https://x.com/pelitrolio" target="_blank" rel="noopener">@pelitrolio</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg></span><span class="tick-set" aria-hidden="true"><span>Designer &amp; DJ</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><span>Madrid</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="mailto:juanignacio@lascurain.com" tabindex="-1">juanignacio@lascurain.com</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="https://x.com/pelitrolio" target="_blank" rel="noopener" tabindex="-1">@pelitrolio</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg></span></div></div>
   </div>
   <div class="tip mono" id="tip" aria-hidden="true"></div>
   <i class="boot" aria-hidden="true"></i>
@@ -642,10 +655,10 @@
     <div style="--i:0"><span class="in-k mono">About</span>
       <p class="in-p">LASCU is Juan Lascurain, a designer and DJ from Venezuela, based in Madrid. He has 5+ years of experience and has worked with more than 50 brands. No design school. He learned by doing the work, one brief at a time.</p></div>
     <div style="--i:1"><span class="in-k mono">Practice</span>
-      <dl class="in-dl mono"><dt>Design</dt><dd>Graphic design, visual identity, art direction, apparel graphics, flyers &amp; invitations</dd><dt>Music</dt><dd>DJ sets as LASCU</dd><dt>Based</dt><dd>Madrid</dd></dl></div>
+      <dl class="in-dl mono"><dt>Design</dt><dd>Graphic design, visual identity, art direction, apparel graphics, motion</dd><dt>Music</dt><dd>DJ sets as LASCU</dd><dt>Based</dt><dd>Madrid</dd></dl></div>
     <div class="in-ct" style="--i:2"><span class="in-k mono">Contact</span>
-      <a class="in-mail" href="mailto:juanlascuraincontact@gmail.com"><span class="u">juanlascuraincontact@gmail.com</span></a>
-      <p class="lab"><button type="button" class="copy mono" id="copy">Copy email</button><a class="in-tel" href="tel:+34722846297"><span class="u">+34 722 846 297</span></a></p></div>
+      <a class="in-mail" href="mailto:juanignacio@lascurain.com"><span class="u">juanignacio@lascurain.com</span></a>
+      <p class="lab"><button type="button" class="copy mono" id="copy">Copy email</button><a class="in-tel" href="mailto:juanlascuraincontact@gmail.com"><span class="u">juanlascuraincontact@gmail.com</span></a></p></div>
   </div>
 </div>
 
@@ -656,30 +669,24 @@
 document.body.classList.add('on-field', 'tv');
 (() => {
   // name: [width, height, available widths, transparent cut-out?]
-  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-sun-front":[2898,2655,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"summit-range":[3743,3429,[400,800,1400,2400],1],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-file-art":[3629,2162,[400,800,1400,2400],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"reborn-tags":[2956,3000,[400,800,1400,2400],1,"w"],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"safeplace-art":[2400,2400,[400,800,1400,2400],1],"ecco-back":[2090,1668,[400,800,1400,2090],1],"ecco-front":[2091,1653,[400,800,1400,2091],1],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"keagan":[1977,1694,[400,800,1400,1977],1],"looped":[2160,2700,[400,800,1400,2160],1,"k"],"boiler-crew":[2160,3745,[400,800,1400,2160],1,"k"],"golden-circle":[1997,3349,[400,800,1400,1997],1],"sp-signal":[3840,2160,[400,800,1400,2400],0],"sp-portrait":[2048,2290,[400,800,1400,2048],0],"sp-raptor":[3840,2160,[400,800,1400,2400],0],"sp-scale":[2048,2290,[400,800,1400,2048],0],"sp-seal":[2048,2290,[400,800,1400,2048],0],"sp-trail":[2048,2290,[400,800,1400,2048],0],"sp-trims":[3840,2160,[400,800,1400,2400],0],"sp-cap":[2048,2290,[400,800,1400,2048],0],"sp-posters":[3840,2160,[400,800,1400,2400],0],"sp-depot":[2048,2290,[400,800,1400,2048],0],"sp-crown":[2048,2290,[400,800,1400,2048],0],"sp-registry":[2048,2290,[400,800,1400,2048],0],"d420-cover":[2501,1405,[400,800,1400,2400],0],"d420-system":[2501,1405,[400,800,1400,2400],0],"d420-smoke":[1240,1554,[400,800,1240],0],"d420-mark":[2501,1405,[400,800,1400,2400],0],"d420-palette":[2501,1405,[400,800,1400,2400],0],"d420-script":[2501,1405,[400,800,1400,2400],0],"d420-flyers":[2501,1405,[400,800,1400,2400],0],"d420-cards":[2501,1405,[400,800,1400,2400],0],"d420-passes":[2501,1405,[400,800,1400,2400],0],"d420-bylaws":[2501,1405,[400,800,1400,2400],0],"d420-tags":[2501,1405,[400,800,1400,2400],0],"d420-stickers":[2501,1405,[400,800,1400,2400],0],"d420-tray":[2501,1405,[400,800,1400,2400],0],"d420-ledger":[1240,1554,[400,800,1240],0],"ry-hoja":[1600,900,[400,800,1400,1600],0],"ry-idea":[1600,900,[400,800,1400,1600],0],"ry-marcas":[1600,900,[400,800,1400,1600],0],"ry-color":[1600,900,[400,800,1400,1600],0],"ry-apps":[1600,900,[400,800,1400,1600],0],"ry-feed":[1600,900,[400,800,1400,1600],0],"ry-feed-real":[1600,900,[400,800,1400,1600],0],"ry-pegatinas":[1600,900,[400,800,1400,1600],0],"ry-mac":[1600,900,[400,800,1400,1600],0],"ry-sobre":[1080,1350,[400,800,1080],0],"ry-hoodie":[1080,1350,[400,800,1080],0],"ry-flatlay":[1080,1350,[400,800,1080],0],"ry-espalda":[1080,1350,[400,800,1080],0],"ry-cual":[1080,1350,[400,800,1080],0],"ry-tarro":[1080,1350,[400,800,1080],0],"ry-mesa":[1080,1350,[400,800,1080],0],"ry-r-patron":[1080,1920,[400,800,1080],0],"ry-r-pieza":[1080,1920,[400,800,1080],0],"ry-r-cual":[1080,1920,[400,800,1080],0],"ry-r-pegatinas":[1080,1920,[400,800,1080],0],"lascu-poster-wall":[2400,1600,[400,800,1400,2400],0],"lascu-wild-posting":[2400,1600,[400,800,1400,2400],0],"lascu-cards-stone":[1600,2000,[400,800,1400,1600],0],"lascu-tote":[1600,2000,[400,800,1400,1600],0],"lascu-hang-tags":[1600,2000,[400,800,1400,1600],0],"lascu-macbook-sticker":[2400,1600,[400,800,1400,2400],0],"lascu-sticker-sheet":[2400,1600,[400,800,1400,2400],0],"lascu-release-001":[1000,1414,[400,800,1000],0],"lascu-release-002":[1000,1414,[400,800,1000],0],"lascu-release-003":[1000,1414,[400,800,1000],0],"d420-reel":[1920,1080,[400,800,1400,1920],0],"pf-gate":[2880,1800,[400,800,1400,2400],0],"pf-field":[2880,1800,[400,800,1400,2400],0],"pf-list":[2880,1800,[400,800,1400,2400],0],"pf-case":[2880,1800,[400,800,1400,2400],0],"pf-dark-field":[2880,1800,[400,800,1400,2400],0],"pf-dark-list":[2880,1800,[400,800,1400,2400],0],"pf-mobile":[2400,1600,[400,800,1400,2400],0]};
+  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-sun-front":[2898,2655,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"summit-range":[3743,3429,[400,800,1400,2400],1],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-file-art":[3629,2162,[400,800,1400,2400],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"reborn-tags":[2956,3000,[400,800,1400,2400],1,"w"],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"safeplace-art":[2400,2400,[400,800,1400,2400],1],"ecco-back":[2090,1668,[400,800,1400,2090],1],"ecco-front":[2091,1653,[400,800,1400,2091],1],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"keagan":[1977,1694,[400,800,1400,1977],1],"sp-signal":[3840,2160,[400,800,1400,2400],0],"sp-portrait":[2048,2290,[400,800,1400,2048],0],"sp-raptor":[3840,2160,[400,800,1400,2400],0],"sp-scale":[2048,2290,[400,800,1400,2048],0],"sp-seal":[2048,2290,[400,800,1400,2048],0],"sp-trail":[2048,2290,[400,800,1400,2048],0],"sp-trims":[3840,2160,[400,800,1400,2400],0],"sp-cap":[2048,2290,[400,800,1400,2048],0],"sp-posters":[3840,2160,[400,800,1400,2400],0],"sp-depot":[2048,2290,[400,800,1400,2048],0],"sp-crown":[2048,2290,[400,800,1400,2048],0],"sp-registry":[2048,2290,[400,800,1400,2048],0],"d420-cover":[2501,1405,[400,800,1400,2400],0],"d420-system":[2501,1405,[400,800,1400,2400],0],"d420-smoke":[1240,1554,[400,800,1240],0],"d420-mark":[2501,1405,[400,800,1400,2400],0],"d420-palette":[2501,1405,[400,800,1400,2400],0],"d420-script":[2501,1405,[400,800,1400,2400],0],"d420-flyers":[2501,1405,[400,800,1400,2400],0],"d420-cards":[2501,1405,[400,800,1400,2400],0],"d420-passes":[2501,1405,[400,800,1400,2400],0],"d420-bylaws":[2501,1405,[400,800,1400,2400],0],"d420-tags":[2501,1405,[400,800,1400,2400],0],"d420-stickers":[2501,1405,[400,800,1400,2400],0],"d420-tray":[2501,1405,[400,800,1400,2400],0],"d420-ledger":[1240,1554,[400,800,1240],0],"ry-hoja":[1600,900,[400,800,1400,1600],0],"ry-idea":[1600,900,[400,800,1400,1600],0],"ry-marcas":[1600,900,[400,800,1400,1600],0],"ry-color":[1600,900,[400,800,1400,1600],0],"ry-apps":[1600,900,[400,800,1400,1600],0],"ry-feed":[1600,900,[400,800,1400,1600],0],"ry-feed-real":[1600,900,[400,800,1400,1600],0],"ry-pegatinas":[1600,900,[400,800,1400,1600],0],"ry-mac":[1600,900,[400,800,1400,1600],0],"ry-sobre":[1080,1350,[400,800,1080],0],"ry-hoodie":[1080,1350,[400,800,1080],0],"ry-flatlay":[1080,1350,[400,800,1080],0],"ry-espalda":[1080,1350,[400,800,1080],0],"ry-cual":[1080,1350,[400,800,1080],0],"ry-tarro":[1080,1350,[400,800,1080],0],"ry-mesa":[1080,1350,[400,800,1080],0],"ry-r-patron":[1080,1920,[400,800,1080],0],"ry-r-pieza":[1080,1920,[400,800,1080],0],"ry-r-cual":[1080,1920,[400,800,1080],0],"ry-r-pegatinas":[1080,1920,[400,800,1080],0],"lascu-poster-wall":[2400,1600,[400,800,1400,2400],0],"lascu-wild-posting":[2400,1600,[400,800,1400,2400],0],"lascu-cards-stone":[1600,2000,[400,800,1400,1600],0],"lascu-tote":[1600,2000,[400,800,1400,1600],0],"lascu-hang-tags":[1600,2000,[400,800,1400,1600],0],"lascu-macbook-sticker":[2400,1600,[400,800,1400,2400],0],"lascu-sticker-sheet":[2400,1600,[400,800,1400,2400],0],"lascu-release-001":[1000,1414,[400,800,1000],0],"lascu-release-002":[1000,1414,[400,800,1000],0],"lascu-release-003":[1000,1414,[400,800,1000],0],"d420-reel":[1920,1080,[400,800,1400,1920],0],"pf-gate":[2880,1800,[400,800,1400,2400],0],"pf-field":[2880,1800,[400,800,1400,2400],0],"pf-list":[2880,1800,[400,800,1400,2400],0],"pf-case":[2880,1800,[400,800,1400,2400],0],"pf-dark-field":[2880,1800,[400,800,1400,2400],0],"pf-dark-list":[2880,1800,[400,800,1400,2400],0],"pf-mobile":[2400,1600,[400,800,1400,2400],0]};
 
   const LASCU = 'Design + DJ set as LASCU';
   // Each project opens on its strongest application, then the artwork, then further applications.
-  // Apparel years come from the source files' dates; flyer dates are printed on the flyers.
+  // Apparel years come from the source files' dates.
   const P = [
     { s: 'summit-studios', t: 'Summit Studios', d: 'Apparel', y: '2022', meta: ['Tee graphics', 'Design'], shots: [
       ['summit-nitm', 'Not in the Mood, back'], ['summit-sun-front', 'Sunflower, front'],
       ['summit-sun-back', 'Sunflower, back'], ['summit-range', 'The range'], ['summit-thankyou', 'Thank You, back'],
       ['summit-cmyj', 'Based in Madrid, back'], ['summit-smile', 'Smile, mockup']] },
-    { s: 'boiler-crew', t: 'Boiler Crew', d: 'Flyer', y: '2026', meta: ['For Golden Essence', 'Velázquez 62, Madrid', '25 Sep 2026', LASCU], shots: [
-      ['boiler-crew', 'Flyer']] },
     { s: 'soviet-angels', t: 'Soviet Angels', d: 'Apparel', y: '2021', meta: ['Apparel graphics', 'Design'], shots: [
       ['soviet-shhhh', 'Tee, front'], ['soviet-velour', 'Velour ringer tee'],
       ['soviet-sweater', 'Sweater'], ['soviet-pressure', 'Artwork'], ['soviet-s0brazy', 'Graphic sheet']] },
-    { s: 'golden-circle', t: 'Golden Circle', d: 'Flyer', y: '2026', meta: ['Los Amantes, Madrid', '11 Oct 2026', LASCU], shots: [
-      ['golden-circle', 'Flyer']] },
     { s: 'sh-july-26', t: 'SH—July 26', d: 'Capsule', y: '2021', meta: ['For Summit', 'Capsule graphics', 'Design'], shots: [
       ['july-smile', 'Just Smile, crewneck'], ['july-file', 'Classified, tee'],
       ['july-file-art', 'Classified, artwork'], ['july-summ1t', 'Summ1t, crewneck'], ['july-summ1t-art', 'Summ1t, artwork']] },
     { s: 'safeplace', t: 'Safeplace', d: 'Graphic', y: '2022', meta: ['Premade graphic', 'Design'], shots: [
       ['safeplace-tee', 'On a tee, mockup'], ['safeplace-art', 'Artwork']] },
-    { s: 'looped', t: 'Looped', d: 'Flyer', y: '2026', meta: ['Bonded', '6 Nov 2026', LASCU], shots: [
-      ['looped', 'Flyer']] },
     { s: 'reborn', t: 'Reborn', d: 'Apparel', y: '2022', meta: ['Tee and tags', 'Design'], shots: [
       ['reborn-tee', 'Tee'], ['reborn-tags', 'Tags']] },
     { s: 'selected-graphics', t: 'Selected graphics', d: 'Apparel', y: '2021–24', meta: ['Apparel graphics', 'Design'], shots: [
@@ -710,8 +717,8 @@ document.body.classList.add('on-field', 'tv');
   ];
   // the work is split into channels; projects keep their order inside each channel and are numbered straight through
   // only channels that hold work are on the dial; a project not listed here is Apparel
-  const CH_ALL = [{ id: 'apparel', t: 'Apparel' }, { id: 'flyers', t: 'Flyers' }, { id: 'identity', t: 'Identity' }, { id: 'motion', t: 'Motion' }, { id: 'web', t: 'Web' }];
-  const CH_OF = { 'boiler-crew': 'flyers', 'golden-circle': 'flyers', 'looped': 'flyers', 'district-420': 'identity', 'safe-place-ny': 'identity', 'ryoku': 'identity', 'lascu': 'identity', 'district-420-reel': 'motion', 'ryoku-reels': 'motion', 'lascu-portfolio': 'web' };
+  const CH_ALL = [{ id: 'apparel', t: 'Apparel' }, { id: 'identity', t: 'Identity' }, { id: 'motion', t: 'Motion' }, { id: 'web', t: 'Web' }];
+  const CH_OF = { 'district-420': 'identity', 'safe-place-ny': 'identity', 'ryoku': 'identity', 'lascu': 'identity', 'district-420-reel': 'motion', 'ryoku-reels': 'motion', 'lascu-portfolio': 'web' };
   const CH = CH_ALL.filter(c => P.some(p => (CH_OF[p.s] || 'apparel') === c.id));
   P.forEach(p => p.c = CH.findIndex(c => c.id === (CH_OF[p.s] || 'apparel')));
   // Motion pieces: name -> [file, seconds, has sound]. The poster is the image of the same name in M (that also gives the size and the thumbnail).
@@ -789,7 +796,11 @@ document.body.classList.add('on-field', 'tv');
   // only the transparent cut-outs float in the field, so everything in it reads as one family of objects
   // (close-up crops and contact sheets stay on the project pages: the field shows whole pieces)
   const NOT_FIELD = n => n === 'summit-range' || n === 'reborn-tags';
-  P.forEach((p, k) => p.shots.forEach(([n, c], j) => { if (M[n][3] && !NOT_FIELD(n)) items.push({ n, c, k, j }); }));
+  // every project sends its strongest few pieces (cut-outs first, then boards, posters and reel frames); the site itself stays out
+  const FIELD_MAX = 5;
+  P.forEach((p, k) => { if (p.s === 'lascu-portfolio') return;
+    p.shots.map(([n, c], j) => ({ n, c, k, j })).filter(i => !NOT_FIELD(i.n)).sort((a, b) => (M[b.n][3] || 0) - (M[a.n][3] || 0) || a.j - b.j)
+      .slice(0, FIELD_MAX).forEach(i => items.push(i)); });
   let cols = [], off = 0, boost = 0, speed = 0, hot = null, drag = null, dragged = false, ranIntro = false, NZ = null, H0 = 0;
   function nameZone() { const nr = $('.name').getBoundingClientRect(), pd = innerWidth < 900 ? 6 : 14; NZ = { l: nr.left - pd, r: nr.right + pd, t: nr.top - pd, b: nr.bottom + pd }; }
 
@@ -812,7 +823,7 @@ document.body.classList.add('on-field', 'tv');
       let y = (c % 2 ? unit * .55 : unit * .1) + (mob ? 64 : 70);
       const g = list.map(it => {
         const [w, h] = M[it.n], ar = w / h;
-        const tw = Math.min(unit * 1.18 * (.9 + rnd() * .2), cw * .92), th = tw / ar;
+        const tw = Math.min(unit * (M[it.n][3] ? 1.18 : ar > 1.2 ? 1.36 : 1) * (.9 + rnd() * .2), cw * .92), th = tw / ar;
         const t = { it, tw, th, x: c * cw + (cw - tw) / 2 + (rnd() - .5) * cw * (mob ? .08 : .16), y };
         y += th + unit * (mob ? .28 : .32) + rnd() * unit * (mob ? .3 : .55);
         return t;
@@ -828,7 +839,7 @@ document.body.classList.add('on-field', 'tv');
       for (let rep = 0; rep * period < period + H; rep++) g.forEach(({ it, tw, th, x, y }) => {
         const [w, h] = M[it.n], p = P[it.k], copy = rep > 0, ty = y + rep * period;
         tiles.push({ x, y: ty, w: tw, h: th, s: 0 });
-        html += `<a class="tile cut" href="#/work/${p.s}/${it.j + 1}" tabindex="-1" data-k="${it.k}" data-j="${it.j}"` +
+        html += `<a class="tile ${M[it.n][3] ? 'cut' : 'flat'}${V[it.n] ? ' vid' : ''}" href="#/work/${p.s}/${it.j + 1}" tabindex="-1" data-k="${it.k}" data-j="${it.j}"` +
           ` data-c="${esc(p.t + ' — ' + it.c)}" style="left:${x.toFixed(1)}px;top:${ty.toFixed(1)}px;width:${tw.toFixed(1)}px;height:${th.toFixed(1)}px"` +
           `${copy ? ' aria-hidden="true"' : ''}><img src="${url(it.n, M[it.n][2][0])}" srcset="${url(it.n, M[it.n][2][0])} ${M[it.n][2][0]}w${M[it.n][2][1] ? `, ${url(it.n, M[it.n][2][1])} ${M[it.n][2][1]}w` : ''}" sizes="${Math.ceil(tw)}px" width="${w}" height="${h}" alt="${esc(p.t + ', ' + it.c)}" decoding="async"${copy ? ' loading="lazy"' : ''}></a>`;
       });
@@ -1127,15 +1138,15 @@ document.body.classList.add('on-field', 'tv');
       `<div class="tp-row mono"><span class="rd" aria-hidden="true"><b id="rdS">❚❚</b> <span id="rdW">PAUSE</span></span><div class="tape" id="tape" aria-hidden="true">` +
         `${(() => { let t = 0; const tot = p.shots.reduce((a, [n]) => a + (V[n] ? V[n][1] : IMG_T), 0); return p.shots.map(([n]) => { const d = V[n] ? V[n][1] : IMG_T, x = t / tot; t += d; return `<i class="tp-seg" style="left:${(x * 100).toFixed(3)}%"></i>`; }).join(''); })()}` +
         `<i class="tp-fill"></i><i class="tp-head"></i></div><span class="rd-t" id="rdT">0:00:00</span><button type="button" class="snd" id="csSnd" hidden aria-pressed="false">Sound</button></div>` +
-      `<div class="cs-bot lab"><a href="#/work"><span class="mono">Back to</span><span><span class="u">← Index</span></span></a>` +
+      `<div class="cs-bot lab"><a class="cs-all" href="#/work"><span class="mono">All ${P.length} projects</span><span><span class="u">← Index</span></span></a>` +
         `<div class="cs-n deck"><button type="button" data-d="-1" aria-label="Previous (hold to rewind)">◀◀</button><button type="button" class="pp" id="csPlay" aria-label="Play">▶</button>` +
         `<button type="button" data-d="1" aria-label="Next (hold to fast-forward)">▶▶</button><span class="cnt mono" id="csCnt"></span></div>` +
-        `<a href="#/work/${nx.s}" aria-label="Next project: ${esc(nx.t)}"><span class="mono">Next project</span><span><span class="u">Next<span class="nx-t">: ${esc(nx.t)}</span></span> →</span></a></div>`;
+        `<a class="cs-nx" href="#/work/${nx.s}" aria-label="Next project: ${esc(nx.t)}"><span class="nx-tx"><span class="mono">Next project · ${nx.n}</span><span><span class="u nx-f">${esc(nx.t)}</span><span class="u nx-s">Next</span> →</span></span><span class="nx-a" aria-hidden="true">${artHTML((nx.shots.find(sh => M[sh[0]][3]) || nx.shots[0])[0], .96)}</span></a></div>`;
     document.title = `${p.t} — LASCU`;
     let t = 0; const seg = p.shots.map(([n]) => { const a = t; t += V[n] ? V[n][1] : IMG_T; return [a, t]; });
     cs = { k, j: -1, tok: 0, shown: null, seg, total: t, pos: 0, play: false };
     setPlay(false);
-    fitAll($('.strip', view.case));
+    fitAll($('.strip', view.case)); fitAll($('.cs-nx', view.case));
     show(j, { first: true, from });
   }
   // The gallery. The current image stays on stage until the incoming one is decoded; the most recent choice wins.
@@ -1376,7 +1387,7 @@ document.body.classList.add('on-field', 'tv');
   function closeInfo() { if (history.state && history.state.from != null) history.back(); else go('#/'); }
   $('#copy').addEventListener('click', async e => {
     const b = e.currentTarget;
-    try { await navigator.clipboard.writeText('juanlascuraincontact@gmail.com'); b.textContent = 'Copied'; }
+    try { await navigator.clipboard.writeText('juanignacio@lascurain.com'); b.textContent = 'Copied'; }
     catch (err) { b.textContent = 'Select the address above'; }
     b.classList.add('done'); setTimeout(() => { b.textContent = 'Copy email'; b.classList.remove('done'); }, 1600);
   });
@@ -1441,6 +1452,7 @@ document.body.classList.add('on-field', 'tv');
 
   // the deck's function readout: says what the last move did, then clears; the static masks the swap
   const vfn = $('#vfn'), crt = $('.crt');
+  function hitOnly() { if (!reduce()) { crt.classList.remove('hit'); void crt.offsetWidth; crt.classList.add('hit'); } }
   function fn(t) {
     vfn.textContent = t; vfn.classList.remove('on'); void vfn.offsetWidth; vfn.classList.add('on');
     if (!reduce()) { crt.classList.remove('hit'); void crt.offsetWidth; crt.classList.add('hit'); }
@@ -1462,7 +1474,7 @@ document.body.classList.add('on-field', 'tv');
     // info is a solid page over whatever was showing
     ov.hidden = name !== 'info';
     if (name === 'info') {
-      ov.classList.remove('open'); void ov.offsetWidth; ov.classList.add('open'); ov.scrollTop = 0; document.title = 'Info / Contact — LASCU'; if (shown) fn('MENU · INFO');
+      ov.classList.remove('open'); void ov.offsetWidth; ov.classList.add('open'); ov.scrollTop = 0; document.title = 'Info / Contact — LASCU'; 
       setTimeout(() => $('#ovX').focus({ preventScroll: true, focusVisible: false }), 30);
       navCurrent('info'); mode.hidden = true;
       if (shown) return;            // keep whatever is underneath exactly as it was
@@ -1499,8 +1511,8 @@ document.body.classList.add('on-field', 'tv');
       } else if (name !== 'case') scrollTo(0, 0);
       if (name !== 'case' && ov.hidden) document.title = name === 'list' ? 'Work — LASCU' : 'LASCU — Juan Lascurain';
     }
-    if (prev && prev !== name) fn(name === 'case' ? `▶ PLAY ${P[k].n}` : name === 'list' ? '■ STOP · INDEX' : '◀◀ REW · HOME');
-    else if (name === 'case' && cs0 !== k) fn(`▶ PLAY ${P[k].n}`);
+    if (prev && prev !== name && name !== 'case') fn(name === 'list' ? '■ STOP · INDEX' : '◀◀ REW · HOME');
+    else if (name === 'case' && prev !== name || name === 'case' && cs0 !== k) hitOnly();
     shown = name;
     if (!ov.hidden) return;
     mode.hidden = !(name === 'field' || name === 'list');
