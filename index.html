@@ -480,38 +480,36 @@
 document.body.classList.add('on-field', 'tv');
 (() => {
   // name: [width, height, available widths, transparent cut-out?]
-  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"ecco-back":[2090,1668,[400,800,1400,2090],1],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"keagan":[1977,1694,[400,800,1400,1977],1],"sp-signal":[3840,2160,[400,800,1400,2400],0],"sp-portrait":[2048,2290,[400,800,1400,2048],0],"sp-raptor":[3840,2160,[400,800,1400,2400],0],"sp-seal":[2048,2290,[400,800,1400,2048],0],"sp-trail":[2048,2290,[400,800,1400,2048],0],"sp-cap":[2048,2290,[400,800,1400,2048],0],"sp-posters":[3840,2160,[400,800,1400,2400],0],"sp-depot":[2048,2290,[400,800,1400,2048],0],"sp-crown":[2048,2290,[400,800,1400,2048],0],"d420-cover":[2501,1405,[400,800,1400,2400],0],"d420-system":[2501,1405,[400,800,1400,2400],0],"d420-smoke":[1240,1554,[400,800,1240],0],"d420-cards":[2501,1405,[400,800,1400,2400],0],"d420-passes":[2501,1405,[400,800,1400,2400],0],"d420-stickers":[2501,1405,[400,800,1400,2400],0],"d420-tray":[2501,1405,[400,800,1400,2400],0],"d420-ledger":[1240,1554,[400,800,1240],0],"ry-hoja":[1600,900,[400,800,1400,1600],0],"ry-marcas":[1600,900,[400,800,1400,1600],0],"ry-sobre":[1080,1350,[400,800,1080],0],"ry-hoodie":[1080,1350,[400,800,1080],0],"ry-flatlay":[1080,1350,[400,800,1080],0],"ry-espalda":[1080,1350,[400,800,1080],0],"ry-mesa":[1080,1350,[400,800,1080],0],"ry-r-patron":[1080,1920,[400,800,1080],0],"d420-reel":[1920,1080,[400,800,1400,1920],0],"safeplace-art":[2400,2400,[400,800,1400,2400],1],"reborn-tags":[2956,3000,[400,800,1400,2400],1,"w"],"ecco-front":[2091,1653,[400,800,1400,2091],1],"d420-mark":[2501,1405,[400,800,1400,2400],0],"d420-palette":[2501,1405,[400,800,1400,2400],0],"d420-script":[2501,1405,[400,800,1400,2400],0],"ry-idea":[1600,900,[400,800,1400,1600],0],"ry-color":[1600,900,[400,800,1400,1600],0],"ry-apps":[1600,900,[400,800,1400,1600],0],"sp-trims":[3840,2160,[400,800,1400,2400],0],"sp-scale":[2048,2290,[400,800,1400,2048],0]};
+  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"ecco-back":[2090,1668,[400,800,1400,2090],1],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"keagan":[1977,1694,[400,800,1400,1977],1],"sp-portrait":[2048,2290,[400,800,1400,2048],0],"sp-raptor":[3840,2160,[400,800,1400,2400],0],"sp-seal":[2048,2290,[400,800,1400,2048],0],"sp-trail":[2048,2290,[400,800,1400,2048],0],"sp-cap":[2048,2290,[400,800,1400,2048],0],"sp-depot":[2048,2290,[400,800,1400,2048],0],"sp-crown":[2048,2290,[400,800,1400,2048],0],"d420-system":[2501,1405,[400,800,1400,2400],0],"d420-smoke":[1240,1554,[400,800,1240],0],"d420-cards":[2501,1405,[400,800,1400,2400],0],"d420-passes":[2501,1405,[400,800,1400,2400],0],"d420-stickers":[2501,1405,[400,800,1400,2400],0],"d420-tray":[2501,1405,[400,800,1400,2400],0],"d420-ledger":[1240,1554,[400,800,1240],0],"ry-hoja":[1600,900,[400,800,1400,1600],0],"ry-marcas":[1600,900,[400,800,1400,1600],0],"ry-sobre":[1080,1350,[400,800,1080],0],"ry-hoodie":[1080,1350,[400,800,1080],0],"ry-flatlay":[1080,1350,[400,800,1080],0],"ry-espalda":[1080,1350,[400,800,1080],0],"ry-mesa":[1080,1350,[400,800,1080],0],"d420-reel":[1920,1080,[400,800,1400,1920],0],"ry-apps":[1600,900,[400,800,1400,1600],0]};
 
   const LASCU = 'Design + DJ set as LASCU';
   // Each project opens on its strongest application, then the artwork, then further applications.
   // Apparel years come from the source files' dates.
   const P = [
     { s: 'ryoku', t: 'RYOKU', d: 'Identity', y: '2026', meta: ['Streetwear label, Madrid', 'Identity proposal', 'Art direction'], shots: [
-      ['ry-hoja', 'Pattern sheet, key visual'], ['ry-sobre', 'Pattern N\u00ba 002, drop poster'], ['ry-idea', 'The idea: every piece is cut on the table'],
-      ['ry-marcas', 'Marks'], ['ry-color', 'Colour and type'], ['ry-apps', 'Hang tag, neck label, shipping label'], ['ry-r-patron', 'Reel: the cut draws itself'],
-      ['ry-hoodie', 'Piece 01, hoodie'], ['ry-espalda', 'Back print'], ['ry-flatlay', 'The table'], ['ry-mesa', 'Sticker table']] },
+      ['ry-sobre', 'Pattern N\u00ba 002, drop poster'], ['ry-mesa', 'Sticker table'], ['ry-hoja', 'Pattern sheet, key visual'], ['ry-flatlay', 'The table'],
+      ['ry-hoodie', 'Piece 01, hoodie'], ['ry-espalda', 'Back print'], ['ry-marcas', 'Marks'], ['ry-apps', 'Hang tag, neck label, shipping label']] },
     { s: 'district-420', t: 'District 420', d: 'Identity', y: '2026', meta: ['Private social club', 'Brand identity', 'Design'], shots: [
-      ['d420-cards', 'Member cards'], ['d420-cover', 'Key visual'], ['d420-reel', 'Reel, 120 BPM'], ['d420-system', 'Wordmark, script and monogram'],
-      ['d420-mark', 'Monogram construction'], ['d420-palette', 'Colour'], ['d420-script', 'Script'], ['d420-smoke', 'Poster, {Smoke} meets silence'], ['d420-passes', 'Plot pass and day lease'], ['d420-stickers', 'Sticker set'],
-      ['d420-tray', 'Tray and matches'], ['d420-ledger', 'The Ledger, members\u2019 menu']] },
+      ['d420-cards', 'Member cards'], ['d420-reel', 'Reel, 120 BPM'], ['d420-smoke', 'Poster, {Smoke} meets silence'], ['d420-passes', 'Plot pass and day lease'],
+      ['d420-stickers', 'Sticker set'], ['d420-tray', 'Tray and matches'], ['d420-ledger', 'The Ledger, members\u2019 menu'], ['d420-system', 'Wordmark, script and monogram']] },
     { s: 'safe-place-ny', t: 'Safe Place NY', d: 'Identity', y: '2026', meta: ['Refuge', 'Identity system', 'Art direction'], shots: [
-      ['sp-signal', 'Signal'], ['sp-portrait', 'Field portrait'], ['sp-raptor', 'Raptor, chest print'], ['sp-trims', 'Trims and labels'], ['sp-crown', 'Crown embroidery'],
-      ['sp-depot', 'Depot'], ['sp-cap', 'Watch cap, woven label'], ['sp-scale', 'Visibility scale'], ['sp-trail', 'Trail'], ['sp-posters', 'Poster series'], ['sp-seal', 'Refuge seal']] },
+      ['sp-crown', 'Crown embroidery'], ['sp-portrait', 'Field portrait'], ['sp-raptor', 'Raptor, chest print'], ['sp-depot', 'Depot'],
+      ['sp-cap', 'Watch cap, woven label'], ['sp-trail', 'Trail'], ['sp-seal', 'Refuge seal']] },
     { s: 'summit-studios', t: 'Summit Studios', d: 'Apparel', y: '2022', meta: ['Tee graphics', 'Design'], shots: [
-      ['summit-nitm', 'Not in the Mood, back'], ['summit-sun-back', 'Sunflower, back'], ['summit-thankyou', 'Thank You, back'],
-      ['summit-smile', 'Smile'], ['summit-cmyj', 'Based in Madrid, back']] },
+      ['summit-nitm', 'Not in the Mood, back'], ['summit-thankyou', 'Thank You, back'], ['summit-sun-back', 'Sunflower, back'], ['summit-cmyj', 'Based in Madrid, back']] },
     { s: 'soviet-angels', t: 'Soviet Angels', d: 'Apparel', y: '2021', meta: ['Apparel graphics', 'Design'], shots: [
-      ['soviet-shhhh', 'Tee, front'], ['soviet-sweater', 'Knit sweater'], ['soviet-velour', 'Velour ringer tee'], ['soviet-pressure', 'Artwork'], ['soviet-s0brazy', 'Graphic sheet']] },
+      ['soviet-shhhh', 'Tee, front'], ['soviet-sweater', 'Knit sweater'], ['soviet-velour', 'Velour ringer tee'], ['soviet-s0brazy', 'Graphic sheet'],
+      ['soviet-pressure', 'Artwork']] },
     { s: 'sh-july-26', t: 'SH\u2014July 26', d: 'Capsule', y: '2021', meta: ['For Summit', 'Capsule graphics', 'Design'], shots: [
-      ['july-smile', 'Just Smile, crewneck'], ['july-file', 'Classified, tee'], ['july-summ1t', 'Summ1t, crewneck'], ['july-summ1t-art', 'Summ1t, artwork']] },
-    { s: 'safeplace', t: 'Safeplace', d: 'Graphic', y: '2022', meta: ['Premade graphic', 'Design'], shots: [
-      ['safeplace-tee', 'Botanical Gardens, tee'], ['safeplace-art', 'Artwork']] },
-    { s: 'reborn', t: 'Reborn', d: 'Apparel', y: '2022', meta: ['Tee and tags', 'Design'], shots: [
-      ['reborn-tee', 'Tee'], ['reborn-tags', 'Tags']] },
+      ['july-summ1t', 'Summ1t, crewneck'], ['july-smile', 'Just Smile, crewneck'], ['july-file', 'Classified, tee']] },
     { s: 'selected-graphics', t: 'Selected graphics', d: 'Apparel', y: '2021\u201324', meta: ['Apparel graphics', 'Design'], shots: [
       ['digital-jesus', 'Digital Jesus, tee'], ['love-n-hate', 'Love N Hate, hoodie'], ['keagan', 'Graphic']] },
+    { s: 'safeplace', t: 'Safeplace', d: 'Graphic', y: '2022', meta: ['Premade graphic', 'Design'], shots: [
+      ['safeplace-tee', 'Botanical Gardens, tee']] },
+    { s: 'reborn', t: 'Reborn', d: 'Apparel', y: '2022', meta: ['Tee graphic', 'Design'], shots: [
+      ['reborn-tee', 'Tee']] },
     { s: 'ecco', t: 'Ecco', d: 'Concept', y: '2021', meta: ['Apparel concept', 'Design'], shots: [
-      ['ecco-back', 'Back'], ['ecco-front', 'Front']] },
+      ['ecco-back', 'Back']] },
   ];
   // the work is split into channels; projects keep their order inside each channel and are numbered straight through
   // only channels that hold work are on the dial; a project not listed here is Apparel
@@ -520,7 +518,7 @@ document.body.classList.add('on-field', 'tv');
   const CH = CH_ALL.filter(c => P.some(p => (CH_OF[p.s] || 'apparel') === c.id));
   P.forEach(p => p.c = CH.findIndex(c => c.id === (CH_OF[p.s] || 'apparel')));
   // Motion pieces: name -> [file, seconds, has sound]. The poster is the image of the same name in M (that also gives the size and the thumbnail).
-  const V = { 'd420-reel': ['video/d420-reel.mp4', 22], 'ry-r-patron': ['video/ry-r-patron.mp4', 12.5] };
+  const V = { 'd420-reel': ['video/d420-reel.mp4', 22] };
   P.sort((a, b) => a.c - b.c);
   P.forEach((p, k) => p.n = String(k + 1).padStart(2, '0'));
   // full-bleed printed matter (no plain background to take out) gets a hairline paper edge
@@ -592,11 +590,11 @@ document.body.classList.add('on-field', 'tv');
   // ---- the landing: every strong piece at once, on one endless table you can grab. Garments float as cut-outs;
   // branding pieces sit as cards. They alternate column by column, so clothing and identity always share the screen.
   const GARMENTS = ['summit-nitm', 'soviet-shhhh', 'safeplace-tee', 'july-smile', 'digital-jesus', 'love-n-hate', 'reborn-tee', 'soviet-sweater',
-    'summit-thankyou', 'july-summ1t', 'keagan', 'ecco-back', 'summit-sun-back', 'soviet-velour', 'july-file', 'soviet-pressure', 'summit-smile',
-    'safeplace-art', 'summit-cmyj', 'july-summ1t-art', 'ecco-front', 'soviet-s0brazy'];
+    'summit-thankyou', 'july-summ1t', 'keagan', 'ecco-back', 'summit-sun-back', 'soviet-velour', 'july-file', 'soviet-pressure', 'summit-cmyj',
+    'soviet-s0brazy'];
   const BOARDS = ['d420-cards', 'ry-sobre', 'sp-crown', 'ry-hoodie', 'd420-passes', 'sp-portrait', 'ry-mesa', 'd420-smoke', 'sp-raptor', 'ry-flatlay',
-    'd420-stickers', 'sp-depot', 'ry-espalda', 'd420-cover', 'sp-cap', 'ry-hoja', 'd420-tray', 'sp-trail', 'd420-system', 'sp-posters', 'ry-marcas',
-    'd420-ledger', 'sp-seal', 'd420-script', 'd420-palette', 'sp-trims'];
+    'd420-stickers', 'sp-depot', 'ry-espalda', 'd420-system', 'sp-cap', 'ry-hoja', 'd420-tray', 'sp-trail', 'ry-marcas', 'd420-ledger',
+    'sp-seal', 'ry-apps'];
   const at = n => { const k = P.findIndex(p => p.shots.some(sh => sh[0] === n)); return k < 0 || !M[n] ? null : { n, k, j: P[k].shots.findIndex(sh => sh[0] === n) }; };
   const TILES = (() => {
     const g = GARMENTS.map(at).filter(Boolean), b = BOARDS.map(at).filter(Boolean), out = [];
@@ -604,7 +602,6 @@ document.body.classList.add('on-field', 'tv');
     return out;
   })();
   const NPIECES = P.reduce((a, p) => a + p.shots.length, 0);
-  const COLS = 8, CROWS = Math.ceil(TILES.length / COLS);
   const HOVER = matchMedia('(hover: hover) and (pointer: fine)');
   const rnd = i => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -621,14 +618,17 @@ document.body.classList.add('on-field', 'tv');
     const W = innerWidth, H = innerHeight, mob = W < 700;
     // the block of cells must cover the screen with room to spare when it tilts; it wraps in both directions
     const E = Math.round(.08 * Math.max(W, H)) + 40;
-    const cw = Math.max(mob ? 156 : W < 1100 ? 236 : 286, Math.ceil((W + 2 * E) / (COLS - 1)));
-    const ch = Math.max(Math.round(cw * 1.12), Math.ceil((H + 2 * E) / (CROWS - 1)));
+    // a tall screen lays the pieces out in a narrow block (garments and cards checkered), a wide one in a broad block (in alternating columns)
+    const cols = W < H ? 5 : 8, rows = Math.ceil(TILES.length / cols);
+    const cw = Math.max(mob ? 156 : W < 1100 ? 236 : 286, Math.ceil((W + 2 * E) / (cols - 1)));
+    const ch = Math.max(Math.round(cw * 1.12), Math.ceil((H + 2 * E) / (rows - 1)));
     if (first || !cv.tiles.length) {
       cvIn.innerHTML = TILES.map(tileHTML).join('');
-      cv.tiles = [...cvIn.children].map((el, i) => ({ el, box: el.firstChild, img: el.querySelector('img'), i, c: i % COLS, r: (i / COLS) | 0, d: .45 + rnd(i) * .55, x: 0, y: 0 }));
-    } else if (cw === cv.cw && ch === cv.ch) return;
+      cv.tiles = [...cvIn.children].map((el, i) => ({ el, box: el.firstChild, img: el.querySelector('img'), i, d: .45 + rnd(i) * .55, x: 0, y: 0 }));
+    } else if (cw === cv.cw && ch === cv.ch && cols === cv.cols) return;
+    cv.tiles.forEach(t => { t.c = t.i % cols; t.r = (t.i / cols) | 0; });
     if (cv.cw) { cv.x *= cw / cv.cw; cv.y *= ch / cv.ch; }
-    Object.assign(cv, { cw, ch, E, BW: cw * COLS, BH: ch * CROWS });
+    Object.assign(cv, { cw, ch, E, cols, BW: cw * cols, BH: ch * rows });
     cv.tiles.forEach(t => {
       const x = TILES[t.i], [w0, h0] = M[x.n], cut = M[x.n][3];
       // garments float large, a little more or less from one to the next; cards keep a margin so the table breathes
@@ -777,7 +777,7 @@ document.body.classList.add('on-field', 'tv');
   const slotRow = P.map((p, k) => P.slice(0, k).filter(q => q.c === p.c).length);
   const ROWS = Math.max(...CH.map((c, i) => P.filter(p => p.c === i).length));
   ls.style.setProperty('--n', CH.length);
-  ls.innerHTML = P.map((p, k) => `<li style="grid-column:${p.c + 1};grid-row:${slotRow[k] + 1}"><a class="row cell" href="#/work/${p.s}" data-k="${k}" data-ch="${CH[p.c].id}" aria-label="${esc(p.t)}, ${esc(p.d)}, ${p.y}, ${p.shots.length} pieces">` +
+  ls.innerHTML = P.map((p, k) => `<li style="grid-column:${p.c + 1};grid-row:${slotRow[k] + 1}"><a class="row cell" href="#/work/${p.s}" data-k="${k}" data-ch="${CH[p.c].id}" aria-label="${esc(p.t)}, ${esc(p.d)}, ${p.y}, ${p.shots.length} piece${p.shots.length === 1 ? "" : "s"}">` +
     `<span class="c-a" aria-hidden="true">${artHTML(coverOf(p), .94)}</span><span class="c-tx"><span class="c-t title">${esc(p.t)}</span>` +
     `<span class="c-m mono"><span><span class="r-n">${p.n}</span><span class="c-d"> · ${esc(p.d)}</span> · ${p.y}</span><span class="c-r" aria-hidden="true">${count(p)}</span></span></span></a></li>`).join('') +
     // a short channel ends with one off-air slot, so it reads as the end of the schedule, not a gap
