@@ -599,10 +599,12 @@ document.body.classList.add('on-field', 'tv');
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const pad = n => String(n).padStart(2, '0');
-  const url = (n, w) => `img/${n}-${w}.webp`;
+  const REV = { 'soviet-pressure': 2, 'keagan': 2 };   // re-cut images: a new address so no browser keeps the old copy
+  const rev = n => REV[n] ? '?v=' + REV[n] : '';
+  const url = (n, w) => `img/${n}-${w}.webp${rev(n)}`;
   const srcset = n => M[n][2].map(w => `${url(n, w)} ${w}w`).join(', ');
   // for a magnified piece: past the largest web size, the full-resolution master joins the set
-  const zoomSet = (n, need) => srcset(n) + (M[n][2].at(-1) < M[n][0] && need > M[n][2].at(-1) ? `, img/m/${n}.webp ${M[n][0]}w` : '');
+  const zoomSet = (n, need) => srcset(n) + (M[n][2].at(-1) < M[n][0] && need > M[n][2].at(-1) ? `, img/m/${n}.webp${rev(n)} ${M[n][0]}w` : '');
     const kind = n => (M[n][3] ? 'cut' : SHEETS.has(n) ? 'sheet' : '') + (M[n][4] ? ' ink-' + M[n][4] : '');   // ink-k / ink-w: needs a glow on the opposite screen
   const idx = s => P.findIndex(p => p.s === s);
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
