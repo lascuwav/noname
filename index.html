@@ -1042,9 +1042,10 @@ void main() {
   float tear = smoothstep(.055, 0., uv.y) * u_m;                            // head-switching tear at the bottom
   uv.x += tear * (vnoise(vec2(uv.y * 150., u_t * 12.)) - .5) * .1;
   vec3 c = pick(uv), gh = vec3(0.);
-  for (int i = 0; i < 5; i++) {                                             // colour ghosting, each channel its own way
-    float k = float(i) - 3.;
-    gh += vec3(pick(uv + vec2(k * .0011, 0.)).r, pick(uv + vec2((k + 2.) * .0026, 0.)).g, pick(uv + vec2((k - 3.) * .0017, 0.)).b);
+  for (int i = 0; i < 5; i++) {                                             // colour ghosting: red smears one way, green and blue together
+    float k = float(i) - 2.;                                                // the other, so the edges split red / cyan like the rest of the site
+    float o = mix(-.0016, .0016, u_lt);                                     // light ink and dark light mirror, so red stays on the left
+    gh += vec3(pick(uv + vec2((k - 2.5) * o, 0.)).r, pick(uv + vec2((k + 2.5) * o, 0.)).gb);
   }
   c = (c + gh * .11) * .8;
   c = mix(c, c.gbr, tear * .9);
