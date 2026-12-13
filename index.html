@@ -282,11 +282,11 @@
      scanlines, grain, a rolling band and rounded tube corners over everything; the name is sliced into
      scan rows with colour ghosting, as on the entry screen; a camcorder readout sits in the corners.
      The work keeps its own colour. One palette in both themes. */
-  body.on-field { --paper: #e8eae4; --ink: #0d0e0d; --mute: #5f645e; --line: #c4c8c1; --hi: #dadcd5; color-scheme: light; }
-  html:has(body.on-field) { background: #e8eae4; }
+  body.tv { --paper: #e8eae4; --ink: #0d0e0d; --mute: #5f645e; --line: #c4c8c1; --hi: #dadcd5; color-scheme: light; }
+  html:has(body.tv) { background: #e8eae4; }
   .on-field #field { background: radial-gradient(120% 95% at 50% 45%, #f6f7f2 0%, #e6e8e2 55%, #c9ccc4 100%); }
-  .on-field .hd { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
-  .on-field .theme { display: none; }
+  .tv .hd { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
+  .tv .theme { display: none; }
   .on-field .mark { color: #0d0e0d; text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75);
     -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
   /* now and then a scan row slips, one letter at a time */
@@ -295,17 +295,21 @@
   .on-field .tick { font: 400 21px/1 'VT323', var(--mono); letter-spacing: .08em; margin-top: 22px;
     text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
   .on-field .tip { font: 400 20px/1 'VT323', var(--mono); letter-spacing: .06em; padding: 6px 9px 4px; }
-  .on-field .mode { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .08em; }
-  .on-field .mode a { padding: 10px 16px 8px; }
-  .osd { position: fixed; z-index: 9; bottom: calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 6px; pointer-events: none;
+  .tv .mode { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .08em; }
+  .tv .mode a { padding: 10px 16px 8px; }
+  .osd { display: none; position: fixed; z-index: 41; bottom: calc(20px + env(safe-area-inset-bottom)); gap: 6px; pointer-events: none;
     font: 400 22px/1 'VT323', var(--mono); letter-spacing: .08em; color: #0d0e0d; text-shadow: -1px 0 rgba(255, 30, 70, .45), 1px 0 rgba(0, 190, 230, .45); }
+  .tv .osd { display: grid; }
   .osd-l { left: var(--m); }
+  .o-idx, .on-field .o-idx { display: none; }
+  .tv:not(.on-field) .o-idx { display: inline; }
+  .tv:not(.on-field) .o-play { display: none; }
   .osd-r { right: var(--m); text-align: right; }
   .blink { animation: blink 1s steps(1, end) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
   .crt { display: none; position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; border-radius: clamp(12px, 2.6vw, 34px);
     box-shadow: 0 0 0 80px #000, inset 0 0 12vmin rgba(20, 24, 20, .32); }
-  .on-field .crt { display: block; }
+  .tv .crt { display: block; }
   .crt::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, .085) 2px 3px); }
   .grain { position: absolute; inset: -60px; background: var(--noise) 0 0 / 160px; opacity: .07; animation: grain .9s steps(1, end) infinite; }
   @keyframes grain { 0% { transform: none; } 20% { transform: translate(-37px, 21px); } 40% { transform: translate(23px, -41px); } 60% { transform: translate(-13px, 47px); } 80% { transform: translate(41px, 9px); } }
@@ -317,6 +321,17 @@
   #field.boot-on #cols { animation: tube .55s cubic-bezier(.2, .9, .25, 1) both .08s; }
   @keyframes boot { 0%, 15% { opacity: 1; transform: none; } 100% { opacity: 1; transform: scaleY(0); } }
   @keyframes tube { from { transform: scale(1.04, .004); } }
+
+  /* the list is the same screen, read as a tape index: VT323 readouts, the chosen row lit as an inverted bar */
+  .tv .w-h { text-shadow: -.025em 0 rgba(255, 20, 60, .75), .025em 0 rgba(0, 190, 235, .75);
+    -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
+  .tv #list .mono { font: 400 19px/1.05 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .35), 1px 0 rgba(0, 190, 230, .35); }
+  .tv .r-t { text-shadow: -.02em 0 rgba(255, 20, 60, .5), .02em 0 rgba(0, 190, 235, .5); }
+  .tv .row { transition: none; }
+  .tv .row.on { background: var(--ink); color: var(--paper); }
+  .tv .row.on .mono { color: #b5bab3; }
+  .tv .row.on .r-n { color: var(--paper); }
+  .tv .ls { border-top-width: 2px; }
 
   /* ---------- below desktop ---------- */
   @media (max-width: 1023px) {
@@ -384,10 +399,10 @@
     <div class="tick mono" role="group" aria-label="Designer and DJ in Madrid: contact"><div class="tick-run"><span class="tick-set"><span>Designer &amp; DJ</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><span>Madrid</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="mailto:juanlascuraincontact@gmail.com">juanlascuraincontact@gmail.com</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="https://x.com/pelitrolio" target="_blank" rel="noopener">@pelitrolio</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg></span><span class="tick-set" aria-hidden="true"><span>Designer &amp; DJ</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><span>Madrid</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="mailto:juanlascuraincontact@gmail.com" tabindex="-1">juanlascuraincontact@gmail.com</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="https://x.com/pelitrolio" target="_blank" rel="noopener" tabindex="-1">@pelitrolio</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg></span></div></div>
   </div>
   <div class="tip mono" id="tip" aria-hidden="true"></div>
-  <div class="osd osd-l" aria-hidden="true"><span><span class="blink">▶</span> PLAY</span><span class="osd-2">SP</span></div>
-  <div class="osd osd-r" aria-hidden="true"><span id="osdT">0:00:00</span><span class="osd-2" id="osdD"></span></div>
   <i class="boot" aria-hidden="true"></i>
 </section>
+<div class="osd osd-l" aria-hidden="true"><span><span class="o-play"><span class="blink">▶</span> PLAY</span><span class="o-idx">INDEX <span id="osdI">01</span></span></span><span class="osd-2">SP</span></div>
+<div class="osd osd-r" aria-hidden="true"><span id="osdT">0:00:00</span><span class="osd-2" id="osdD"></span></div>
 <div class="crt" aria-hidden="true"><i class="grain"></i><i class="band"></i></div>
 
 <main id="list" hidden aria-labelledby="workH">
@@ -422,7 +437,7 @@
 <p class="vh" aria-live="polite" id="live"></p>
 
 <script>
-document.body.classList.add('on-field');
+document.body.classList.add('on-field', 'tv');
 (() => {
   // name: [width, height, available widths, transparent cut-out?]
   const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-nitm-d":[1663,603,[400,800,1400,1663],0],"summit-sun-front":[2898,2655,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"summit-range":[3840,3840,[400,800,1400,2400],0],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-shhhh-d":[1170,826,[400,800,1170],0],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-smile-d":[1164,770,[400,800,1164],0],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-file-art":[3629,2162,[400,800,1400,2400],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"reborn-tee-d":[1661,1405,[400,800,1400,1661],0],"reborn-tags":[3000,3000,[400,800,1400,2400],0],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"safeplace-art":[6000,6000,[400,800,1400,2400],0],"safeplace-art-d":[2520,2400,[400,800,1400,2520],0],"ecco-back":[2090,1668,[400,800,1400,2090],1],"ecco-front":[2091,1653,[400,800,1400,2091],1],"ecco-front-d":[460,264,[400,460],0],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"digital-jesus-d":[855,824,[400,855],0],"keagan":[1977,1694,[400,800,1400,1977],1],"looped":[2160,2700,[400,800,1400,2160],0],"looped-d":[1814,594,[400,800,1400,1814],0],"boiler-crew":[2160,3840,[400,800,1400,2160],0],"boiler-crew-d":[1728,1075,[400,800,1400,1728],0],"golden-circle":[2160,3840,[400,800,1400,2160],0],"golden-circle-d":[2074,999,[400,800,1400,2074],0],"cheres-carmona":[941,1672,[400,800,941],0]};
@@ -665,6 +680,7 @@ document.body.classList.add('on-field');
   let pvTok = 0, pvK = -1;
   function preview(k, force) {
     rows.forEach((r, i) => r.classList.toggle('on', i === k));
+    $('#osdI').textContent = P[k].n;
     if (k === pvK && !force) return; pvK = k;
     if (!pvBox.clientWidth) return;
     const p = P[k], n = p.shots[0][0], tok = ++pvTok;
@@ -903,6 +919,7 @@ document.body.classList.add('on-field');
         else v.hidden = true;
       });
       document.body.classList.toggle('on-field', name === 'field');
+      document.body.classList.toggle('tv', name === 'field' || name === 'list');
       if (name === 'field') { if (innerWidth !== builtW) buildField(); else nameZone(); startField(); Promise.all([fontsReady, gateDone]).then(intro); }
       else if (!leavingField) stopField(); else setTimeout(stopField, 340);
       if (name === 'case') {
@@ -1147,7 +1164,7 @@ void main() {
     $('#osdD').textContent = `${MON[now.getMonth()]} ${pad(now.getDate())} ${now.getFullYear()}`;
     let t0 = null; gateDone.then(() => t0 = performance.now());
     setInterval(() => {
-      if (t0 == null || field.hidden) return;
+      if (t0 == null || !document.body.classList.contains('tv')) return;
       const s = Math.floor((performance.now() - t0) / 1000);
       tT.textContent = `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
     }, 250);
