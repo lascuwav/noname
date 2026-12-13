@@ -213,7 +213,7 @@
   .cs-t { font-size: clamp(30px, 3.4vw, 52px); }
   .cs-m { margin-top: 9px; color: var(--mute); }
   .cs-m span + span::before { content: ' · '; }
-  .stage { position: fixed; z-index: 2; top: calc(var(--hd) + 112px); bottom: 96px; left: 132px; right: 132px; touch-action: pan-y; }
+  .stage { position: fixed; z-index: 2; top: calc(var(--hd) + 112px); bottom: 118px; left: 132px; right: 132px; touch-action: pan-y; }
   .zoom { position: absolute; inset: 0; cursor: zoom-in; }
   .zoom:focus-visible { outline-offset: -2px; }
   /* in-place zoom: the same picture, magnified inside the stage; the pointer (or a finger) moves around it */
@@ -265,10 +265,31 @@
   .cs-n button:active:not(:disabled) { transform: scale(.92); }
   .cs-n button:disabled { opacity: .3; cursor: default; }
   .cs-n .cnt { color: var(--ink); min-width: 7.5ch; text-align: center; margin: 0 2px; }
+  .deck button { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .deck .pp { font-size: 15px; }
+  .tp-row .snd { flex: none; padding: 5px 8px 3px; border: 1.5px solid var(--ink); color: var(--ink); text-transform: uppercase; font: inherit; }
+  .tp-row .snd[aria-pressed="true"], .tp-row .snd:hover { background: var(--bar); color: var(--bar-ink); text-shadow: none; }
+  /* the tape: a counter, a bar with a notch per piece, the played part lit */
+  .tp-row { position: fixed; z-index: 4; left: 132px; right: 132px; bottom: 78px; display: flex; align-items: center; gap: 14px; color: var(--mute); }
+  .tp-row .rd { flex: none; width: 104px; white-space: nowrap; color: var(--ink); }
+  .tp-row .rd b { font-weight: 400; }
+  .tp-row .rd-t { flex: none; min-width: 7ch; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .tape { --p: 0; position: relative; flex: 1; height: 22px; cursor: pointer; touch-action: none; }
+  .tape::before { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--line); }
+  .tp-fill { position: absolute; left: 0; top: 10px; height: 2px; width: 100%; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--p)); }
+  .tp-seg { position: absolute; top: 6px; width: 1.5px; height: 10px; background: var(--mute); }
+  .tp-seg:first-child { display: none; }
+  .tp-head { position: absolute; top: 3px; left: calc(var(--p) * 100%); width: 3px; height: 16px; margin-left: -1.5px; background: var(--ink); }
+  .tape:hover .tp-head { transform: scaleX(1.6); }
+  .th.vid::before { content: '▶'; position: absolute; z-index: 1; right: 2px; bottom: 2px; padding: 2px 3px 1px; font: 400 12px/1 'VT323', var(--mono); background: var(--bar); color: var(--bar-ink); }
+  .layer video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  /* scanning: the picture tears and rolls like a tape at speed */
+  .tv .stage.ff::after { animation: trk .26s linear infinite; }
+  .stage.ff .layer { transform: skewX(-1.2deg); }
   /* ordered arrival: name, credits, the work, then the controls */
   .case-in .cs-t { animation: wide .44s var(--ease) both; }
   .case-in .cs-m { animation: up .28s var(--ease) both .12s; }
-  .case-in .strip, .case-in .cs-bot { animation: fade .3s var(--ease) both .3s; }
+  .case-in .strip, .case-in .cs-bot, .case-in .tp-row { animation: fade .3s var(--ease) both .3s; }
   @keyframes wide { from { opacity: 0; font-stretch: 62%; letter-spacing: .02em; } }
   @keyframes up { from { opacity: 0; transform: translateY(6px); } }
   @keyframes fade { from { opacity: 0; } }
@@ -388,7 +409,7 @@
   [data-theme="dark"] .tv .mode i, [data-theme="dark"] .tv .tip { box-shadow: inset 0 0 0 1px var(--line); }
 
   /* channels: three deck buttons over the list */
-  .chs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .chs { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
   .ch { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2px 10px; padding: 9px 12px 8px; border: 1.5px solid var(--line); text-align: left;
     font: 400 19px/1 'VT323', var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
   .ch-n { grid-column: 1 / -1; font-size: 16px; }
@@ -417,6 +438,7 @@
   .tv #case .mono { font: 400 19px/1.05 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .35), 1px 0 rgba(0, 190, 230, .35); }
   .tv #case .cs-bot.lab { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .4), 1px 0 rgba(0, 190, 230, .4); }
   .tv #case .cs-n .cnt { font-size: 24px; color: var(--ink); }
+  .tv #case .tp-row { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .4), 1px 0 rgba(0, 190, 230, .4); }
   .tv .cs-n button { border-color: var(--ink); font: 400 24px/1 'VT323', var(--mono); }
   .tv .cs-n button:hover:not(:disabled) { background: var(--bar); color: var(--bar-ink); }
   body.tv:has(#case:not([hidden])) .hd::after { display: none; }   /* nothing scrolls here: keep the header fade off the title */
@@ -452,14 +474,17 @@
     .in-g > :first-child { grid-column: 1 / -1; }
   }
   @media (max-width: 899px) {
-    .stage { top: calc(var(--hd) + 96px); bottom: 176px; left: var(--m); right: var(--m); }
+    .stage { top: calc(var(--hd) + 96px); bottom: 206px; left: var(--m); right: var(--m); }
+    .tp-row { left: var(--m); right: var(--m); bottom: calc(146px + env(safe-area-inset-bottom)); gap: 10px; }
+    .tp-row .rd { width: 28px; } .tp-row .rd #rdW { display: none; }
     .vcap { left: 0; top: 100%; margin: 8px 0 0; writing-mode: horizontal-tb; }
     .strip { left: 0; right: 0; top: auto; bottom: calc(76px + env(safe-area-inset-bottom)); transform: none; flex-direction: row; justify-content: safe center;
       padding: 2px var(--m) 10px; gap: 10px; max-height: none; overflow-x: auto; }
     .th { width: 52px; height: 52px; }
     .th::after { top: auto; left: 0; right: 0; bottom: -8px; width: auto; height: 2px; transform: scaleX(0); }
     .cs-bot { gap: 10px; }
-    .cs-n .lbl { display: none; }
+    .deck button { width: 40px; }
+    .deck .cnt { min-width: 5.5ch; }
   }
   @media (max-width: 599px) {
     .row { grid-template-columns: 3ch minmax(0, 1fr) auto; column-gap: 12px; padding: 16px 2px; min-height: 0; align-items: start; }
@@ -584,9 +609,14 @@ document.body.classList.add('on-field', 'tv');
       ['ecco-front', 'Front'], ['ecco-back', 'Back']] },
   ];
   // the work is split into channels; projects keep their order inside each channel and are numbered straight through
-  const CH = [{ id: 'apparel', t: 'Apparel' }, { id: 'flyers', t: 'Flyers' }];
-  const CH_OF = { 'boiler-crew': 1, 'golden-circle': 1, 'looped': 1 };
-  P.forEach(p => p.c = CH_OF[p.s] || 0);
+  // only channels that hold work are on the dial; a project not listed here is Apparel
+  const CH_ALL = [{ id: 'apparel', t: 'Apparel' }, { id: 'flyers', t: 'Flyers' }, { id: 'identity', t: 'Identity' }, { id: 'motion', t: 'Motion' }];
+  const CH_OF = { 'boiler-crew': 'flyers', 'golden-circle': 'flyers', 'looped': 'flyers' };
+  const CH = CH_ALL.filter(c => P.some(p => (CH_OF[p.s] || 'apparel') === c.id));
+  P.forEach(p => p.c = CH.findIndex(c => c.id === (CH_OF[p.s] || 'apparel')));
+  // Motion pieces: name -> [file, seconds]. The poster is the image of the same name in M (that also gives the size and the thumbnail).
+  const V = {};
+  const IMG_T = 6;   // on the tape, a still holds for this many seconds
   P.sort((a, b) => a.c - b.c);
   P.forEach((p, k) => p.n = String(k + 1).padStart(2, '0'));
   // full-bleed printed matter (no plain background to take out) gets a hairline paper edge
@@ -869,7 +899,7 @@ document.body.classList.add('on-field', 'tv');
   let sel = 0, ch = 0;
   chs.innerHTML = CH.map((c, i) => `<button type="button" role="tab" class="ch" id="ch${i}" data-c="${i}" aria-controls="ls">` +
     `<span class="ch-n">CH ${pad(i + 1)}</span><span class="ch-t">${c.t}</span><span class="ch-c">${P.filter(p => p.c === i).length}</span></button>`).join('');
-  const tabs = $$('.ch', chs);
+  const tabs = $$('.ch', chs); chs.style.setProperty('--n', CH.length);
   // switching channel: only that channel's projects show, its first one previews, and the picture rolls like a tuner
   function setCh(c, { pick = true, zap = true } = {}) {
     ch = c;
@@ -957,6 +987,13 @@ document.body.classList.add('on-field', 'tv');
     const p = P[cs.k], [w, h] = fit(n), el = document.createElement('div');
     el.className = `layer ${kind(n)}`; el.dataset.n = n;
     el.style.width = w + 'px'; el.style.height = h + 'px';
+    if (V[n] && !lo) {
+      const v = document.createElement('video'); v.muted = muted; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', '');
+      v.poster = url(n, M[n][2][Math.min(2, M[n][2].length - 1)]); v.src = V[n][0]; v.setAttribute('aria-label', `${p.t}, ${c}`);
+      el.appendChild(v);
+      el.insertAdjacentHTML('beforeend', `<div class="vcap mono" aria-hidden="true">${esc(c)} <span>${pad(j + 1)}/${pad(p.shots.length)}</span></div>`);
+      return el;
+    }
     const im = new Image(); im.alt = `${p.t}, ${c}`; im.width = M[n][0]; im.height = M[n][1]; im.decoding = 'async';
     if (lo) im.src = url(n, M[n][2][0]);
     else { im.fetchPriority = 'high'; im.sizes = w + 'px'; im.srcset = srcset(n); im.src = url(n, M[n][2][Math.min(2, M[n][2].length - 1)]); }
@@ -964,7 +1001,11 @@ document.body.classList.add('on-field', 'tv');
     el.insertAdjacentHTML('beforeend', `<div class="vcap mono" aria-hidden="true">${esc(c)} <span>${pad(j + 1)}/${pad(p.shots.length)}</span></div>`);
     return el;
   }
-  const decoded = el => { const im = el.querySelector('img'); return im.decode ? im.decode() : new Promise((res, rej) => { im.onload = res; im.onerror = rej; }); };
+  const decoded = el => {
+    const v = el.querySelector('video');
+    if (v) return new Promise((res, rej) => { if (v.readyState >= 2) return res(); const to = setTimeout(res, 4000);
+      v.addEventListener('loadeddata', () => { clearTimeout(to); res(); }, { once: true }); v.addEventListener('error', () => { clearTimeout(to); rej(); }, { once: true }); });
+    const im = el.querySelector('img'); return im.decode ? im.decode() : new Promise((res, rej) => { im.onload = res; im.onerror = rej; }); };
   function missLayer(n, c) {
     const [w, h] = fit(n), el = document.createElement('div');
     el.className = 'layer miss mono'; el.style.width = w + 'px'; el.style.height = h + 'px';
@@ -975,19 +1016,27 @@ document.body.classList.add('on-field', 'tv');
     view.case.innerHTML =
       `<div class="cs-top"><h1 class="cs-t title">${esc(p.t)}</h1><div class="cs-m mono"><span>${p.n}</span><span>${p.d}</span><span>${p.y}</span>${p.meta.map(m => `<span>${esc(m)}</span>`).join('')}</div></div>` +
       `<figure class="stage" aria-label="Image viewer"><button type="button" class="zoom" aria-label="Zoom in" aria-pressed="false"></button><span class="busy" aria-hidden="true"></span></figure>` +
-      `<div class="strip" role="group" aria-label="Images in ${esc(p.t)}">${p.shots.map(([n, c], i) => `<button type="button" class="th" data-j="${i}" aria-label="Image ${i + 1}: ${esc(c)}">${artHTML(n, .92)}</button>`).join('')}</div>` +
+      `<div class="strip" role="group" aria-label="Images in ${esc(p.t)}">${p.shots.map(([n, c], i) => `<button type="button" class="th${V[n] ? ' vid' : ''}" data-j="${i}" aria-label="Image ${i + 1}: ${esc(c)}">${artHTML(n, .92)}</button>`).join('')}</div>` +
+      `<div class="tp-row mono"><span class="rd" aria-hidden="true"><b id="rdS">❚❚</b> <span id="rdW">PAUSE</span></span><div class="tape" id="tape" aria-hidden="true">` +
+        `${(() => { let t = 0; const tot = p.shots.reduce((a, [n]) => a + (V[n] ? V[n][1] : IMG_T), 0); return p.shots.map(([n]) => { const d = V[n] ? V[n][1] : IMG_T, x = t / tot; t += d; return `<i class="tp-seg" style="left:${(x * 100).toFixed(3)}%"></i>`; }).join(''); })()}` +
+        `<i class="tp-fill"></i><i class="tp-head"></i></div><span class="rd-t" id="rdT">0:00:00</span><button type="button" class="snd" id="csSnd" hidden aria-pressed="false">Sound</button></div>` +
       `<div class="cs-bot lab"><a href="#/work"><span class="mono">Back to</span><span><span class="u">← Index</span></span></a>` +
-        `<div class="cs-n"><span class="mono lbl">Image</span><button type="button" data-step="-1" aria-label="Previous image">←</button><span class="cnt mono" id="csCnt"></span><button type="button" data-step="1" aria-label="Next image">→</button></div>` +
+        `<div class="cs-n deck"><button type="button" data-d="-1" aria-label="Previous (hold to rewind)">◀◀</button><button type="button" class="pp" id="csPlay" aria-label="Play">▶</button>` +
+        `<button type="button" data-d="1" aria-label="Next (hold to fast-forward)">▶▶</button><span class="cnt mono" id="csCnt"></span></div>` +
         `<a href="#/work/${nx.s}" aria-label="Next project: ${esc(nx.t)}"><span class="mono">Next project</span><span><span class="u">Next<span class="nx-t">: ${esc(nx.t)}</span></span> →</span></a></div>`;
     document.title = `${p.t} — LASCU`;
-    cs = { k, j: -1, tok: 0, shown: null };
+    let t = 0; const seg = p.shots.map(([n]) => { const a = t; t += V[n] ? V[n][1] : IMG_T; return [a, t]; });
+    cs = { k, j: -1, tok: 0, shown: null, seg, total: t, pos: 0, play: false };
+    setPlay(false);
     fitAll($('.strip', view.case));
     show(j, { first: true, from });
   }
   // The gallery. The current image stays on stage until the incoming one is decoded; the most recent choice wins.
-  function show(j, { first = false, from = null } = {}) {
+  function show(j, { first = false, from = null, pos = null } = {}) {
     const p = P[cs.k]; j = Math.max(0, Math.min(p.shots.length - 1, j));
-    if (j === cs.j && !first) return;
+    if (j === cs.j && !first) { if (pos != null) { cs.pos = pos; syncVideo(); paintTape(); } return; }
+    cs.pos = pos != null ? pos : cs.seg[j][0];
+    $$('video', view.case).forEach(v => v.pause());
     const dir = cs.j < 0 ? 1 : Math.sign(j - cs.j) || 1, tok = ++cs.tok, [n, c] = p.shots[j];
     cs.j = j; unzoom();
     // immediate feedback on the controls, before any pixels arrive
@@ -995,8 +1044,8 @@ document.body.classList.add('on-field', 'tv');
     ths.forEach((b, i) => { b.setAttribute('aria-current', i === j); b.classList.toggle('loading', i === j); b.setAttribute('aria-label', `Image ${i + 1}: ${p.shots[i][1]}${i === j ? ', shown: press to zoom' : ''}`); });
     const on = ths[j]; if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     $('#csCnt').textContent = `${pad(j + 1)} / ${pad(p.shots.length)}`;
-    $('[data-step="-1"]', view.case).disabled = j === 0;
-    $('[data-step="1"]', view.case).disabled = j === p.shots.length - 1;
+    $('[data-d="1"]', view.case).disabled = j === p.shots.length - 1;
+    $('#csSnd').hidden = !V[n]; paintTape();
     history.replaceState(history.state, '', `#/work/${p.s}/${j + 1}`);
 
     const stage = $('.stage', view.case), zoom = $('.zoom', stage), hi = makeLayer(n, c, j, false);
@@ -1011,7 +1060,10 @@ document.body.classList.add('on-field', 'tv');
         olds.forEach(o => { o.style.setProperty('--dir', dir); o.classList.add('leave'); setTimeout(() => o.remove(), 220); });
       } else { zoom.appendChild(el); olds.forEach(o => o.remove()); }
       $('#live').textContent = `${c}, image ${j + 1} of ${p.shots.length}`; cs.shown = j;
+      startVid(el);
     };
+    // motion plays when it comes up
+    const startVid = el => { const v = el.querySelector('video'); if (!v) return; syncVideo(v); if (!reduce() && !cs.play && !scan && !scrub) setPlay(true); else if (cs.play) v.play().catch(() => {}); };
     let lo = null;
     if (first) {
       // first image: the small version at full size at once (usually cached from the field), sharpened in place
@@ -1029,7 +1081,7 @@ document.body.classList.add('on-field', 'tv');
       if (tok !== cs.tok) return;
       settle();
       if (lo && lo.isConnected) {
-        hi.style.opacity = '0'; zoom.appendChild(hi);
+        hi.style.opacity = '0'; zoom.appendChild(hi); startVid(hi);
         requestAnimationFrame(() => { hi.style.transition = 'opacity .2s'; hi.style.opacity = ''; setTimeout(() => lo.remove(), 220); });
       } else put(hi, !first);
       warmAround(j);
@@ -1054,9 +1106,11 @@ document.body.classList.add('on-field', 'tv');
     });
   }
   view.case.addEventListener('click', e => {
-    const b = e.target.closest('.th'); if (b) return +b.dataset.j === cs.j ? toggleZoom() : show(+b.dataset.j);   // the current thumbnail zooms the picture
-    const s = e.target.closest('[data-step]'); if (s) return show(cs.j + +s.dataset.step);
-    if (e.target.closest('.zoom') && !swiped && !zdragged) toggleZoom(e);
+    const b = e.target.closest('.th'); if (b) return +b.dataset.j === cs.j ? (curVideo() ? setPlay(!cs.play) : toggleZoom()) : show(+b.dataset.j);   // the current thumbnail zooms (or plays) the picture
+    if (e.target.closest('#csPlay')) return setPlay(!cs.play);
+    if (e.target.closest('#csSnd')) { muted = !muted; $$('video', view.case).forEach(v => v.muted = muted); paintSnd(); return; }
+    const d = e.target.closest('[data-d]'); if (d) { if (e.detail === 0) step(+d.dataset.d); return; }   // keyboard; pointers are handled below (tap or hold)
+    if (e.target.closest('.zoom') && !swiped && !zdragged) { if (curVideo()) setPlay(!cs.play); else toggleZoom(e); }
   });
   // swipe between images on touch screens
   let sw = null, swiped = false;
@@ -1066,6 +1120,91 @@ document.body.classList.add('on-field', 'tv');
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = true; show(cs.j + (dx < 0 ? 1 : -1)); }
   });
   view.case.addEventListener('pointercancel', () => { sw = null; });
+
+  /* ---------- the deck: the project is a tape. Stills hold for a few seconds, motion runs at its own length.
+     The counter and the bar show where you are; ▶ plays it through, ◀◀ ▶▶ step, and held they scan with the picture rolling. ---------- */
+  let muted = true, raf = 0, lastT = 0, scan = 0, holdD = null, flashT = 0, flashD = 0;
+  const SCAN = 7;   // tape seconds per second while scanning
+  const tc = x => { x = Math.max(0, Math.floor(x)); return `${Math.floor(x / 3600)}:${pad(Math.floor(x / 60) % 60)}:${pad(x % 60)}`; };
+  const curVideo = () => { const l = cs && curLayer(); return l ? l.querySelector('video') : null; };
+  const segAt = x => { const i = cs.seg.findIndex(([a, b]) => x < b); return i < 0 ? cs.seg.length - 1 : i; };
+  function syncVideo(v = curVideo()) {
+    if (!v || !cs) return; const t = Math.max(0, cs.pos - cs.seg[cs.j][0]);
+    const go = () => { if (Math.abs(v.currentTime - t) > .25) v.currentTime = Math.min(t, (v.duration || t + 1) - .05); };
+    if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true });
+  }
+  function paintTape() {
+    if (!cs) return; const tp = $('#tape'); if (!tp) return;
+    tp.style.setProperty('--p', Math.min(1, cs.pos / cs.total).toFixed(4));
+    $('#rdT').textContent = tc(cs.pos);
+    const d = scan || (performance.now() < flashT ? flashD : 0);
+    $('#rdS').textContent = d > 0 ? '▶▶' : d < 0 ? '◀◀' : cs.play ? '▶' : cs.pos >= cs.total - .01 ? '■' : '❚❚';
+    $('#rdW').textContent = d > 0 ? 'FF' : d < 0 ? 'REW' : cs.play ? 'PLAY' : cs.pos >= cs.total - .01 ? 'STOP' : 'PAUSE';
+    $('.stage', view.case).classList.toggle('ff', !!d);
+  }
+  function paintSnd() { const b = $('#csSnd'); if (b) { b.textContent = muted ? 'Sound' : 'Mute'; b.setAttribute('aria-pressed', String(!muted)); } }
+  function setPlay(on) {
+    if (!cs) return;
+    if (on && cs.pos >= cs.total - .05) { cs.pos = 0; show(0, { pos: 0 }); }   // at the end of the tape, play rewinds first
+    cs.play = on; if (on) unzoom();
+    const v = curVideo(); if (v) { if (on) { syncVideo(v); v.play().catch(() => {}); } else v.pause(); }
+    const b = $('#csPlay'); if (b) { b.textContent = on ? '❚❚' : '▶'; b.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
+    paintTape(); paintSnd(); kick();
+  }
+  function kick() { if (!raf) { lastT = 0; raf = requestAnimationFrame(loop); } }
+  function loop(t) {
+    raf = 0; if (!cs || view.case.hidden) return;
+    const dt = lastT ? Math.min(.1, (t - lastT) / 1000) : 0; lastT = t;
+    const [a, b] = cs.seg[cs.j], v = curVideo();
+    if (scan) {
+      cs.pos = Math.max(0, Math.min(cs.total - .01, cs.pos + scan * dt * SCAN));
+      const j = segAt(cs.pos); if (j !== cs.j) show(j, { pos: cs.pos }); else if (v) syncVideo(v);
+    } else if (cs.play) {
+      if (v && !v.ended && v.readyState >= 2) cs.pos = a + Math.min(v.currentTime, b - a);
+      else if (!v) cs.pos += dt;
+      if ((v && v.ended) || (!v && cs.pos >= b)) {
+        if (cs.j < cs.seg.length - 1) show(cs.j + 1, { pos: b });
+        else { cs.pos = cs.total; setPlay(false); }
+      }
+    }
+    paintTape();
+    if (cs.play || scan || performance.now() < flashT) raf = requestAnimationFrame(loop); else lastT = 0;
+  }
+  // a tap steps; ◀◀ goes back to the start of this piece first, then to the one before
+  function step(d) {
+    if (d < 0 && cs.pos - cs.seg[cs.j][0] > 1.5) return show(cs.j, { pos: cs.seg[cs.j][0] });
+    show(cs.j + d);
+  }
+  function flash(d) { flashD = d; flashT = performance.now() + 320; paintTape(); kick(); }
+  view.case.addEventListener('mousedown', e => { if (e.target.closest('.deck button')) e.preventDefault(); });   // the deck never takes the focus from Space
+  view.case.addEventListener('pointerdown', e => {
+    const b = e.target.closest('[data-d]'); if (!b || b.disabled || e.button) return;
+    const d = +b.dataset.d; holdD = { d, on: false, t: setTimeout(() => { holdD.on = true; scan = d; unzoom(); kick(); }, 280) };
+    b.setPointerCapture(e.pointerId);
+  });
+  const release = e => {
+    if (!holdD) return; clearTimeout(holdD.t);
+    if (holdD.on) { scan = 0; syncVideo(); if (cs.play) { const v = curVideo(); if (v) v.play().catch(() => {}); } paintTape(); }
+    else if (e.type === 'pointerup') step(holdD.d);
+    holdD = null;
+  };
+  view.case.addEventListener('pointerup', release); view.case.addEventListener('pointercancel', release);
+  // the bar: press or drag anywhere on it to move along the tape
+  let scrub = null;
+  view.case.addEventListener('pointerdown', e => {
+    const tp = e.target.closest('#tape'); if (!tp || e.button) return;
+    e.preventDefault(); tp.setPointerCapture(e.pointerId); unzoom();
+    scrub = { tp, was: cs.play, x: e.clientX }; if (cs.play) { cs.play = false; const v = curVideo(); if (v) v.pause(); }
+    scrubTo(e.clientX);
+  });
+  function scrubTo(x) {
+    const r = scrub.tp.getBoundingClientRect(), to = Math.max(0, Math.min(1, (x - r.left) / r.width)) * (cs.total - .01);
+    flash(to > cs.pos ? 1 : -1);
+    const j = segAt(to); if (j !== cs.j) show(j, { pos: to }); else { cs.pos = to; syncVideo(); paintTape(); }
+  }
+  view.case.addEventListener('pointermove', e => { if (scrub) scrubTo(e.clientX); });
+  const endScrub = () => { if (!scrub) return; const w = scrub.was; scrub = null; if (w) setPlay(true); else paintTape(); };
+  view.case.addEventListener('pointerup', endScrub); view.case.addEventListener('pointercancel', endScrub);
 
   // zoom: click or tap the picture to magnify it where it is; move the mouse (or drag a finger) to look around; click, tap or Esc to let go
   let zm = null, zdragged = false;
@@ -1089,6 +1228,8 @@ document.body.classList.add('on-field', 'tv');
   function toggleZoom(e) {
     const st = stageEl(), l = curLayer(), b = st && $('.zoom', st); if (!st || !l) return;
     if (isZoomed()) return unzoom();
+    if (l.querySelector('video')) return;
+    if (cs.play) setPlay(false);   // looking closer pauses the tape
     const n = l.dataset.n, lw = l.offsetWidth, z = Math.min(3, Math.max(2, M[n][0] / lw)), need = lw * z * (devicePixelRatio || 1);
     zm = { z }; st.style.setProperty('--z', z.toFixed(3));
     // the sharpest source for the magnified size: past the largest web size, the full-resolution master
@@ -1138,8 +1279,9 @@ document.body.classList.add('on-field', 'tv');
     if (pk) { if (e.key === 'Escape') { if (pkz) pkUnzoom(); else closePeek(); } if (e.key === 'Tab') { e.preventDefault(); pkGo.focus(); } return; }
     if (!ov.hidden) { if (e.key === 'Escape') closeInfo(); return; }
     if (!view.case.hidden && cs) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); show(cs.j + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); show(cs.j - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(cs.j + 1); if (e.repeat) flash(1); }   // held: the tape scans
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(cs.j - 1); if (e.repeat) flash(-1); }
+      if (e.key === ' ' && !e.target.closest('button, a')) { e.preventDefault(); setPlay(!cs.play); }
       if (e.key === 'Escape') { if (isZoomed()) unzoom(); else go('#/work'); }
     }
   });
@@ -1162,6 +1304,7 @@ document.body.classList.add('on-field', 'tv');
 
   function route() {
     if (pk) closePeek(true);
+    $$('video', view.case).forEach(v => v.pause()); if (cs) cs.play = false; scan = 0;
     pvUnzoom();
     const h = location.hash || '#/';
     if (!history.state || !('from' in history.state)) history.replaceState({ ...(history.state || {}), from: lastHash }, '');
