@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LASCU — Juan Lascurain</title>
-<meta name="claude:search" content="A designer and DJ's portfolio site. A VHS-style entry screen opens onto a CRT screen (light or dark) where apparel graphics, flyers and artwork, cut out from their backgrounds, drift behind the name LASCU. The Work page is split into two channels: Apparel and Flyers. Visitors click a piece to open it in a centred viewer and click again to zoom into it in place, switch to a list of projects, or open the contact page. It looks like tape playback on an old television, with scanlines, colour ghosting and a camcorder readout.">
+<meta name="claude:search" content="A designer and DJ's portfolio site. A VHS-style entry screen opens onto a CRT screen (light or dark) where apparel graphics, flyers and artwork, cut out from their backgrounds, drift behind the name LASCU. The Work page is split into two channels: Apparel and Flyers. On the landing screen a click enlarges a piece in place, with a link to its project; on a project page a click zooms into the picture in place. Visitors can also switch to a list of projects, or open the contact page. It looks like tape playback on an old television, with scanlines, colour ghosting and a camcorder readout.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, flyers, visual identity and art direction.">
 <meta name="color-scheme" content="light dark">
@@ -142,6 +142,27 @@
   .tip { position: fixed; left: 0; top: 0; z-index: 7; pointer-events: none; padding: 5px 8px; background: var(--ink); color: var(--paper);
     white-space: nowrap; opacity: 0; transition: opacity .14s var(--ease); }
   .tip.on { opacity: 1; }
+
+  /* landing: a click lifts a piece out of the drift and enlarges it where you are; the tape pauses until you let go */
+  .peek { position: fixed; inset: 0; z-index: 46; cursor: zoom-out; -webkit-tap-highlight-color: transparent; }
+  .pk-art { position: absolute; transform-origin: 0 0; background: center / 100% 100% no-repeat; }
+  .pk-art img { width: 100%; height: 100%; opacity: 0; transition: opacity .2s var(--ease); }
+  .pk-art img.on { opacity: 1; }
+  .pk-bar { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: calc(100vw - 2 * var(--m));
+    display: flex; align-items: center; gap: 16px; padding: 8px 8px 8px 14px; background: var(--bar); color: var(--bar-ink); cursor: default; white-space: nowrap;
+    font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-transform: uppercase; animation: fade .2s var(--ease) .18s both; }
+  .pk-bar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .pk-bar a { flex: none; padding: 6px 10px 4px; border: 1.5px solid currentColor; }
+  .pk-bar a:hover { background: var(--bar-ink); color: var(--bar); }
+  .peek.closing .pk-bar { opacity: 0; transition: opacity .1s; animation: none; }
+  [data-theme="dark"] .pk-bar { box-shadow: inset 0 0 0 1px var(--line); }
+  body.peeking #field .tile, body.peeking #field .name { opacity: .07 !important; transition: opacity .3s var(--ease); }
+  body.peeking .mode, body.peeking .tip { opacity: 0 !important; pointer-events: none; }
+  #field .tile.lifted { opacity: 0 !important; transition: none; }
+  @media (max-width: 599px) {
+    .pk-bar { flex-direction: column; gap: 8px; white-space: normal; text-align: center; padding: 10px 12px; font-size: 20px; width: max-content; }
+    body.peeking .osd { opacity: 0; }
+  }
   /* entry: the name steps through a few widths once, always readable; then the line and the field arrive */
   .intro .mark span { animation: flick .5s steps(1, end) both; animation-delay: calc(var(--i) * 45ms); }
   @keyframes flick { 0% { font-stretch: 125%; } 22% { font-stretch: 62%; } 44% { font-stretch: 112%; font-weight: 600; } 66% { font-stretch: 75%; } 88% { font-stretch: 96%; } }
@@ -363,8 +384,8 @@
     font: 400 30px/1 'VT323', var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 
   /* pieces whose ink is near black glow faintly on the dark tube (near white: a soft shade on the light one) */
-  [data-theme="dark"] :is(.pv-box, .stage, .strip) .ink-k img { filter: drop-shadow(0 0 .6px rgba(238, 240, 234, .5)) drop-shadow(0 0 5px rgba(238, 240, 234, .07)); }
-  :root:not([data-theme="dark"]) :is(.pv-box, .stage, .strip) .ink-w img { filter: drop-shadow(0 0 1px rgba(13, 14, 13, .55)) drop-shadow(0 0 10px rgba(13, 14, 13, .14)); }
+  [data-theme="dark"] :is(.pv-box, .stage, .strip, .peek) .ink-k img { filter: drop-shadow(0 0 .6px rgba(238, 240, 234, .5)) drop-shadow(0 0 5px rgba(238, 240, 234, .07)); }
+  :root:not([data-theme="dark"]) :is(.pv-box, .stage, .strip, .peek) .ink-w img { filter: drop-shadow(0 0 1px rgba(13, 14, 13, .55)) drop-shadow(0 0 10px rgba(13, 14, 13, .14)); }
   .tv .ls { border-top-width: 2px; }
   .tv .theme { text-transform: uppercase; }
 
@@ -474,6 +495,8 @@
   <div class="tip mono" id="tip" aria-hidden="true"></div>
   <i class="boot" aria-hidden="true"></i>
 </section>
+<div class="peek" id="peek" hidden role="dialog" aria-modal="true" aria-label="Enlarged piece"><div class="pk-art" id="pkArt"><img alt="" id="pkImg" decoding="async"></div>
+  <p class="pk-bar"><span id="pkCap"></span><a id="pkGo" href="#/work">Open project →</a></p></div>
 <div class="osd osd-l" aria-hidden="true"><span><span class="o-play"><span class="blink">▶</span> PLAY</span><span class="o-idx">CH <span id="osdC">01</span> · <span id="osdI">01</span></span></span><span class="osd-2">SP</span></div>
 <div class="osd osd-r" aria-hidden="true"><span id="osdT">0:00:00</span><span class="osd-2" id="osdD"></span></div>
 <div class="crt" aria-hidden="true"><i class="grain"></i><i class="band"></i></div>
@@ -728,8 +751,53 @@ document.body.classList.add('on-field', 'tv');
     const t = e.target.closest('.tile'); if (!t) return;
     e.preventDefault();
     if (dragged) return;
-    pendingFrom = t.querySelector('img').getBoundingClientRect();
-    go(t.getAttribute('href'));
+    openPeek(t);
+  });
+
+  // the peek: the piece flies from its place in the drift to the middle of the screen, as large as fits, from a sharp source
+  const peek = $('#peek'), pkArt = $('#pkArt'), pkImg = $('#pkImg'), pkGo = $('#pkGo'), oPlay = $('.o-play'), playHTML = oPlay.innerHTML;
+  let pk = null;
+  function peekBox(n) {
+    const W = innerWidth, H = innerHeight, top = (W < 900 ? 52 : 56) + 18, bot = W < 600 ? 132 : 92, side = Math.max(16, W * .06);
+    const [w, h] = M[n], k = Math.min((W - 2 * side) / w, (H - top - bot) / h, 1), tw = w * k, th = h * k;
+    return { x: (W - tw) / 2, y: top + (H - top - bot - th) / 2, w: tw, h: th };
+  }
+  function openPeek(t) {
+    const k = +t.dataset.k, j = +t.dataset.j, [n, c] = P[k].shots[j], from = t.querySelector('img'), r = from.getBoundingClientRect(), b = peekBox(n);
+    stopField();
+    if (hot) { hot.classList.remove('hot'); hot = null; } field.classList.remove('hover'); tip.classList.remove('on');
+    pkArt.className = 'pk-art ' + kind(n);
+    Object.assign(pkArt.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px', backgroundImage: `url("${from.currentSrc || from.src}")` });
+    pkImg.classList.remove('on'); pkImg.onload = () => pkImg.classList.add('on');
+    pkImg.width = M[n][0]; pkImg.height = M[n][1]; pkImg.alt = `${P[k].t}, ${c}`; pkImg.sizes = Math.round(b.w) + 'px'; pkImg.srcset = srcset(n);
+    $('#pkCap').textContent = `${P[k].t} — ${c}`; pkGo.href = t.getAttribute('href');
+    peek.classList.remove('closing'); peek.hidden = false; document.body.classList.add('peeking'); t.classList.add('lifted');
+    oPlay.innerHTML = '❚❚ PAUSE'; pk = { t };
+    if (!reduce() && r.width) pkArt.animate([{ transform: `translate(${r.left - b.x}px, ${r.top - b.y}px) scale(${r.width / b.w}, ${r.height / b.h})` }, { transform: 'none' }],
+      { duration: 460, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    pkGo.focus({ preventScroll: true, focusVisible: false });
+  }
+  function closePeek(instant) {
+    if (!pk || peek.classList.contains('closing') && !instant) return;
+    const { t } = pk;
+    const done = () => {
+      if (pk && pk.t !== t) return; pk = null;
+      peek.hidden = true; peek.classList.remove('closing'); t.classList.remove('lifted'); oPlay.innerHTML = playHTML;
+      pkImg.removeAttribute('srcset'); pkImg.removeAttribute('src'); pkArt.style.backgroundImage = '';
+      if (!field.hidden) startField();
+    };
+    document.body.classList.remove('peeking');
+    const r = t.querySelector('img').getBoundingClientRect(), b = pkArt.getBoundingClientRect();
+    if (instant || reduce() || !r.width) { pkArt.getAnimations().forEach(a => a.cancel()); return done(); }
+    peek.classList.add('closing');
+    const a = pkArt.animate([{ transform: 'none' }, { transform: `translate(${r.left - b.left}px, ${r.top - b.top}px) scale(${r.width / b.width}, ${r.height / b.height})` }],
+      { duration: 320, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
+    a.onfinish = () => { done(); a.cancel(); };
+  }
+  peek.addEventListener('click', e => {
+    if (e.target.closest('#pkGo')) { pendingFrom = pkArt.getBoundingClientRect(); closePeek(true); return; }   // the link itself goes to the project
+    if (e.target.closest('.pk-bar')) return;
+    closePeek();
   });
   field.addEventListener('pointerleave', () => { if (hot) { hot.classList.remove('hot'); hot = null; field.classList.remove('hover'); tip.classList.remove('on'); } });
 
@@ -1002,6 +1070,7 @@ document.body.classList.add('on-field', 'tv');
 
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (pk) { if (e.key === 'Escape') closePeek(); if (e.key === 'Tab') { e.preventDefault(); pkGo.focus(); } return; }
     if (!ov.hidden) { if (e.key === 'Escape') closeInfo(); return; }
     if (!view.case.hidden && cs) {
       if (e.key === 'ArrowRight') { e.preventDefault(); show(cs.j + 1); }
@@ -1027,6 +1096,7 @@ document.body.classList.add('on-field', 'tv');
   }, true);
 
   function route() {
+    if (pk) closePeek(true);
     const h = location.hash || '#/';
     if (!history.state || !('from' in history.state)) history.replaceState({ ...(history.state || {}), from: lastHash }, '');
     lastHash = h;
@@ -1092,7 +1162,7 @@ document.body.classList.add('on-field', 'tv');
     clearTimeout(rz);
     rz = setTimeout(() => {
       if (!field.hidden) { if (innerWidth !== builtW) { buildField(); field.classList.add('ready', 'live'); } else { H0 = innerHeight; nameZone(); } } // height-only changes (phone URL bar) keep the layout
-      fitAll(document); unzoom();
+      fitAll(document); unzoom(); if (pk) closePeek(true);
       if (cs) $$('.layer', view.case).forEach(l => { if (!l.dataset.n) return; const [w, h] = fit(l.dataset.n); l.style.width = w + 'px'; l.style.height = h + 'px';
         const im = l.querySelector('img'); if (im && im.srcset) im.sizes = w + 'px'; });
       if (!listV.hidden) preview(sel, true);
