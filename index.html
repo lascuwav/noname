@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LASCU — Juan Lascurain</title>
-<meta name="claude:search" content="A designer and DJ's portfolio site. A VHS-style entry screen opens onto a CRT screen (light or dark) where apparel graphics, flyers and artwork, cut out from their backgrounds, drift behind the name LASCU. The Work page is split into three channels: Apparel, Flyers and Artwork. Visitors click a piece to open it in a centred viewer, switch to a list of projects, or open the contact page. It looks like tape playback on an old television, with scanlines, colour ghosting and a camcorder readout.">
+<meta name="claude:search" content="A designer and DJ's portfolio site. A VHS-style entry screen opens onto a CRT screen (light or dark) where apparel graphics, flyers and artwork, cut out from their backgrounds, drift behind the name LASCU. The Work page is split into two channels: Apparel and Flyers. Visitors click a piece to open it in a centred viewer and click again to zoom into it in place, switch to a list of projects, or open the contact page. It looks like tape playback on an old television, with scanlines, colour ghosting and a camcorder readout.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, flyers, visual identity and art direction.">
 <meta name="color-scheme" content="light dark">
@@ -178,6 +178,13 @@
   .stage { position: fixed; z-index: 2; top: calc(var(--hd) + 112px); bottom: 96px; left: 132px; right: 132px; touch-action: pan-y; }
   .zoom { position: absolute; inset: 0; cursor: zoom-in; }
   .zoom:focus-visible { outline-offset: -2px; }
+  /* in-place zoom: the same picture, magnified inside the stage; the pointer (or a finger) moves around it */
+  .layer img { transition: transform .34s var(--ease); }
+  .stage.zoomed { overflow: hidden; touch-action: none; }
+  .stage.zoomed .zoom { cursor: zoom-out; }
+  .stage.zoomed .layer img { transform: scale(var(--z, 2)); transform-origin: var(--ox, 50%) var(--oy, 50%); }
+  .stage.zoomed .vcap { opacity: 0; }
+  .stage.zoomed.drag .layer img { transition: none; }
   .layer { position: absolute; inset: 0; margin: auto; transition: opacity .26s var(--ease), transform .36s var(--ease); }
   .layer img { width: 100%; height: 100%; }
   .layer.cut img { filter: var(--cut); }
@@ -270,16 +277,6 @@
   #gate.off { animation: g-fade .32s ease .4s forwards; }
   @keyframes g-fade { to { opacity: 0; } }
 
-  /* ---------- lightbox ---------- */
-  .lb { position: fixed; inset: 0; z-index: 60; background: var(--paper); display: flex; flex-direction: column; }
-  .lb.open { animation: fade .16s var(--ease) both; }
-  .lb-bar { display: flex; gap: 22px; align-items: center; height: var(--hd); padding: 0 var(--m); flex: none; }
-  .lb-cap { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .lb-bar button { padding: 12px 0; }
-  .lb-st { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: grid; }
-  .lb-st img { margin: auto; max-width: calc(100vw - 2 * var(--m)); max-height: calc(100svh - var(--hd) - var(--m)); width: auto; height: auto; cursor: zoom-in; }
-  .lb.one .lb-st img { max-width: none; max-height: none; cursor: zoom-out; }
-
   /* ---------- landing: the tape is playing ----------
      After ENTER SITE the screen stays on. The field becomes the picture on a CRT: bright, slightly green-grey glass
      (light, so the mockups read as they do on paper),
@@ -348,7 +345,7 @@
   [data-theme="dark"] .tv .mode i, [data-theme="dark"] .tv .tip { box-shadow: inset 0 0 0 1px var(--line); }
 
   /* channels: three deck buttons over the list */
-  .chs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .chs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
   .ch { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2px 10px; padding: 9px 12px 8px; border: 1.5px solid var(--line); text-align: left;
     font: 400 19px/1 'VT323', var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
   .ch-n { grid-column: 1 / -1; font-size: 16px; }
@@ -363,8 +360,8 @@
     font: 400 30px/1 'VT323', var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 
   /* pieces whose ink is near black glow faintly on the dark tube (near white: a soft shade on the light one) */
-  [data-theme="dark"] :is(.pv-box, .stage, .strip) .ink-k img, [data-theme="dark"] #lbImg.ink-k { filter: drop-shadow(0 0 .6px rgba(238, 240, 234, .5)) drop-shadow(0 0 5px rgba(238, 240, 234, .07)); }
-  :root:not([data-theme="dark"]) :is(.pv-box, .stage, .strip) .ink-w img, :root:not([data-theme="dark"]) #lbImg.ink-w { filter: drop-shadow(0 0 1px rgba(13, 14, 13, .55)) drop-shadow(0 0 10px rgba(13, 14, 13, .14)); }
+  [data-theme="dark"] :is(.pv-box, .stage, .strip) .ink-k img { filter: drop-shadow(0 0 .6px rgba(238, 240, 234, .5)) drop-shadow(0 0 5px rgba(238, 240, 234, .07)); }
+  :root:not([data-theme="dark"]) :is(.pv-box, .stage, .strip) .ink-w img { filter: drop-shadow(0 0 1px rgba(13, 14, 13, .55)) drop-shadow(0 0 10px rgba(13, 14, 13, .14)); }
   .tv .ls { border-top-width: 2px; }
   .tv .theme { text-transform: uppercase; }
 
@@ -384,14 +381,6 @@
     background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px; }
   .tv .stage.trk::after { animation: trk .5s cubic-bezier(.4, 0, .6, 1); }
   @keyframes trk { from { opacity: 1; transform: translateY(-100%); } to { opacity: 1; transform: translateY(720%); } }
-
-  /* lightbox: the tape is paused on one frame. The bar is the deck's readout; the picture itself stays clean, above the screen effects */
-  .lb-osd { display: none; }
-  .tv .lb-bar { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .4), 1px 0 rgba(0, 190, 230, .4); border-bottom: 2px solid var(--ink); gap: 16px; }
-  .tv .lb-osd { display: inline; flex: none; }
-  .tv .lb-bar button { padding: 9px 12px 7px; border: 1.5px solid var(--ink); text-transform: uppercase; }
-  .tv .lb-bar button:hover { background: var(--bar); color: var(--bar-ink); text-shadow: none; }
-  .tv .lb.open .lb-st img { animation: tubeT .36s cubic-bezier(.2, .9, .25, 1) both; }
 
   /* info: the same screen as a deck's menu page; section labels are lit bars, the readouts are VT323 */
   body:has(#info:not([hidden])) .osd { display: none; }
@@ -442,7 +431,6 @@
     .w-top { flex-direction: column; align-items: flex-start; gap: 10px; }
     .w-n { text-align: left; }
     .osd { font-size: 19px; }
-    .lb-p { display: none; }
     .ch { padding: 8px 9px 7px; }
     .ch-t { font-size: 21px; }
     .tv .hd { font-size: 20px; }
@@ -513,57 +501,51 @@
   </div>
 </div>
 
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
-  <div class="lb-bar mono"><span class="lb-osd" aria-hidden="true"><span class="blink">❚❚</span><span class="lb-p"> PAUSE</span></span><span class="lb-cap" id="lbCap"></span><button type="button" id="lbOne">Actual size</button><button type="button" id="lbX">Close</button></div>
-  <div class="lb-st" id="lbSt"><img alt="" id="lbImg"></div>
-</div>
 <p class="vh" aria-live="polite" id="live"></p>
 
 <script>
 document.body.classList.add('on-field', 'tv');
 (() => {
   // name: [width, height, available widths, transparent cut-out?]
-  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-nitm-d":[1435,357,[400,800,1400,1435],1,"k"],"summit-sun-front":[2898,2655,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"summit-range":[3743,3429,[400,800,1400,2400],1],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-shhhh-d":[1053,826,[400,800,1053],1],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-smile-d":[986,608,[400,800,986],1,"k"],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-file-art":[3629,2162,[400,800,1400,2400],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"reborn-tee-d":[1661,1405,[400,800,1400,1661],1],"reborn-tags":[2956,3000,[400,800,1400,2400],1,"w"],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"safeplace-art":[2400,2400,[400,800,1400,2400],1],"safeplace-art-d":[2520,2400,[400,800,1400,2520],0],"ecco-back":[2090,1668,[400,800,1400,2090],1],"ecco-front":[2091,1653,[400,800,1400,2091],1],"ecco-front-d":[300,165,[300],1],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"digital-jesus-d":[855,824,[400,800,855],1],"keagan":[1977,1694,[400,800,1400,1977],1],"looped":[2160,2700,[400,800,1400,2160],1,"k"],"looped-d":[1753,594,[400,800,1400,1753],1,"k"],"boiler-crew":[2160,3745,[400,800,1400,2160],1,"k"],"boiler-crew-d":[1728,1075,[400,800,1400,1728],1,"k"],"golden-circle":[1997,3349,[400,800,1400,1997],1],"golden-circle-d":[1849,985,[400,800,1400,1849],1],"cheres-carmona":[941,1672,[400,800,941],0]};
+  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-sun-front":[2898,2655,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"summit-range":[3743,3429,[400,800,1400,2400],1],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-file-art":[3629,2162,[400,800,1400,2400],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"reborn-tags":[2956,3000,[400,800,1400,2400],1,"w"],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"safeplace-art":[2400,2400,[400,800,1400,2400],1],"ecco-back":[2090,1668,[400,800,1400,2090],1],"ecco-front":[2091,1653,[400,800,1400,2091],1],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"keagan":[1977,1694,[400,800,1400,1977],1],"looped":[2160,2700,[400,800,1400,2160],1,"k"],"boiler-crew":[2160,3745,[400,800,1400,2160],1,"k"],"golden-circle":[1997,3349,[400,800,1400,1997],1]};
 
   const LASCU = 'Design + DJ set as LASCU';
-  // Each project opens on its strongest application, then the artwork or a close detail, then further applications.
+  // Each project opens on its strongest application, then the artwork, then further applications.
   // Apparel years come from the source files' dates; flyer dates are printed on the flyers.
   const P = [
     { s: 'summit-studios', t: 'Summit Studios', d: 'Apparel', y: '2022', meta: ['Tee graphics', 'Design'], shots: [
-      ['summit-nitm', 'Not in the Mood, back'], ['summit-nitm-d', 'Not in the Mood, print'], ['summit-sun-front', 'Sunflower, front'],
+      ['summit-nitm', 'Not in the Mood, back'], ['summit-sun-front', 'Sunflower, front'],
       ['summit-sun-back', 'Sunflower, back'], ['summit-range', 'The range'], ['summit-thankyou', 'Thank You, back'],
       ['summit-cmyj', 'Based in Madrid, back'], ['summit-smile', 'Smile, mockup']] },
     { s: 'boiler-crew', t: 'Boiler Crew', d: 'Flyer', y: '2026', meta: ['For Golden Essence', 'Velázquez 62, Madrid', '25 Sep 2026', LASCU], shots: [
-      ['boiler-crew', 'Flyer'], ['boiler-crew-d', 'Centre mark, close']] },
+      ['boiler-crew', 'Flyer']] },
     { s: 'soviet-angels', t: 'Soviet Angels', d: 'Apparel', y: '2021', meta: ['Apparel graphics', 'Design'], shots: [
-      ['soviet-shhhh', 'Tee, front'], ['soviet-shhhh-d', 'The print, at scale'], ['soviet-velour', 'Velour ringer tee'],
+      ['soviet-shhhh', 'Tee, front'], ['soviet-velour', 'Velour ringer tee'],
       ['soviet-sweater', 'Sweater'], ['soviet-pressure', 'Artwork'], ['soviet-s0brazy', 'Graphic sheet']] },
     { s: 'golden-circle', t: 'Golden Circle', d: 'Flyer', y: '2026', meta: ['Los Amantes, Madrid', '11 Oct 2026', LASCU], shots: [
-      ['golden-circle', 'Flyer'], ['golden-circle-d', 'Flag, close']] },
+      ['golden-circle', 'Flyer']] },
     { s: 'sh-july-26', t: 'SH—July 26', d: 'Capsule', y: '2021', meta: ['For Summit', 'Capsule graphics', 'Design'], shots: [
-      ['july-smile', 'Just Smile, crewneck'], ['july-smile-d', 'Just Smile, print'], ['july-file', 'Classified, tee'],
+      ['july-smile', 'Just Smile, crewneck'], ['july-file', 'Classified, tee'],
       ['july-file-art', 'Classified, artwork'], ['july-summ1t', 'Summ1t, crewneck'], ['july-summ1t-art', 'Summ1t, artwork']] },
     { s: 'safeplace', t: 'Safeplace', d: 'Graphic', y: '2022', meta: ['Premade graphic', 'Design'], shots: [
-      ['safeplace-tee', 'On a tee, mockup'], ['safeplace-art', 'Artwork'], ['safeplace-art-d', 'Detail']] },
+      ['safeplace-tee', 'On a tee, mockup'], ['safeplace-art', 'Artwork']] },
     { s: 'looped', t: 'Looped', d: 'Flyer', y: '2026', meta: ['Bonded', '6 Nov 2026', LASCU], shots: [
-      ['looped', 'Flyer'], ['looped-d', 'Credits, close']] },
+      ['looped', 'Flyer']] },
     { s: 'reborn', t: 'Reborn', d: 'Apparel', y: '2022', meta: ['Tee and tags', 'Design'], shots: [
-      ['reborn-tee', 'Tee'], ['reborn-tee-d', 'Print, close'], ['reborn-tags', 'Tags']] },
+      ['reborn-tee', 'Tee'], ['reborn-tags', 'Tags']] },
     { s: 'selected-graphics', t: 'Selected graphics', d: 'Apparel', y: '2021–24', meta: ['Apparel graphics', 'Design'], shots: [
-      ['digital-jesus', 'Digital Jesus, tee'], ['digital-jesus-d', 'Digital Jesus, print'], ['love-n-hate', 'Love N Hate, hoodie'], ['keagan', 'Graphic']] },
-    { s: 'cheres-carmona', t: 'Cheres Carmona', d: 'Invitation', y: '2026', meta: ['For Golden Essence', 'Velázquez 62, Madrid', '2 Oct 2026', 'Design'], shots: [
-      ['cheres-carmona', 'Invitation']] },
+      ['digital-jesus', 'Digital Jesus, tee'], ['love-n-hate', 'Love N Hate, hoodie'], ['keagan', 'Graphic']] },
     { s: 'ecco', t: 'Ecco', d: 'Concept', y: '2021', meta: ['Apparel concept', 'Design'], shots: [
-      ['ecco-front', 'Front'], ['ecco-front-d', 'Chest mark'], ['ecco-back', 'Back']] },
+      ['ecco-front', 'Front'], ['ecco-back', 'Back']] },
   ];
   // the work is split into channels; projects keep their order inside each channel and are numbered straight through
-  const CH = [{ id: 'apparel', t: 'Apparel' }, { id: 'flyers', t: 'Flyers' }, { id: 'artwork', t: 'Artwork' }];
-  const CH_OF = { 'boiler-crew': 1, 'golden-circle': 1, 'looped': 1, 'cheres-carmona': 1, 'safeplace': 2 };
+  const CH = [{ id: 'apparel', t: 'Apparel' }, { id: 'flyers', t: 'Flyers' }];
+  const CH_OF = { 'boiler-crew': 1, 'golden-circle': 1, 'looped': 1 };
   P.forEach(p => p.c = CH_OF[p.s] || 0);
   P.sort((a, b) => a.c - b.c);
   P.forEach((p, k) => p.n = String(k + 1).padStart(2, '0'));
   // full-bleed printed matter (no plain background to take out) gets a hairline paper edge
-  const SHEETS = new Set(['cheres-carmona', 'soviet-s0brazy']);
+  const SHEETS = new Set(['soviet-s0brazy']);
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -574,8 +556,7 @@ document.body.classList.add('on-field', 'tv');
   const pad = n => String(n).padStart(2, '0');
   const url = (n, w) => `img/${n}-${w}.webp`;
   const srcset = n => M[n][2].map(w => `${url(n, w)} ${w}w`).join(', ');
-  const largest = n => n.endsWith('-d') ? url(n, M[n][2].at(-1)) : `img/m/${n}.webp`;
-  const kind = n => (M[n][3] ? 'cut' : SHEETS.has(n) ? 'sheet' : '') + (M[n][4] ? ' ink-' + M[n][4] : '');   // ink-k / ink-w: needs a glow on the opposite screen
+    const kind = n => (M[n][3] ? 'cut' : SHEETS.has(n) ? 'sheet' : '') + (M[n][4] ? ' ink-' + M[n][4] : '');   // ink-k / ink-w: needs a glow on the opposite screen
   const idx = s => P.findIndex(p => p.s === s);
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   history.scrollRestoration = 'manual';
@@ -627,7 +608,7 @@ document.body.classList.add('on-field', 'tv');
   const items = [];
   // only the transparent cut-outs float in the field, so everything in it reads as one family of objects
   // (close-up crops and contact sheets stay on the project pages: the field shows whole pieces)
-  const NOT_FIELD = n => n.endsWith('-d') || n === 'summit-range' || n === 'reborn-tags';
+  const NOT_FIELD = n => n === 'summit-range' || n === 'reborn-tags';
   P.forEach((p, k) => p.shots.forEach(([n, c], j) => { if (M[n][3] && !NOT_FIELD(n)) items.push({ n, c, k, j }); }));
   let cols = [], off = 0, boost = 0, speed = 0, hot = null, drag = null, dragged = false, ranIntro = false, NZ = null, H0 = 0;
   function nameZone() { const nr = $('.name').getBoundingClientRect(), pd = innerWidth < 900 ? 6 : 14; NZ = { l: nr.left - pd, r: nr.right + pd, t: nr.top - pd, b: nr.bottom + pd }; }
@@ -787,7 +768,7 @@ document.body.classList.add('on-field', 'tv');
   });
   // a remote: 1, 2, 3 change channel on the Work page
   document.addEventListener('keydown', e => {
-    if (listV.hidden || e.metaKey || e.ctrlKey || e.altKey || !lb.hidden || !ov.hidden) return;
+    if (listV.hidden || e.metaKey || e.ctrlKey || e.altKey || !ov.hidden) return;
     const c = +e.key - 1; if (c >= 0 && c < CH.length && /^[1-9]$/.test(e.key)) { setCh(c); tabs[c].focus({ focusVisible: false }); }
   });
   const visibleRows = () => rows.filter(r => !r.parentElement.hidden);
@@ -858,7 +839,7 @@ document.body.classList.add('on-field', 'tv');
     const p = P[k], nx = P[(k + 1) % P.length];
     view.case.innerHTML =
       `<div class="cs-top"><h1 class="cs-t title">${esc(p.t)}</h1><div class="cs-m mono"><span>${p.n}</span><span>${p.d}</span><span>${p.y}</span>${p.meta.map(m => `<span>${esc(m)}</span>`).join('')}</div></div>` +
-      `<figure class="stage" aria-label="Image viewer"><button type="button" class="zoom" aria-label="Enlarge image"></button><span class="busy" aria-hidden="true"></span></figure>` +
+      `<figure class="stage" aria-label="Image viewer"><button type="button" class="zoom" aria-label="Zoom in" aria-pressed="false"></button><span class="busy" aria-hidden="true"></span></figure>` +
       `<div class="strip" role="group" aria-label="Images in ${esc(p.t)}">${p.shots.map(([n, c], i) => `<button type="button" class="th" data-j="${i}" aria-label="Image ${i + 1}: ${esc(c)}">${artHTML(n, .92)}</button>`).join('')}</div>` +
       `<div class="cs-bot lab"><a href="#/work"><span class="mono">Back to</span><span><span class="u">← Index</span></span></a>` +
         `<div class="cs-n"><span class="mono lbl">Image</span><button type="button" data-step="-1" aria-label="Previous image">←</button><span class="cnt mono" id="csCnt"></span><button type="button" data-step="1" aria-label="Next image">→</button></div>` +
@@ -873,7 +854,7 @@ document.body.classList.add('on-field', 'tv');
     const p = P[cs.k]; j = Math.max(0, Math.min(p.shots.length - 1, j));
     if (j === cs.j && !first) return;
     const dir = cs.j < 0 ? 1 : Math.sign(j - cs.j) || 1, tok = ++cs.tok, [n, c] = p.shots[j];
-    cs.j = j;
+    cs.j = j; unzoom();
     // immediate feedback on the controls, before any pixels arrive
     const ths = $$('.th', view.case);
     ths.forEach((b, i) => { b.setAttribute('aria-current', i === j); b.classList.toggle('loading', i === j); });
@@ -940,18 +921,67 @@ document.body.classList.add('on-field', 'tv');
   view.case.addEventListener('click', e => {
     const b = e.target.closest('.th'); if (b) return show(+b.dataset.j);
     const s = e.target.closest('[data-step]'); if (s) return show(cs.j + +s.dataset.step);
-    if (e.target.closest('.zoom') && !swiped) openLb();
+    if (e.target.closest('.zoom') && !swiped && !zdragged) toggleZoom(e);
   });
   // swipe between images on touch screens
   let sw = null, swiped = false;
-  view.case.addEventListener('pointerdown', e => { swiped = false; if (e.pointerType !== 'mouse' && e.target.closest('.stage')) sw = { x: e.clientX, y: e.clientY }; });
+  view.case.addEventListener('pointerdown', e => { swiped = false; if (isZoomed()) return; if (e.pointerType !== 'mouse' && e.target.closest('.stage')) sw = { x: e.clientX, y: e.clientY }; });
   view.case.addEventListener('pointerup', e => {
     if (!sw) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y; sw = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = true; show(cs.j + (dx < 0 ? 1 : -1)); }
   });
   view.case.addEventListener('pointercancel', () => { sw = null; });
 
-  /* ================= info, lightbox ================= */
+  // zoom: click or tap the picture to magnify it where it is; move the mouse (or drag a finger) to look around; click, tap or Esc to let go
+  let zm = null, zdragged = false;
+  const stageEl = () => cs && $('.stage', view.case);
+  const isZoomed = () => { const st = stageEl(); return !!(st && st.classList.contains('zoomed')); };
+  const curLayer = () => { const l = $$('.layer:not(.leave):not(.miss)', view.case); return l[l.length - 1]; };
+  function aim(st, ox, oy) {
+    const l = curLayer(); if (!l || !zm) return;
+    const lw = l.offsetWidth, lh = l.offsetHeight, r = st.getBoundingClientRect();
+    zm.ox = lw * zm.z <= r.width ? lw / 2 : Math.max(0, Math.min(lw, ox));
+    zm.oy = lh * zm.z <= r.height ? lh / 2 : Math.max(0, Math.min(lh, oy));
+    st.style.setProperty('--ox', zm.ox + 'px'); st.style.setProperty('--oy', zm.oy + 'px');
+  }
+  // the mouse steers by where it is on the stage: the left edge shows the left of the piece, and so on
+  function aimAt(st, x, y) {
+    const l = curLayer(), r = st.getBoundingClientRect(); if (!l) return;
+    aim(st, Math.max(0, Math.min(1, (x - r.left) / r.width)) * l.offsetWidth, Math.max(0, Math.min(1, (y - r.top) / r.height)) * l.offsetHeight);
+  }
+  function toggleZoom(e) {
+    const st = stageEl(), l = curLayer(), b = st && $('.zoom', st); if (!st || !l) return;
+    if (isZoomed()) return unzoom();
+    const lw = l.offsetWidth, z = Math.min(3, Math.max(2, M[l.dataset.n][0] / lw));
+    zm = { z }; st.style.setProperty('--z', z.toFixed(3));
+    $$('.layer img', st).forEach(im => { if (im.srcset) im.sizes = Math.round(lw * z) + 'px'; });   // the sharper source for the magnified size
+    if (e && e.clientX && e.pointerType !== 'touch') aimAt(st, e.clientX, e.clientY);
+    else if (e && e.clientX) { const r = l.getBoundingClientRect(); aim(st, e.clientX - r.left, e.clientY - r.top); }
+    else aim(st, lw / 2, l.offsetHeight / 2);
+    st.classList.add('zoomed'); b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', 'Zoom out');
+  }
+  function unzoom() {
+    const st = stageEl(); zm = null; if (!st || !st.classList.contains('zoomed')) return;
+    st.classList.remove('zoomed', 'drag'); const b = $('.zoom', st); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Zoom in');
+  }
+  let dg = null;
+  view.case.addEventListener('pointerdown', e => {
+    zdragged = false; if (!isZoomed() || e.pointerType === 'mouse' || !e.target.closest('.stage')) return;
+    dg = { x: e.clientX, y: e.clientY, ox: zm.ox, oy: zm.oy, id: e.pointerId };
+  });
+  view.case.addEventListener('pointermove', e => {
+    const st = stageEl(); if (!st || !zm || !isZoomed()) return;
+    if (e.pointerType === 'mouse') return e.target.closest('.stage') && aimAt(st, e.clientX, e.clientY);
+    if (!dg || e.pointerId !== dg.id) return;
+    const dx = e.clientX - dg.x, dy = e.clientY - dg.y;
+    if (!zdragged && Math.hypot(dx, dy) > 6) { zdragged = true; st.classList.add('drag'); }
+    if (zdragged) aim(st, dg.ox - dx / (zm.z - 1), dg.oy - dy / (zm.z - 1));   // the piece follows the finger
+  });
+  const endDrag = () => { dg = null; const st = stageEl(); if (st) st.classList.remove('drag'); };
+  view.case.addEventListener('pointerup', endDrag);
+  view.case.addEventListener('pointercancel', endDrag);
+
+  /* ================= info ================= */
   const ov = $('#info');
   $('#ovX').addEventListener('click', closeInfo);
   function closeInfo() { if (history.state && history.state.from != null) history.back(); else go('#/'); }
@@ -962,39 +992,13 @@ document.body.classList.add('on-field', 'tv');
     b.classList.add('done'); setTimeout(() => { b.textContent = 'Copy email'; b.classList.remove('done'); }, 1600);
   });
 
-  const lb = $('#lb'), lbImg = $('#lbImg'), lbSt = $('#lbSt'), lbOne = $('#lbOne');
-  function openLb() {
-    const [n, c] = P[cs.k].shots[cs.shown != null ? cs.shown : cs.j];
-    lbImg.className = M[n][4] ? 'ink-' + M[n][4] : '';
-    lb.classList.remove('one'); lbOne.textContent = 'Actual size';
-    lbImg.style.width = lbImg.style.height = ''; lbImg.removeAttribute('src');
-    lbImg.width = M[n][0]; lbImg.height = M[n][1]; lbImg.alt = `${P[cs.k].t}, ${c}`; lbImg.src = largest(n);
-    $('#lbCap').textContent = `${P[cs.k].t} — ${c}`;
-    lb.hidden = false; lb.classList.add('open'); $('#lbX').focus();
-  }
-  function closeLb() { lb.hidden = true; const z = $('.zoom', view.case); if (z) z.focus({ preventScroll: true }); }
-  function toggleOne(e) {
-    const one = lb.classList.toggle('one'); lbOne.textContent = one ? 'Fit' : 'Actual size';
-    if (one) {
-      lbImg.style.width = (lbImg.naturalWidth / (devicePixelRatio || 1)) + 'px'; lbImg.style.height = 'auto';
-      const r = e && e.clientX != null ? [e.clientX / innerWidth, e.clientY / innerHeight] : [.5, .5];
-      requestAnimationFrame(() => { lbSt.scrollLeft = (lbSt.scrollWidth - lbSt.clientWidth) * r[0]; lbSt.scrollTop = (lbSt.scrollHeight - lbSt.clientHeight) * r[1]; });
-    } else lbImg.style.width = lbImg.style.height = '';
-  }
-  lbImg.addEventListener('click', toggleOne); lbOne.addEventListener('click', () => toggleOne()); $('#lbX').addEventListener('click', closeLb);
-
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (!lb.hidden) {
-      if (e.key === 'Escape') closeLb();
-      if (e.key === 'Tab') { const f = [lbOne, $('#lbX')]; const i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + 2) % 2].focus(); }
-      return;
-    }
     if (!ov.hidden) { if (e.key === 'Escape') closeInfo(); return; }
     if (!view.case.hidden && cs) {
       if (e.key === 'ArrowRight') { e.preventDefault(); show(cs.j + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); show(cs.j - 1); }
-      if (e.key === 'Escape') go('#/work');
+      if (e.key === 'Escape') { if (isZoomed()) unzoom(); else go('#/work'); }
     }
   });
 
@@ -1015,7 +1019,6 @@ document.body.classList.add('on-field', 'tv');
   }, true);
 
   function route() {
-    if (!lb.hidden) closeLb();
     const h = location.hash || '#/';
     if (!history.state || !('from' in history.state)) history.replaceState({ ...(history.state || {}), from: lastHash }, '');
     lastHash = h;
@@ -1081,7 +1084,7 @@ document.body.classList.add('on-field', 'tv');
     clearTimeout(rz);
     rz = setTimeout(() => {
       if (!field.hidden) { if (innerWidth !== builtW) { buildField(); field.classList.add('ready', 'live'); } else { H0 = innerHeight; nameZone(); } } // height-only changes (phone URL bar) keep the layout
-      fitAll(document);
+      fitAll(document); unzoom();
       if (cs) $$('.layer', view.case).forEach(l => { if (!l.dataset.n) return; const [w, h] = fit(l.dataset.n); l.style.width = w + 'px'; l.style.height = h + 'px';
         const im = l.querySelector('img'); if (im && im.srcset) im.sizes = w + 'px'; });
       if (!listV.hidden) preview(sel, true);
