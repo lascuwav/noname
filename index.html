@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LASCU — Juan Lascurain</title>
+<meta name="claude:search" content="A designer and DJ's portfolio site. A VHS-style entry screen opens onto a dark CRT screen where apparel graphics, flyers and artwork drift behind the name LASCU. Visitors click a piece to open it in a centred viewer, switch to a list of projects, or open the contact page. It looks like tape playback on an old television, with scanlines, colour ghosting and a camcorder readout.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, flyers, visual identity and art direction.">
 <meta name="color-scheme" content="light dark">
@@ -275,6 +276,48 @@
   .lb-st img { margin: auto; max-width: calc(100vw - 2 * var(--m)); max-height: calc(100svh - var(--hd) - var(--m)); width: auto; height: auto; cursor: zoom-in; }
   .lb.one .lb-st img { max-width: none; max-height: none; cursor: zoom-out; }
 
+  /* ---------- landing: the tape is playing ----------
+     After ENTER SITE the screen stays on. The field becomes the picture on a CRT: dark phosphor glass,
+     scanlines, grain, a rolling band and rounded tube corners over everything; the name is sliced into
+     scan rows with colour ghosting, as on the entry screen; a camcorder readout sits in the corners.
+     The work keeps its own colour. One palette in both themes: this screen is always on at night. */
+  body.on-field { --paper: #050606; --ink: #eef0ea; --mute: #8b908a; --line: #2b2e2c; --hi: #141615; color-scheme: dark; }
+  html:has(body.on-field) { background: #050606; }
+  .on-field #field { background: radial-gradient(120% 90% at 50% 45%, #131715 0%, #070808 55%, #020202 100%); }
+  .on-field .hd { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 40, 80, .55), 1px 0 rgba(40, 220, 255, .55); }
+  .on-field .theme { display: none; }
+  .on-field .mark { color: #f4f5ef; text-shadow: -.025em 0 rgba(255, 30, 70, .8), .025em 0 rgba(30, 220, 255, .8), 0 0 .22em rgba(225, 255, 235, .35);
+    -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
+  /* now and then a scan row slips, one letter at a time */
+  #field:not(.intro) .mark span { animation: jit 7s steps(1, end) infinite; animation-delay: calc(var(--i) * -1.7s); }
+  @keyframes jit { 0%, 93% { transform: none; } 94% { transform: translateX(.05em); } 95% { transform: translateX(-.035em) skewX(-8deg); } 96% { transform: none; } }
+  .on-field .tick { font: 400 21px/1 'VT323', var(--mono); letter-spacing: .08em; margin-top: 22px;
+    text-shadow: -1px 0 rgba(255, 40, 80, .6), 1px 0 rgba(40, 220, 255, .6); }
+  .on-field .tip { font: 400 20px/1 'VT323', var(--mono); letter-spacing: .06em; padding: 6px 9px 4px; }
+  .on-field .mode { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .08em; }
+  .on-field .mode a { padding: 10px 16px 8px; }
+  .osd { position: fixed; z-index: 9; bottom: calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 6px; pointer-events: none;
+    font: 400 22px/1 'VT323', var(--mono); letter-spacing: .08em; color: #eef0ea; text-shadow: -1px 0 rgba(255, 40, 80, .6), 1px 0 rgba(40, 220, 255, .6); }
+  .osd-l { left: var(--m); }
+  .osd-r { right: var(--m); text-align: right; }
+  .blink { animation: blink 1s steps(1, end) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .crt { display: none; position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; border-radius: clamp(12px, 2.6vw, 34px);
+    box-shadow: 0 0 0 80px #000, inset 0 0 14vmin rgba(0, 0, 0, .7); }
+  .on-field .crt { display: block; }
+  .crt::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, .3) 2px 3px); }
+  .grain { position: absolute; inset: -60px; background: var(--noise) 0 0 / 160px; opacity: .06; animation: grain .9s steps(1, end) infinite; }
+  @keyframes grain { 0% { transform: none; } 20% { transform: translate(-37px, 21px); } 40% { transform: translate(23px, -41px); } 60% { transform: translate(-13px, 47px); } 80% { transform: translate(41px, 9px); } }
+  .band { position: absolute; left: 0; right: 0; top: 0; height: 22vh; background: linear-gradient(transparent, rgba(220, 255, 235, .05) 50%, transparent); animation: roll 9s linear infinite; }
+  @keyframes roll { from { transform: translateY(-25vh); } to { transform: translateY(105vh); } }
+  /* the picture comes on: a bright line opens into the field as the entry screen switches off */
+  .boot { position: absolute; left: 0; right: 0; top: 50%; z-index: 8; height: 2px; margin-top: -1px; opacity: 0; pointer-events: none;
+    background: #f4fff8; box-shadow: 0 0 24px 4px rgba(220, 255, 240, .7); }
+  #field.boot-on .boot { animation: boot .75s cubic-bezier(.2, .8, .2, 1) both; }
+  #field.boot-on #cols { animation: tube .55s cubic-bezier(.2, .9, .25, 1) both .08s; }
+  @keyframes boot { 0% { opacity: 1; transform: scaleX(.02); } 35% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scaleY(260); } }
+  @keyframes tube { from { transform: scale(1.04, .004); } }
+
   /* ---------- below desktop ---------- */
   @media (max-width: 1023px) {
     .lv { display: block; }
@@ -306,6 +349,8 @@
     .cs-bot .nx-t { display: none; }
     .w-top { flex-direction: column; align-items: flex-start; gap: 10px; }
     .w-n { text-align: left; }
+    .osd { font-size: 19px; }
+    .osd-2 { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }
@@ -339,7 +384,11 @@
     <div class="tick mono" role="group" aria-label="Designer and DJ in Madrid: contact"><div class="tick-run"><span class="tick-set"><span>Designer &amp; DJ</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><span>Madrid</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="mailto:juanlascuraincontact@gmail.com">juanlascuraincontact@gmail.com</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="https://x.com/pelitrolio" target="_blank" rel="noopener">@pelitrolio</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg></span><span class="tick-set" aria-hidden="true"><span>Designer &amp; DJ</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><span>Madrid</span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="mailto:juanlascuraincontact@gmail.com" tabindex="-1">juanlascuraincontact@gmail.com</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg><a href="https://x.com/pelitrolio" target="_blank" rel="noopener" tabindex="-1">@pelitrolio</a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.6 12a5.4 5.4 0 0 1 10.8 0z" fill="currentColor"/></svg></span></div></div>
   </div>
   <div class="tip mono" id="tip" aria-hidden="true"></div>
+  <div class="osd osd-l" aria-hidden="true"><span><span class="blink">▶</span> PLAY</span><span class="osd-2">SP</span></div>
+  <div class="osd osd-r" aria-hidden="true"><span id="osdT">0:00:00</span><span class="osd-2" id="osdD"></span></div>
+  <i class="boot" aria-hidden="true"></i>
 </section>
+<div class="crt" aria-hidden="true"><i class="grain"></i><i class="band"></i></div>
 
 <main id="list" hidden aria-labelledby="workH">
   <div class="lv">
@@ -599,7 +648,10 @@ document.body.classList.add('on-field');
     if (ranIntro) return; ranIntro = true;
     requestAnimationFrame(() => requestAnimationFrame(() => field.classList.add('ready')));
     setTimeout(() => field.classList.add('live'), 1300);
-    if (!reduce()) { field.classList.add('intro'); setTimeout(() => field.classList.remove('intro'), 1200); }
+    if (!reduce()) {
+      field.classList.add('intro', 'boot-on'); setTimeout(() => field.classList.remove('intro'), 1200);
+      setTimeout(() => field.classList.remove('boot-on'), 900);
+    }
   }
 
   /* ================= list ================= */
@@ -1082,6 +1134,24 @@ void main() {
   buildField();
   runGate();
   route();
+  // the screen's grain: one tile of static, drawn once and shaken by CSS
+  {
+    const c = document.createElement('canvas'), n = 160; c.width = c.height = n;
+    const x = c.getContext('2d'), d = x.createImageData(n, n);
+    for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255 | 0; d.data[i + 3] = 255; }
+    x.putImageData(d, 0, 0); $('.crt').style.setProperty('--noise', `url(${c.toDataURL()})`);
+  }
+  // camcorder readout: the tape counter runs from the moment the site is entered; the date is today's
+  {
+    const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], now = new Date(), tT = $('#osdT');
+    $('#osdD').textContent = `${MON[now.getMonth()]} ${pad(now.getDate())} ${now.getFullYear()}`;
+    let t0 = null; gateDone.then(() => t0 = performance.now());
+    setInterval(() => {
+      if (t0 == null || field.hidden) return;
+      const s = Math.floor((performance.now() - t0) / 1000);
+      tT.textContent = `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+    }, 250);
+  }
   if (shown !== 'field') { field.classList.add('ready', 'live'); ranIntro = true; }
 })();
 </script>
