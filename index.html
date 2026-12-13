@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LASCU — Juan Lascurain</title>
-<meta name="claude:search" content="A designer and DJ's portfolio site. A VHS-style entry screen opens onto a CRT screen (light or dark) where apparel graphics, flyers and artwork drift behind the name LASCU. Visitors click a piece to open it in a centred viewer, switch to a list of projects, or open the contact page. It looks like tape playback on an old television, with scanlines, colour ghosting and a camcorder readout.">
+<meta name="claude:search" content="A designer and DJ's portfolio site. A VHS-style entry screen opens onto a CRT screen (light or dark) where apparel graphics, flyers and artwork, cut out from their backgrounds, drift behind the name LASCU. The Work page is split into three channels: Apparel, Flyers and Artwork. Visitors click a piece to open it in a centred viewer, switch to a list of projects, or open the contact page. It looks like tape playback on an old television, with scanlines, colour ghosting and a camcorder readout.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, flyers, visual identity and art direction.">
 <meta name="color-scheme" content="light dark">
@@ -286,13 +286,14 @@
      scanlines, grain, a rolling band and rounded tube corners over everything; the name is sliced into
      scan rows with colour ghosting, as on the entry screen; a camcorder readout sits in the corners.
      The work keeps its own colour. One palette in both themes. */
-  body.tv { --paper: #e8eae4; --ink: #0d0e0d; --mute: #5f645e; --line: #c4c8c1; --hi: #dadcd5; color-scheme: light;
+  body.tv { --paper: #e8eae4; --ink: #0d0e0d; --mute: #5f645e; --line: #c4c8c1; --hi: #dadcd5; color-scheme: light; --bar: #0d0e0d; --bar-ink: #e8eae4;
     --scr: #f6f7f2, #e6e8e2 55%, #c9ccc4; --vig: rgba(20, 24, 20, .32); --scan: rgba(0, 0, 0, .085); --band: rgba(255, 255, 255, .22);
     --grain: .07; --trk: rgba(236, 238, 232, .82); --inv-mute: #b5bab3; --glow: 0 0 0 transparent; }
   /* the dark theme is the same set switched to a dark tube: phosphor-white ink, deeper scanlines, a faint green glow */
-  [data-theme="dark"] body.tv { --paper: #070808; --ink: #eef0ea; --mute: #8b908a; --line: #2b2e2c; --hi: #141615; color-scheme: dark;
+  /* on the dark tube a selection never becomes a white slab: it is a dim lit band with bright text */
+  [data-theme="dark"] body.tv { --paper: #070808; --ink: #eef0ea; --mute: #8b908a; --line: #2b2e2c; --hi: #141615; color-scheme: dark; --bar: #1f2422; --bar-ink: #f4f6f0;
     --scr: #141816, #080909 55%, #020202; --vig: rgba(0, 0, 0, .7); --scan: rgba(0, 0, 0, .3); --band: rgba(220, 255, 235, .05);
-    --grain: .06; --trk: rgba(26, 29, 27, .88); --inv-mute: #50554f; --glow: 0 0 .22em rgba(225, 255, 235, .35); }
+    --grain: .06; --trk: rgba(26, 29, 27, .88); --inv-mute: #9aa099; --glow: 0 0 .22em rgba(225, 255, 235, .35); }
   html:has(body.tv) { background: #e8eae4; }
   html[data-theme="dark"]:has(body.tv) { background: #070808; }
   .on-field #field { background: radial-gradient(120% 95% at 50% 45%, var(--scr)); }
@@ -338,9 +339,32 @@
   .tv #list .mono { font: 400 19px/1.05 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .35), 1px 0 rgba(0, 190, 230, .35); }
   .tv .r-t { text-shadow: -.02em 0 rgba(255, 20, 60, .5), .02em 0 rgba(0, 190, 235, .5); }
   .tv .row { transition: none; }
-  .tv .row.on { background: var(--ink); color: var(--paper); }
+  .tv .row.on { background: var(--bar); color: var(--bar-ink); }
   .tv .row.on .mono { color: var(--inv-mute); }
-  .tv .row.on .r-n { color: var(--paper); }
+  .tv .row.on .r-n { color: var(--bar-ink); }
+  .tv .mode i { background: var(--bar); }
+  .tv .mode a[aria-current] { color: var(--bar-ink); }
+  .tv .tip { background: var(--bar); color: var(--bar-ink); }
+  [data-theme="dark"] .tv .mode i, [data-theme="dark"] .tv .tip { box-shadow: inset 0 0 0 1px var(--line); }
+
+  /* channels: three deck buttons over the list */
+  .chs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .ch { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2px 10px; padding: 9px 12px 8px; border: 1.5px solid var(--line); text-align: left;
+    font: 400 19px/1 'VT323', var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  .ch-n { grid-column: 1 / -1; font-size: 16px; }
+  .ch-t { font-size: 26px; color: var(--ink); }
+  .ch:hover { border-color: var(--ink); }
+  .ch[aria-selected="true"] { background: var(--bar); border-color: var(--bar); color: var(--inv-mute); }
+  .ch[aria-selected="true"] .ch-t { color: var(--bar-ink); text-shadow: -1px 0 rgba(255, 30, 70, .5), 1px 0 rgba(0, 190, 230, .5); }
+  [data-theme="dark"] .ch[aria-selected="true"] { border-color: var(--mute); }
+  .tv #list.zap::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 16vh; z-index: 38; pointer-events: none; opacity: 0;
+    background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px; animation: trk .5s cubic-bezier(.4, 0, .6, 1); }
+  .pv-box[data-none]::after { content: attr(data-none); position: absolute; inset: 0; display: grid; place-items: center; color: var(--mute);
+    font: 400 30px/1 'VT323', var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+
+  /* pieces whose ink is near black glow faintly on the dark tube (near white: a soft shade on the light one) */
+  [data-theme="dark"] :is(.pv-box, .stage, .strip) .ink-k img, [data-theme="dark"] #lbImg.ink-k { filter: drop-shadow(0 0 .6px rgba(238, 240, 234, .5)) drop-shadow(0 0 5px rgba(238, 240, 234, .07)); }
+  :root:not([data-theme="dark"]) :is(.pv-box, .stage, .strip) .ink-w img, :root:not([data-theme="dark"]) #lbImg.ink-w { filter: drop-shadow(0 0 1px rgba(13, 14, 13, .55)) drop-shadow(0 0 10px rgba(13, 14, 13, .14)); }
   .tv .ls { border-top-width: 2px; }
   .tv .theme { text-transform: uppercase; }
 
@@ -354,7 +378,7 @@
   .tv #case .cs-bot.lab { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .4), 1px 0 rgba(0, 190, 230, .4); }
   .tv #case .cs-n .cnt { font-size: 24px; color: var(--ink); }
   .tv .cs-n button { border-color: var(--ink); font: 400 24px/1 'VT323', var(--mono); }
-  .tv .cs-n button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+  .tv .cs-n button:hover:not(:disabled) { background: var(--bar); color: var(--bar-ink); }
   body.tv:has(#case:not([hidden])) .hd::after { display: none; }   /* nothing scrolls here: keep the header fade off the title */
   .stage::after { content: ''; position: absolute; left: -3%; right: -3%; top: 0; height: 14%; z-index: 3; pointer-events: none; opacity: 0;
     background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px; }
@@ -366,7 +390,7 @@
   .tv .lb-bar { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .4), 1px 0 rgba(0, 190, 230, .4); border-bottom: 2px solid var(--ink); gap: 16px; }
   .tv .lb-osd { display: inline; flex: none; }
   .tv .lb-bar button { padding: 9px 12px 7px; border: 1.5px solid var(--ink); text-transform: uppercase; }
-  .tv .lb-bar button:hover { background: var(--ink); color: var(--paper); text-shadow: none; }
+  .tv .lb-bar button:hover { background: var(--bar); color: var(--bar-ink); text-shadow: none; }
   .tv .lb.open .lb-st img { animation: tubeT .36s cubic-bezier(.2, .9, .25, 1) both; }
 
   /* info: the same screen as a deck's menu page; section labels are lit bars, the readouts are VT323 */
@@ -375,12 +399,12 @@
     -webkit-mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); mask: repeating-linear-gradient(#000 0 .028em, transparent .028em .04em); }
   .tv .ov.open .in-h { animation: tubeT .46s cubic-bezier(.2, .9, .25, 1) both; transform-origin: 0 50%; }
   .tv #info .mono { font: 400 19px/1.15 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .35), 1px 0 rgba(0, 190, 230, .35); }
-  .tv #info .in-k { display: block; width: fit-content; margin-bottom: 14px; padding: 4px 8px 2px; background: var(--ink); color: var(--paper); text-shadow: none; font-size: 21px; }
+  .tv #info .in-k { display: block; width: fit-content; margin-bottom: 14px; padding: 4px 8px 2px; background: var(--bar); color: var(--bar-ink); text-shadow: none; font-size: 21px; }
   .tv .in-g > * { border-top-width: 2px; }
   .tv .in-mail, .tv .in-p { text-shadow: -.02em 0 rgba(255, 20, 60, .35), .02em 0 rgba(0, 190, 235, .35); }
   .tv .ov-x, .tv .in-tel { font: 400 22px/1 'VT323', var(--mono); letter-spacing: .06em; text-shadow: -1px 0 rgba(255, 30, 70, .4), 1px 0 rgba(0, 190, 230, .4); }
   .tv .ov-x { padding: 9px 12px 7px; border: 1.5px solid var(--ink); }
-  .tv .ov-x:hover { background: var(--ink); color: var(--paper); text-shadow: none; }
+  .tv .ov-x:hover { background: var(--bar); color: var(--bar-ink); text-shadow: none; }
   .tv #info .copy:hover, .tv #info .copy.done { color: var(--ink); }
   .tv .ov.open::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 16vh; z-index: 2; pointer-events: none; opacity: 0;
     background: linear-gradient(transparent, var(--trk) 35%, var(--trk) 65%, transparent), var(--noise) 0 0 / 160px;
@@ -419,6 +443,8 @@
     .w-n { text-align: left; }
     .osd { font-size: 19px; }
     .lb-p { display: none; }
+    .ch { padding: 8px 9px 7px; }
+    .ch-t { font-size: 21px; }
     .tv .hd { font-size: 20px; }
     .tv #themeT { display: none; }   /* the half-moon alone; the button keeps its label for screen readers */
     .osd-2 { display: none; }
@@ -457,14 +483,15 @@
   <div class="tip mono" id="tip" aria-hidden="true"></div>
   <i class="boot" aria-hidden="true"></i>
 </section>
-<div class="osd osd-l" aria-hidden="true"><span><span class="o-play"><span class="blink">▶</span> PLAY</span><span class="o-idx">INDEX <span id="osdI">01</span></span></span><span class="osd-2">SP</span></div>
+<div class="osd osd-l" aria-hidden="true"><span><span class="o-play"><span class="blink">▶</span> PLAY</span><span class="o-idx">CH <span id="osdC">01</span> · <span id="osdI">01</span></span></span><span class="osd-2">SP</span></div>
 <div class="osd osd-r" aria-hidden="true"><span id="osdT">0:00:00</span><span class="osd-2" id="osdD"></span></div>
 <div class="crt" aria-hidden="true"><i class="grain"></i><i class="band"></i></div>
 
 <main id="list" hidden aria-labelledby="workH">
   <div class="lv">
     <div><div class="w-top"><h1 class="w-h title" id="workH">Work</h1><p class="w-n mono" id="workN"></p></div>
-    <ol class="ls" id="ls"></ol></div>
+    <div class="chs" id="chs" role="tablist" aria-label="Channels"></div>
+    <ol class="ls" id="ls" role="tabpanel"></ol></div>
     <aside class="pv" aria-hidden="true"><div class="pv-box" id="pvBox"></div><p class="pv-cap mono" id="pvCap"></p></aside>
   </div>
 </main>
@@ -496,7 +523,7 @@
 document.body.classList.add('on-field', 'tv');
 (() => {
   // name: [width, height, available widths, transparent cut-out?]
-  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-nitm-d":[1663,603,[400,800,1400,1663],0],"summit-sun-front":[2898,2655,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"summit-range":[3840,3840,[400,800,1400,2400],0],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-shhhh-d":[1170,826,[400,800,1170],0],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-smile-d":[1164,770,[400,800,1164],0],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-file-art":[3629,2162,[400,800,1400,2400],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"reborn-tee-d":[1661,1405,[400,800,1400,1661],0],"reborn-tags":[3000,3000,[400,800,1400,2400],0],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"safeplace-art":[6000,6000,[400,800,1400,2400],0],"safeplace-art-d":[2520,2400,[400,800,1400,2520],0],"ecco-back":[2090,1668,[400,800,1400,2090],1],"ecco-front":[2091,1653,[400,800,1400,2091],1],"ecco-front-d":[460,264,[400,460],0],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"digital-jesus-d":[855,824,[400,855],0],"keagan":[1977,1694,[400,800,1400,1977],1],"looped":[2160,2700,[400,800,1400,2160],0],"looped-d":[1814,594,[400,800,1400,1814],0],"boiler-crew":[2160,3840,[400,800,1400,2160],0],"boiler-crew-d":[1728,1075,[400,800,1400,1728],0],"golden-circle":[2160,3840,[400,800,1400,2160],0],"golden-circle-d":[2074,999,[400,800,1400,2074],0],"cheres-carmona":[941,1672,[400,800,941],0]};
+  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-nitm-d":[1435,357,[400,800,1400,1435],1,"k"],"summit-sun-front":[2898,2655,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"summit-range":[3743,3429,[400,800,1400,2400],1],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-shhhh-d":[1053,826,[400,800,1053],1],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-smile-d":[986,608,[400,800,986],1,"k"],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-file-art":[3629,2162,[400,800,1400,2400],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"reborn-tee-d":[1661,1405,[400,800,1400,1661],1],"reborn-tags":[2956,3000,[400,800,1400,2400],1,"w"],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"safeplace-art":[2400,2400,[400,800,1400,2400],1],"safeplace-art-d":[2520,2400,[400,800,1400,2520],0],"ecco-back":[2090,1668,[400,800,1400,2090],1],"ecco-front":[2091,1653,[400,800,1400,2091],1],"ecco-front-d":[300,165,[300],1],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"digital-jesus-d":[855,824,[400,800,855],1],"keagan":[1977,1694,[400,800,1400,1977],1],"looped":[2160,2700,[400,800,1400,2160],1,"k"],"looped-d":[1753,594,[400,800,1400,1753],1,"k"],"boiler-crew":[2160,3745,[400,800,1400,2160],1,"k"],"boiler-crew-d":[1728,1075,[400,800,1400,1728],1,"k"],"golden-circle":[2088,3435,[400,800,1400,2088],1,"k"],"golden-circle-d":[1924,999,[400,800,1400,1924],1,"k"],"cheres-carmona":[941,1672,[400,800,941],0]};
 
   const LASCU = 'Design + DJ set as LASCU';
   // Each project opens on its strongest application, then the artwork or a close detail, then further applications.
@@ -529,9 +556,14 @@ document.body.classList.add('on-field', 'tv');
     { s: 'ecco', t: 'Ecco', d: 'Concept', y: '2021', meta: ['Apparel concept', 'Design'], shots: [
       ['ecco-front', 'Front'], ['ecco-front-d', 'Chest mark'], ['ecco-back', 'Back']] },
   ];
+  // the work is split into channels; projects keep their order inside each channel and are numbered straight through
+  const CH = [{ id: 'apparel', t: 'Apparel' }, { id: 'flyers', t: 'Flyers' }, { id: 'artwork', t: 'Artwork' }];
+  const CH_OF = { 'boiler-crew': 1, 'golden-circle': 1, 'looped': 1, 'cheres-carmona': 1, 'safeplace': 2 };
+  P.forEach(p => p.c = CH_OF[p.s] || 0);
+  P.sort((a, b) => a.c - b.c);
   P.forEach((p, k) => p.n = String(k + 1).padStart(2, '0'));
-  // opaque printed matter (posters, sheets) gets a paper shadow instead of a silhouette shadow
-  const SHEETS = new Set(['boiler-crew', 'golden-circle', 'cheres-carmona', 'looped', 'soviet-s0brazy', 'reborn-tags', 'safeplace-art']);
+  // full-bleed printed matter (no plain background to take out) gets a hairline paper edge
+  const SHEETS = new Set(['cheres-carmona', 'soviet-s0brazy']);
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -543,7 +575,7 @@ document.body.classList.add('on-field', 'tv');
   const url = (n, w) => `img/${n}-${w}.webp`;
   const srcset = n => M[n][2].map(w => `${url(n, w)} ${w}w`).join(', ');
   const largest = n => n.endsWith('-d') ? url(n, M[n][2].at(-1)) : `img/m/${n}.webp`;
-  const kind = n => M[n][3] ? 'cut' : SHEETS.has(n) ? 'sheet' : '';
+  const kind = n => (M[n][3] ? 'cut' : SHEETS.has(n) ? 'sheet' : '') + (M[n][4] ? ' ink-' + M[n][4] : '');   // ink-k / ink-w: needs a glow on the opposite screen
   const idx = s => P.findIndex(p => p.s === s);
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   history.scrollRestoration = 'manual';
@@ -594,7 +626,9 @@ document.body.classList.add('on-field', 'tv');
   const field = $('#field'), colsEl = $('#cols'), tip = $('#tip');
   const items = [];
   // only the transparent cut-outs float in the field, so everything in it reads as one family of objects
-  P.forEach((p, k) => p.shots.forEach(([n, c], j) => { if (M[n][3]) items.push({ n, c, k, j }); }));
+  // (close-up crops and contact sheets stay on the project pages: the field shows whole pieces)
+  const NOT_FIELD = n => n.endsWith('-d') || n === 'summit-range' || n === 'reborn-tags';
+  P.forEach((p, k) => p.shots.forEach(([n, c], j) => { if (M[n][3] && !NOT_FIELD(n)) items.push({ n, c, k, j }); }));
   let cols = [], off = 0, boost = 0, speed = 0, hot = null, drag = null, dragged = false, ranIntro = false, NZ = null, H0 = 0;
   function nameZone() { const nr = $('.name').getBoundingClientRect(), pd = innerWidth < 900 ? 6 : 14; NZ = { l: nr.left - pd, r: nr.right + pd, t: nr.top - pd, b: nr.bottom + pd }; }
 
@@ -635,7 +669,7 @@ document.body.classList.add('on-field', 'tv');
         tiles.push({ x, y: ty, w: tw, h: th, s: 0 });
         html += `<a class="tile cut" href="#/work/${p.s}/${it.j + 1}" tabindex="-1" data-k="${it.k}" data-j="${it.j}"` +
           ` data-c="${esc(p.t + ' — ' + it.c)}" style="left:${x.toFixed(1)}px;top:${ty.toFixed(1)}px;width:${tw.toFixed(1)}px;height:${th.toFixed(1)}px"` +
-          `${copy ? ' aria-hidden="true"' : ''}><img src="${url(it.n, 400)}" srcset="${url(it.n, 400)} 400w${M[it.n][2][1] ? `, ${url(it.n, M[it.n][2][1])} ${M[it.n][2][1]}w` : ''}" sizes="${Math.ceil(tw)}px" width="${w}" height="${h}" alt="${esc(p.t + ', ' + it.c)}" decoding="async"${copy ? ' loading="lazy"' : ''}></a>`;
+          `${copy ? ' aria-hidden="true"' : ''}><img src="${url(it.n, M[it.n][2][0])}" srcset="${url(it.n, M[it.n][2][0])} ${M[it.n][2][0]}w${M[it.n][2][1] ? `, ${url(it.n, M[it.n][2][1])} ${M[it.n][2][1]}w` : ''}" sizes="${Math.ceil(tw)}px" width="${w}" height="${h}" alt="${esc(p.t + ', ' + it.c)}" decoding="async"${copy ? ' loading="lazy"' : ''}></a>`;
       });
       el.innerHTML = html; colsEl.appendChild(el);
       [...el.children].forEach((a, i) => tiles[i].el = a);
@@ -727,19 +761,53 @@ document.body.classList.add('on-field', 'tv');
 
   /* ================= list ================= */
   const listV = $('#list'), ls = $('#ls'), pvBox = $('#pvBox'), pvCap = $('#pvCap');
-  $('#workN').textContent = `${P.length} projects · apparel, flyers, identity · 2021\u2060–\u20602026`;   // the years never split across lines
+  $('#workN').textContent = `${P.length} projects · ${CH.length} channels · 2021\u2060–\u20602026`;   // the years never split across lines
   ls.innerHTML = P.map((p, k) => `<li><a class="row" href="#/work/${p.s}" data-k="${k}">` +
     `<span class="r-n mono">${p.n}</span><span class="r-t title">${esc(p.t)}</span><span class="r-d mono">${p.d}</span><span class="r-y mono">${p.y}</span><span class="r-c mono">${p.shots.length}&thinsp;img</span></a></li>`).join('');
-  const rows = $$('.row', ls);
-  let sel = 0;
+  const rows = $$('.row', ls), chs = $('#chs');
+  let sel = 0, ch = 0;
+  chs.innerHTML = CH.map((c, i) => `<button type="button" role="tab" class="ch" id="ch${i}" data-c="${i}" aria-controls="ls">` +
+    `<span class="ch-n">CH ${pad(i + 1)}</span><span class="ch-t">${c.t}</span><span class="ch-c">${P.filter(p => p.c === i).length}</span></button>`).join('');
+  const tabs = $$('.ch', chs);
+  // switching channel: only that channel's projects show, its first one previews, and the picture rolls like a tuner
+  function setCh(c, { pick = true, zap = true } = {}) {
+    ch = c;
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === c); t.tabIndex = i === c ? 0 : -1; });
+    ls.setAttribute('aria-labelledby', 'ch' + c);
+    rows.forEach(r => r.parentElement.hidden = P[+r.dataset.k].c !== c);
+    if (pick) { sel = P.findIndex(p => p.c === c); preview(sel, true); }
+    if (zap && !reduce()) { listV.classList.remove('zap'); void listV.offsetWidth; listV.classList.add('zap'); }
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => setCh(i));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); const j = (i + d + CH.length) % CH.length; setCh(j); tabs[j].focus();
+    });
+  });
+  // a remote: 1, 2, 3 change channel on the Work page
+  document.addEventListener('keydown', e => {
+    if (listV.hidden || e.metaKey || e.ctrlKey || e.altKey || !lb.hidden || !ov.hidden) return;
+    const c = +e.key - 1; if (c >= 0 && c < CH.length && /^[1-9]$/.test(e.key)) { setCh(c); tabs[c].focus({ focusVisible: false }); }
+  });
+  const visibleRows = () => rows.filter(r => !r.parentElement.hidden);
   // the incoming cover replaces the current one only once it is decoded; the latest choice wins
   let pvTok = 0, pvK = -1;
   function preview(k, force) {
     rows.forEach((r, i) => r.classList.toggle('on', i === k));
-    $('#osdI').textContent = P[k].n;
+    $('#osdI').textContent = P[k].n; $('#osdC').textContent = pad(P[k].c + 1);
     if (k === pvK && !force) return; pvK = k;
     if (!pvBox.clientWidth) return;
-    const p = P[k], n = p.shots[0][0], tok = ++pvTok;
+    // only pieces without a background are shown here; a project with none gets the deck's prompt instead
+    const p = P[k], shot = p.shots.find(sh => M[sh[0]][3]), tok = ++pvTok;
+    if (!shot) {
+      $$('.art', pvBox).forEach(o => { o.classList.add('old'); setTimeout(() => o.remove(), 260); });
+      pvBox.dataset.none = '▶ Play to view';
+      pvCap.innerHTML = `<b>${esc(p.t)}</b><span>${esc(p.shots[0][1])} · ${p.shots.length} img</span>`;
+      return;
+    }
+    delete pvBox.dataset.none;
+    const n = shot[0];
     const wrap = document.createElement('div'); wrap.innerHTML = artHTML(n, M[n][3] ? .9 : .82, true);
     const a = wrap.firstChild; a.style.visibility = 'hidden'; a.classList.add('old');
     pvBox.appendChild(a); fitAll(pvBox);
@@ -748,7 +816,7 @@ document.body.classList.add('on-field', 'tv');
       if (tok !== pvTok) { a.remove(); return; }
       a.style.visibility = ''; requestAnimationFrame(() => a.classList.remove('old'));
       $$('.art', pvBox).forEach(o => { if (o !== a) { o.classList.add('old'); setTimeout(() => o.remove(), 260); } });
-      pvCap.innerHTML = `<b>${esc(p.t)}</b><span>${esc(p.shots[0][1])} · ${p.shots.length} img</span>`;
+      pvCap.innerHTML = `<b>${esc(p.t)}</b><span>${esc(shot[1])} · ${p.shots.length} img</span>`;
     };
     (img.decode ? img.decode() : Promise.resolve()).then(done, done);
   }
@@ -757,7 +825,7 @@ document.body.classList.add('on-field', 'tv');
     r.addEventListener('focus', () => { sel = k; preview(k); });
     r.addEventListener('keydown', e => {
       const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
-      e.preventDefault(); rows[(k + d + P.length) % P.length].focus();
+      e.preventDefault(); const v = visibleRows(), i = v.indexOf(r); v[(i + d + v.length) % v.length].focus();
     });
   });
 
@@ -774,7 +842,7 @@ document.body.classList.add('on-field', 'tv');
     el.className = `layer ${kind(n)}`; el.dataset.n = n;
     el.style.width = w + 'px'; el.style.height = h + 'px';
     const im = new Image(); im.alt = `${p.t}, ${c}`; im.width = M[n][0]; im.height = M[n][1]; im.decoding = 'async';
-    if (lo) im.src = url(n, 400);
+    if (lo) im.src = url(n, M[n][2][0]);
     else { im.fetchPriority = 'high'; im.sizes = w + 'px'; im.srcset = srcset(n); im.src = url(n, M[n][2][Math.min(2, M[n][2].length - 1)]); }
     el.appendChild(im);
     el.insertAdjacentHTML('beforeend', `<div class="vcap mono" aria-hidden="true">${esc(c)} <span>${pad(j + 1)}/${pad(p.shots.length)}</span></div>`);
@@ -897,6 +965,7 @@ document.body.classList.add('on-field', 'tv');
   const lb = $('#lb'), lbImg = $('#lbImg'), lbSt = $('#lbSt'), lbOne = $('#lbOne');
   function openLb() {
     const [n, c] = P[cs.k].shots[cs.shown != null ? cs.shown : cs.j];
+    lbImg.className = M[n][4] ? 'ink-' + M[n][4] : '';
     lb.classList.remove('one'); lbOne.textContent = 'Actual size';
     lbImg.style.width = lbImg.style.height = ''; lbImg.removeAttribute('src');
     lbImg.width = M[n][0]; lbImg.height = M[n][1]; lbImg.alt = `${P[cs.k].t}, ${c}`; lbImg.src = largest(n);
@@ -967,7 +1036,7 @@ document.body.classList.add('on-field', 'tv');
       name = 'field';               // opened directly: the work drifts behind
     }
 
-    const prev = shown;
+    const prev = shown, cs0 = cs ? cs.k : -1;
     if (name !== prev || name === 'case') {
       const leavingField = prev === 'field' && name === 'case' && from && !reduce();
       Object.entries(view).forEach(([n, v]) => {
@@ -989,6 +1058,8 @@ document.body.classList.add('on-field', 'tv');
       if (name === 'list') {
         fitAll(listV);
         if (typeof st.sel === 'number') sel = st.sel;
+        else if (prev === 'case' && cs0 >= 0) sel = cs0;
+        setCh(P[sel].c, { pick: false, zap: false });
         preview(sel, true);
         scrollTo(0, st.y || 0);
         if (prev === 'case' && typeof st.sel === 'number' && rows[st.sel]) rows[st.sel].focus({ preventScroll: true });
