@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LASCU — Juan Lascurain</title>
-<meta name="claude:search" content="A designer and DJ's portfolio site. A VHS-style entry screen opens onto a CRT screen (light or dark) where apparel, identity, motion and web work drift behind the name LASCU. The Work page is split into channels: Apparel, Identity, Motion and Web. On the landing screen a click enlarges a piece in place, with a link to its project; on the Work list's preview and on a project page a click zooms into the picture in place. Visitors can also switch to a list of projects, or open the contact page. It looks like tape playback on an old television, with scanlines, colour ghosting and a camcorder readout.">
+<meta name="claude:search" content="A designer and DJ's portfolio site. A CRT screen (light or dark) where apparel graphics drift behind the name LASCU, led by a small screen that flips through every project like changing channels. The Work index is a programme guide in two channels, Apparel and Identity; each project scrolls piece by piece. A click on the landing enlarges a piece in place, with a link to its project; on the index preview and on a project page a click zooms into the picture. It looks like an old television, with scanlines, grain and colour ghosting.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, visual identity, motion and art direction.">
 <meta name="color-scheme" content="light dark">
@@ -94,6 +94,21 @@
   .tile.cut img { filter: var(--cut-s); }
   .tile.flat img { box-shadow: 0 0 0 1px var(--line), 0 10px 26px -14px rgba(0, 0, 0, .45); }
   .tile.vid::after { content: '▶'; position: absolute; left: 8px; bottom: 8px; font: 400 15px/1 'VT323', var(--mono); color: #fff; background: rgba(0, 0, 0, .62); padding: 3px 6px 2px; }
+  /* the scan: a channel-flipping screen in the drift */
+  .tile.scan img { position: absolute; width: auto; opacity: 0; }
+  .tile.scan img.on { opacity: 1; }
+  .tile.scan img.cut { filter: var(--cut-s); }
+  [data-theme="dark"] .tile.scan img.cut { filter: drop-shadow(0 0 .7px rgba(238, 240, 234, .38)) drop-shadow(0 0 10px rgba(238, 240, 234, .05)); }
+  .tile.scan img.flat { box-shadow: 0 0 0 1px var(--line), 0 10px 26px -14px rgba(0, 0, 0, .45); }
+  .tile.scan::before { content: ''; position: absolute; inset: -4%; z-index: 1; pointer-events: none; opacity: 0; background: var(--noise) 0 0 / 110px; mix-blend-mode: multiply; }
+  [data-theme="dark"] .tile.scan::before { mix-blend-mode: screen; }
+  .tile.scan.zap::before { animation: scz .22s steps(3, end); }
+  .tile.scan.zap img.on { animation: scj .22s steps(3, end); }
+  @keyframes scz { 0% { opacity: .95; background-position: 0 0; } 40% { opacity: .7; background-position: 37px 61px; } 75% { opacity: .35; background-position: 81px 13px; } 100% { opacity: 0; } }
+  @keyframes scj { 0% { translate: -7px 0; clip-path: inset(0 0 52% 0); }
+    40% { translate: 5px 0; clip-path: inset(18% 0 0 0); } 75% { translate: -2px 0; clip-path: none; } 100% { translate: 0 0; } }
+  .sc-b { position: absolute; left: 0; bottom: -22px; z-index: 2; display: flex; gap: 8px; font: 400 15px/1 'VT323', var(--mono); color: var(--mute); white-space: nowrap; letter-spacing: .02em; }
+  .sc-b b { font-weight: 400; color: var(--ink); text-transform: uppercase; }
   #field.ready .tile { opacity: 1; transform: none; }
   #field.live .tile { --d: 0s; transition-duration: .28s, .4s; }
   #field.hover .tile { opacity: .3; }
@@ -248,8 +263,8 @@
 
   /* ---------- the tube ----------
      The site is the picture on a CRT: slightly green-grey glass, scanlines, grain and a rolling band over everything,
-     rounded tube corners; the name and the titles are sliced into scan rows with colour ghosting. A fast pointer tears
-     the picture, a still one clears it, and an opened piece is locked sharp above the lines. The work keeps its own colour. */
+     rounded tube corners; the name and the titles are sliced into scan rows with colour ghosting. An opened piece is
+     locked sharp above the lines. The work keeps its own colour. */
   body.tv { --paper: #e8eae4; --ink: #0d0e0d; --mute: #5f645e; --line: #c4c8c1; --hi: #dadcd5; color-scheme: light; --bar: #0d0e0d; --bar-ink: #e8eae4;
     --scr: #f6f7f2, #e6e8e2 55%, #c9ccc4; --vig: rgba(20, 24, 20, .32); --scan: rgba(0, 0, 0, .085); --band: rgba(255, 255, 255, .22);
     --grain: .07; --trk: rgba(236, 238, 232, .82); --inv-mute: #b5bab3; --glow: 0 0 0 transparent; }
@@ -272,16 +287,9 @@
   .band { position: absolute; left: 0; right: 0; top: 0; height: 22vh; background: linear-gradient(transparent, var(--band) 50%, transparent); animation: roll 9s linear infinite; }
   @keyframes roll { from { transform: translateY(-25vh); } to { transform: translateY(105vh); } }
   /* the cut between views happens under a burst of static */
-  .crt::after { content: ''; position: absolute; inset: -60px; background: var(--noise) 0 0 / 120px; opacity: calc(var(--sig, 0) * .24); mix-blend-mode: multiply; }
   [data-theme="dark"] .crt::after { mix-blend-mode: screen; }
   .crt.hit::after { animation: hit .16s steps(2, end); }
   @keyframes hit { 0% { opacity: .55; transform: translate(-17px, 9px); } 50% { opacity: .3; transform: translate(11px, -23px); } 100% { opacity: 0; } }
-  /* signal strength: a fast pointer tears the picture with tracking bands and a slight slip; a still one clears it */
-  .tear { position: absolute; left: -3%; right: -3%; top: var(--ty, 40%); height: 5vh; opacity: calc(var(--sig, 0) * .9); mix-blend-mode: multiply;
-    background: linear-gradient(transparent, var(--trk) 30%, var(--trk) 70%, transparent), var(--noise) 0 0 / 160px; translate: calc(var(--jx, 0px) * 3) 0; }
-  .tear + .tear { top: var(--ty2, 70%); height: 2.4vh; translate: calc(var(--jx, 0px) * -4) 0; }
-  [data-theme="dark"] .tear { mix-blend-mode: screen; }
-  .tv #cols, .tv #list .lv, .tv .pv-box { translate: var(--jx, 0px) 0; }
   /* an opened piece is locked: it sits above the scanlines, sharp */
   .tv #case .reel { z-index: 46; }
   .tv #case .strip { z-index: 47; }   /* the thumbnails stay reachable over the locked picture */
@@ -407,7 +415,6 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }
     .slide:not(.seen) .sl-box .art { opacity: 1; transform: none; }
-    .tear { display: none; } .crt::after { opacity: 0; } .tv #cols, .tv #list .lv, .tv .pv-box { translate: none; }
   }
 </style>
 
@@ -435,7 +442,7 @@
 </section>
 <div class="peek" id="peek" hidden role="dialog" aria-modal="true" aria-label="Enlarged piece"><div class="pk-art" id="pkArt"><img alt="" id="pkImg" decoding="async"></div>
   <p class="pk-bar"><span id="pkCap"></span><a id="pkGo" href="#/work">Open project →</a></p></div>
-<div class="crt" aria-hidden="true"><i class="grain"></i><i class="band"></i><i class="tear"></i><i class="tear"></i></div>
+<div class="crt" aria-hidden="true"><i class="grain"></i><i class="band"></i></div>
 
 <main id="list" hidden aria-labelledby="workH">
   <div class="lv">
@@ -467,22 +474,23 @@
 document.body.classList.add('on-field', 'tv');
 (() => {
   // name: [width, height, available widths, transparent cut-out?]
-  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"ecco-back":[2090,1668,[400,800,1400,2090],1],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"keagan":[1977,1694,[400,800,1400,1977],1],"sp-signal":[3840,2160,[400,800,1400,2400],0],"sp-portrait":[2048,2290,[400,800,1400,2048],0],"sp-raptor":[3840,2160,[400,800,1400,2400],0],"sp-seal":[2048,2290,[400,800,1400,2048],0],"sp-trail":[2048,2290,[400,800,1400,2048],0],"sp-cap":[2048,2290,[400,800,1400,2048],0],"sp-posters":[3840,2160,[400,800,1400,2400],0],"sp-depot":[2048,2290,[400,800,1400,2048],0],"sp-crown":[2048,2290,[400,800,1400,2048],0],"d420-cover":[2501,1405,[400,800,1400,2400],0],"d420-system":[2501,1405,[400,800,1400,2400],0],"d420-smoke":[1240,1554,[400,800,1240],0],"d420-cards":[2501,1405,[400,800,1400,2400],0],"d420-passes":[2501,1405,[400,800,1400,2400],0],"d420-stickers":[2501,1405,[400,800,1400,2400],0],"d420-tray":[2501,1405,[400,800,1400,2400],0],"d420-ledger":[1240,1554,[400,800,1240],0],"ry-hoja":[1600,900,[400,800,1400,1600],0],"ry-marcas":[1600,900,[400,800,1400,1600],0],"ry-sobre":[1080,1350,[400,800,1080],0],"ry-hoodie":[1080,1350,[400,800,1080],0],"ry-flatlay":[1080,1350,[400,800,1080],0],"ry-espalda":[1080,1350,[400,800,1080],0],"ry-tarro":[1080,1350,[400,800,1080],0],"ry-mesa":[1080,1350,[400,800,1080],0],"ry-r-patron":[1080,1920,[400,800,1080],0],"lascu-poster-wall":[2400,1600,[400,800,1400,2400],0],"lascu-wild-posting":[2400,1600,[400,800,1400,2400],0],"lascu-cards-stone":[1600,2000,[400,800,1400,1600],0],"lascu-tote":[1600,2000,[400,800,1400,1600],0],"lascu-hang-tags":[1600,2000,[400,800,1400,1600],0],"lascu-sticker-sheet":[2400,1600,[400,800,1400,2400],0],"lascu-release-001":[1000,1414,[400,800,1000],0],"d420-reel":[1920,1080,[400,800,1400,1920],0]};
+  const M = {"summit-nitm":[2969,2463,[400,800,1400,2400],1],"summit-sun-back":[2969,2463,[400,800,1400,2400],1],"summit-thankyou":[2969,2463,[400,800,1400,2400],1],"summit-cmyj":[2969,2463,[400,800,1400,2400],1],"summit-smile":[2140,1869,[400,800,1400,2140],1],"soviet-shhhh":[2090,1652,[400,800,1400,2090],1],"soviet-velour":[1544,1100,[400,800,1400,1544],1],"soviet-sweater":[1265,1287,[400,800,1265],1],"soviet-pressure":[3078,1916,[400,800,1400,2400],1],"soviet-s0brazy":[3000,3000,[400,800,1400,2400],0],"july-smile":[1818,1481,[400,800,1400,1818],1],"july-file":[2092,1656,[400,800,1400,2092],1],"july-summ1t":[1607,1227,[400,800,1400,1607],1],"july-summ1t-art":[4000,3590,[400,800,1400,2400],1],"reborn-tee":[2967,2602,[400,800,1400,2400],1],"safeplace-tee":[2966,2601,[400,800,1400,2400],1],"ecco-back":[2090,1668,[400,800,1400,2090],1],"love-n-hate":[2266,2978,[400,800,1400,2266],1],"digital-jesus":[2312,1649,[400,800,1400,2312],1],"keagan":[1977,1694,[400,800,1400,1977],1],"sp-signal":[3840,2160,[400,800,1400,2400],0],"sp-portrait":[2048,2290,[400,800,1400,2048],0],"sp-raptor":[3840,2160,[400,800,1400,2400],0],"sp-seal":[2048,2290,[400,800,1400,2048],0],"sp-trail":[2048,2290,[400,800,1400,2048],0],"sp-cap":[2048,2290,[400,800,1400,2048],0],"sp-posters":[3840,2160,[400,800,1400,2400],0],"sp-depot":[2048,2290,[400,800,1400,2048],0],"sp-crown":[2048,2290,[400,800,1400,2048],0],"d420-cover":[2501,1405,[400,800,1400,2400],0],"d420-system":[2501,1405,[400,800,1400,2400],0],"d420-smoke":[1240,1554,[400,800,1240],0],"d420-cards":[2501,1405,[400,800,1400,2400],0],"d420-passes":[2501,1405,[400,800,1400,2400],0],"d420-stickers":[2501,1405,[400,800,1400,2400],0],"d420-tray":[2501,1405,[400,800,1400,2400],0],"d420-ledger":[1240,1554,[400,800,1240],0],"ry-hoja":[1600,900,[400,800,1400,1600],0],"ry-marcas":[1600,900,[400,800,1400,1600],0],"ry-sobre":[1080,1350,[400,800,1080],0],"ry-hoodie":[1080,1350,[400,800,1080],0],"ry-flatlay":[1080,1350,[400,800,1080],0],"ry-espalda":[1080,1350,[400,800,1080],0],"ry-tarro":[1080,1350,[400,800,1080],0],"ry-mesa":[1080,1350,[400,800,1080],0],"ry-r-patron":[1080,1920,[400,800,1080],0],"lascu-poster-wall":[2400,1600,[400,800,1400,2400],0],"lascu-wild-posting":[2400,1600,[400,800,1400,2400],0],"lascu-cards-stone":[1600,2000,[400,800,1400,1600],0],"lascu-tote":[1600,2000,[400,800,1400,1600],0],"lascu-hang-tags":[1600,2000,[400,800,1400,1600],0],"lascu-sticker-sheet":[2400,1600,[400,800,1400,2400],0],"lascu-release-001":[1000,1414,[400,800,1000],0],"d420-reel":[1920,1080,[400,800,1400,1920],0],"safeplace-art":[2400,2400,[400,800,1400,2400],1],"reborn-tags":[2956,3000,[400,800,1400,2400],1,"w"],"ecco-front":[2091,1653,[400,800,1400,2091],1],"d420-mark":[2501,1405,[400,800,1400,2400],0],"d420-palette":[2501,1405,[400,800,1400,2400],0],"d420-script":[2501,1405,[400,800,1400,2400],0],"ry-idea":[1600,900,[400,800,1400,1600],0],"ry-color":[1600,900,[400,800,1400,1600],0],"ry-apps":[1600,900,[400,800,1400,1600],0],"sp-trims":[3840,2160,[400,800,1400,2400],0],"sp-scale":[2048,2290,[400,800,1400,2048],0]};
 
   const LASCU = 'Design + DJ set as LASCU';
   // Each project opens on its strongest application, then the artwork, then further applications.
   // Apparel years come from the source files' dates.
   const P = [
     { s: 'ryoku', t: 'RYOKU', d: 'Identity', y: '2026', meta: ['Streetwear label, Madrid', 'Identity proposal', 'Art direction'], shots: [
-      ['ry-hoja', 'Pattern sheet, key visual'], ['ry-sobre', 'Pattern N\u00ba 002, drop poster'], ['ry-marcas', 'Marks'], ['ry-r-patron', 'Reel: the cut draws itself'],
+      ['ry-hoja', 'Pattern sheet, key visual'], ['ry-sobre', 'Pattern N\u00ba 002, drop poster'], ['ry-idea', 'The idea: every piece is cut on the table'],
+      ['ry-marcas', 'Marks'], ['ry-color', 'Colour and type'], ['ry-apps', 'Hang tag, neck label, shipping label'], ['ry-r-patron', 'Reel: the cut draws itself'],
       ['ry-hoodie', 'Piece 01, hoodie'], ['ry-espalda', 'Back print'], ['ry-flatlay', 'The table'], ['ry-tarro', 'Jar and lighter'], ['ry-mesa', 'Sticker table']] },
     { s: 'district-420', t: 'District 420', d: 'Identity', y: '2026', meta: ['Private social club', 'Brand identity', 'Design'], shots: [
       ['d420-cards', 'Member cards'], ['d420-cover', 'Key visual'], ['d420-reel', 'Reel, 120 BPM'], ['d420-system', 'Wordmark, script and monogram'],
-      ['d420-smoke', 'Poster, {Smoke} meets silence'], ['d420-passes', 'Plot pass and day lease'], ['d420-stickers', 'Sticker set'],
+      ['d420-mark', 'Monogram construction'], ['d420-palette', 'Colour'], ['d420-script', 'Script'], ['d420-smoke', 'Poster, {Smoke} meets silence'], ['d420-passes', 'Plot pass and day lease'], ['d420-stickers', 'Sticker set'],
       ['d420-tray', 'Tray and matches'], ['d420-ledger', 'The Ledger, members\u2019 menu']] },
     { s: 'safe-place-ny', t: 'Safe Place NY', d: 'Identity', y: '2026', meta: ['Refuge', 'Identity system', 'Art direction'], shots: [
-      ['sp-signal', 'Signal'], ['sp-portrait', 'Field portrait'], ['sp-raptor', 'Raptor, chest print'], ['sp-crown', 'Crown embroidery'],
-      ['sp-depot', 'Depot'], ['sp-cap', 'Watch cap, woven label'], ['sp-trail', 'Trail'], ['sp-posters', 'Poster series'], ['sp-seal', 'Refuge seal']] },
+      ['sp-signal', 'Signal'], ['sp-portrait', 'Field portrait'], ['sp-raptor', 'Raptor, chest print'], ['sp-trims', 'Trims and labels'], ['sp-crown', 'Crown embroidery'],
+      ['sp-depot', 'Depot'], ['sp-cap', 'Watch cap, woven label'], ['sp-scale', 'Visibility scale'], ['sp-trail', 'Trail'], ['sp-posters', 'Poster series'], ['sp-seal', 'Refuge seal']] },
     { s: 'lascu', t: 'LASCU', d: 'Identity', y: '2026', meta: ['Own label', 'Brand identity', 'Design'], shots: [
       ['lascu-poster-wall', 'Release poster'], ['lascu-release-001', 'Release 001, Made slowly, said once'], ['lascu-wild-posting', 'Wild posting'],
       ['lascu-cards-stone', 'Cards'], ['lascu-hang-tags', 'Hang tags'], ['lascu-tote', 'Tote'], ['lascu-sticker-sheet', 'Sticker sheet']] },
@@ -493,9 +501,14 @@ document.body.classList.add('on-field', 'tv');
       ['soviet-shhhh', 'Tee, front'], ['soviet-sweater', 'Knit sweater'], ['soviet-velour', 'Velour ringer tee'], ['soviet-pressure', 'Artwork'], ['soviet-s0brazy', 'Graphic sheet']] },
     { s: 'sh-july-26', t: 'SH\u2014July 26', d: 'Capsule', y: '2021', meta: ['For Summit', 'Capsule graphics', 'Design'], shots: [
       ['july-smile', 'Just Smile, crewneck'], ['july-file', 'Classified, tee'], ['july-summ1t', 'Summ1t, crewneck'], ['july-summ1t-art', 'Summ1t, artwork']] },
+    { s: 'safeplace', t: 'Safeplace', d: 'Graphic', y: '2022', meta: ['Premade graphic', 'Design'], shots: [
+      ['safeplace-tee', 'Botanical Gardens, tee'], ['safeplace-art', 'Artwork']] },
+    { s: 'reborn', t: 'Reborn', d: 'Apparel', y: '2022', meta: ['Tee and tags', 'Design'], shots: [
+      ['reborn-tee', 'Tee'], ['reborn-tags', 'Tags']] },
     { s: 'selected-graphics', t: 'Selected graphics', d: 'Apparel', y: '2021\u201324', meta: ['Apparel graphics', 'Design'], shots: [
-      ['digital-jesus', 'Digital Jesus, tee'], ['love-n-hate', 'Love N Hate, hoodie'], ['reborn-tee', 'Reborn, tee'],
-      ['safeplace-tee', 'Safeplace, Botanical Gardens, tee'], ['ecco-back', 'Ecco, back'], ['keagan', 'Graphic']] },
+      ['digital-jesus', 'Digital Jesus, tee'], ['love-n-hate', 'Love N Hate, hoodie'], ['keagan', 'Graphic']] },
+    { s: 'ecco', t: 'Ecco', d: 'Concept', y: '2021', meta: ['Apparel concept', 'Design'], shots: [
+      ['ecco-back', 'Back'], ['ecco-front', 'Front']] },
   ];
   // the work is split into channels; projects keep their order inside each channel and are numbered straight through
   // only channels that hold work are on the dial; a project not listed here is Apparel
@@ -574,15 +587,54 @@ document.body.classList.add('on-field', 'tv');
   /* ================= field ================= */
   const field = $('#field'), colsEl = $('#cols'), tip = $('#tip');
   const items = [];
-  // the landing shows a hand-picked set: the strongest piece of each kind of work, read as a mix of objects and prints.
-  // Listed in rows across the columns, the middle column first, so every screen mixes garments, identity and motion.
-  const FIELD = ['ry-sobre', 'soviet-shhhh', 'd420-cards', 'summit-nitm', 'sp-portrait',
-    'july-smile', 'lascu-poster-wall', 'digital-jesus', 'd420-smoke', 'soviet-sweater',
-    'sp-crown', 'july-summ1t', 'd420-reel', 'ry-hoodie', 'lascu-tote'];
-  FIELD.forEach(n => { const k = P.findIndex(p => p.shots.some(sh => sh[0] === n)); if (k < 0) return;
-    const j = P[k].shots.findIndex(sh => sh[0] === n); items.push({ n, c: P[k].shots[j][1], k, j }); });
+  // the landing is garments first, with a few identity pieces as accents. Listed in rows across the columns, the middle
+  // column first. It opens on the scan: one screen that flips through every project, channel by channel.
+  const FIELD = ['scan', 'summit-nitm', 'soviet-shhhh', 'ry-sobre', 'july-smile',
+    'reborn-tee', 'd420-cards', 'digital-jesus', 'soviet-sweater', 'safeplace-tee',
+    'july-summ1t', 'ecco-back', 'sp-cap', 'love-n-hate', 'lascu-poster-wall', 'summit-thankyou'];
+  const at = n => { const k = P.findIndex(p => p.shots.some(sh => sh[0] === n)); return k < 0 ? null : { n, k, j: P[k].shots.findIndex(sh => sh[0] === n) }; };
+  // the scan's channels: one piece per project, in the index's order (a different piece from the drift where there is one)
+  const SCAN_PICK = { 'summit-studios': 'summit-sun-back', 'soviet-angels': 'soviet-velour', 'sh-july-26': 'july-file', 'safeplace': 'safeplace-art',
+    'reborn': 'reborn-tags', 'selected-graphics': 'keagan', 'ecco': 'ecco-front', 'ryoku': 'ry-hoja', 'district-420': 'd420-cover',
+    'safe-place-ny': 'sp-signal', 'lascu': 'lascu-wild-posting' };
+  const SCAN = P.map(p => at(SCAN_PICK[p.s] || p.shots.find(sh => !V[sh[0]])[0])).filter(Boolean);
+  const SCAN_AR = 1.25;
+  FIELD.forEach(n => { if (n === 'scan') return items.push({ scan: true, n: SCAN[0].n, k: SCAN[0].k, j: SCAN[0].j, c: P[SCAN[0].k].shots[SCAN[0].j][1] });
+    const a = at(n); if (a) items.push({ ...a, c: P[a.k].shots[a.j][1] }); });
   let cols = [], off = 0, boost = 0, speed = 0, hot = null, drag = null, dragged = false, ranIntro = false, NZ = null, H0 = 0;
   function nameZone() { const nr = $('.name').getBoundingClientRect(), pd = innerWidth < 900 ? 6 : 14; NZ = { l: nr.left - pd, r: nr.right + pd, t: nr.top - pd, b: nr.bottom + pd }; }
+
+  // ---- the scan: a screen inside the screen that changes channel every few seconds, through every project.
+  // Each channel's piece is fitted inside the box; a click opens whichever piece is on.
+  function scanHTML(tw, th, x, y, copy) {
+    const it = SCAN[scanI], p = P[it.k];
+    const imgs = SCAN.map((f, i) => {
+      const [w, h] = M[f.n], k = Math.min(tw / w, th / h), iw = w * k, ih = h * k, q = P[f.k];
+      return `<img class="${M[f.n][3] ? 'cut' : 'flat'}${i === scanI ? ' on' : ''}" src="${url(f.n, M[f.n][2][0])}" srcset="${srcset(f.n)}" sizes="${Math.ceil(iw)}px" width="${w}" height="${h}"` +
+        ` style="left:${((tw - iw) / 2).toFixed(1)}px;top:${((th - ih) / 2).toFixed(1)}px;width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px" alt="${i === scanI ? esc(q.t + ', ' + q.shots[f.j][1]) : ''}" decoding="async"${copy || i > 1 ? ' loading="lazy"' : ''}>`;
+    }).join('');
+    return `<a class="tile scan" href="#/work/${p.s}/${it.j + 1}" tabindex="-1" data-k="${it.k}" data-j="${it.j}" data-c="${esc(scanCap(it))}"` +
+      ` style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${tw.toFixed(1)}px;height:${th.toFixed(1)}px"${copy ? ' aria-hidden="true"' : ''}>${imgs}` +
+      `<span class="sc-b mono" aria-hidden="true">CH ${p.n}<b>${esc(p.t)}</b></span></a>`;
+  }
+  const scanCap = it => `${P[it.k].t} — ${P[it.k].shots[it.j][1]}`;
+  let scanI = 0, scanT = 0;
+  const SCAN_MS = 1700;
+  function scanStep() {
+    clearTimeout(scanT); scanT = setTimeout(scanStep, SCAN_MS);
+    // hold the channel while it is pointed at, opened, or off screen
+    if (field.hidden || document.hidden || reduce() || pk || (hot && hot.classList.contains('scan'))) return;
+    scanI = (scanI + 1) % SCAN.length;
+    const it = SCAN[scanI], p = P[it.k];
+    colsEl.querySelectorAll('.tile.scan').forEach(t => {
+      t.href = `#/work/${p.s}/${it.j + 1}`; t.dataset.k = it.k; t.dataset.j = it.j; t.dataset.c = scanCap(it);
+      t.querySelectorAll('img').forEach((im, i) => { im.classList.toggle('on', i === scanI); im.alt = i === scanI ? `${p.t}, ${p.shots[it.j][1]}` : ''; if (i === (scanI + 1) % SCAN.length) im.loading = 'eager'; });
+      t.querySelector('.sc-b').innerHTML = `CH ${p.n}<b>${esc(p.t)}</b>`;
+      t.classList.remove('zap'); void t.offsetWidth; t.classList.add('zap');
+    });
+  }
+  scanT = setTimeout(scanStep, SCAN_MS + 1200);
+  const tileImg = t => t.querySelector('img.on') || t.querySelector('img');
 
   let builtW = 0;
   function buildField() {
@@ -599,8 +651,8 @@ document.body.classList.add('on-field', 'tv');
     const geo = lists.map((list, c) => {
       let y = (c % 2 ? unit * .55 : unit * .1) + (mob ? 64 : 70);
       const g = list.map(it => {
-        const [w, h] = M[it.n], ar = w / h;
-        const tw = Math.min(unit * (M[it.n][3] ? 1.18 : ar > 1.2 ? 1.36 : 1) * (.9 + rnd() * .2), cw * .92), th = tw / ar;
+        const ar = it.scan ? SCAN_AR : M[it.n][0] / M[it.n][1];
+        const tw = it.scan ? Math.min(unit * 1.6, cw * .94) : Math.min(unit * (M[it.n][3] ? 1.18 : ar > 1.2 ? 1.36 : 1) * (.9 + rnd() * .2), cw * .92), th = tw / ar;
         const t = { it, tw, th, x: c * cw + (cw - tw) / 2 + (rnd() - .5) * cw * (mob ? .08 : .16), y };
         y += th + unit * (mob ? .28 : .32) + rnd() * unit * (mob ? .3 : .55);
         return t;
@@ -616,6 +668,7 @@ document.body.classList.add('on-field', 'tv');
       for (let rep = 0; rep * period < period + H; rep++) g.forEach(({ it, tw, th, x, y }) => {
         const [w, h] = M[it.n], p = P[it.k], copy = rep > 0, ty = y + rep * period;
         tiles.push({ x, y: ty, w: tw, h: th, s: 0 });
+        if (it.scan) { html += scanHTML(tw, th, x, ty, copy); return; }
         html += `<a class="tile ${M[it.n][3] ? 'cut' : 'flat'}${V[it.n] ? ' vid' : ''}" href="#/work/${p.s}/${it.j + 1}" tabindex="-1" data-k="${it.k}" data-j="${it.j}"` +
           ` data-c="${esc(p.t + ' — ' + it.c)}" style="left:${x.toFixed(1)}px;top:${ty.toFixed(1)}px;width:${tw.toFixed(1)}px;height:${th.toFixed(1)}px"` +
           `${copy ? ' aria-hidden="true"' : ''}><img src="${url(it.n, M[it.n][2][0])}" srcset="${url(it.n, M[it.n][2][0])} ${M[it.n][2][0]}w${M[it.n][2][1] ? `, ${url(it.n, M[it.n][2][1])} ${M[it.n][2][1]}w` : ''}" sizes="${Math.ceil(tw)}px" width="${w}" height="${h}" alt="${esc(p.t + ', ' + it.c)}" decoding="async"${copy ? ' loading="lazy"' : ''}></a>`;
@@ -705,7 +758,7 @@ document.body.classList.add('on-field', 'tv');
     return { x: (W - tw) / 2, y: top + (H - top - bot - th) / 2, w: tw, h: th };
   }
   function openPeek(t) {
-    const k = +t.dataset.k, j = +t.dataset.j, [n, c] = P[k].shots[j], from = t.querySelector('img'), r = from.getBoundingClientRect(), b = peekBox(n);
+    const k = +t.dataset.k, j = +t.dataset.j, [n, c] = P[k].shots[j], from = tileImg(t), r = from.getBoundingClientRect(), b = peekBox(n);
     stopField();
     if (hot) { hot.classList.remove('hot'); hot = null; } field.classList.remove('hover'); tip.classList.remove('on');
     pkArt.className = 'pk-art ' + kind(n);
@@ -730,7 +783,7 @@ document.body.classList.add('on-field', 'tv');
       if (!field.hidden) startField();
     };
     document.body.classList.remove('peeking'); pkUnzoom();
-    const r = t.querySelector('img').getBoundingClientRect(), b = pkArt.getBoundingClientRect();
+    const r = tileImg(t).getBoundingClientRect(), b = pkArt.getBoundingClientRect();
     if (instant || reduce() || !r.width) { pkArt.getAnimations().forEach(a => a.cancel()); return done(); }
     peek.classList.add('closing');
     const a = pkArt.animate([{ transform: 'none' }, { transform: `translate(${r.left - b.left}px, ${r.top - b.top}px) scale(${r.width / b.width}, ${r.height / b.height})` }],
@@ -1063,30 +1116,6 @@ document.body.classList.add('on-field', 'tv');
   }, true);
 
 
-  // Signal strength. Pointer speed is the signal: moving fast tears the picture (tracking bands, static, a slight slip),
-  // holding still clears it, and anything opened (a project, a peek, a zoom) locks it sharp.
-  const rootS = document.documentElement.style;
-  let sg = 0, sgT = 0, sgLast = null, sgRun = 0, sgF = 0;
-  const sigLocked = () => shown === 'case' || document.body.classList.contains('peeking') || !!document.querySelector('.zoomed');
-  function sigKick() { if (!sgRun) sgRun = requestAnimationFrame(sigTick); }
-  function sigTick() {
-    sgRun = 0;
-    if (sigLocked() || reduce()) sgT = 0;
-    sg += (sgT - sg) * (sgT > sg ? .45 : .14); sgT *= .8;
-    if (sg < .005 && sgT < .005) sg = sgT = 0;
-    rootS.setProperty('--sig', sg.toFixed(3));
-    rootS.setProperty('--jx', sg ? ((Math.random() - .5) * 2 * sg * 6).toFixed(1) + 'px' : '0px');
-    if (sg && ++sgF % 3 === 0) { rootS.setProperty('--ty', (8 + Math.random() * 74).toFixed(1) + '%'); rootS.setProperty('--ty2', (10 + Math.random() * 80).toFixed(1) + '%'); }
-    if (sg || sgT) sigKick();
-  }
-  addEventListener('pointermove', e => {
-    const t = e.timeStamp;
-    if (sgLast && t - sgLast[2] < 120) { const v = Math.hypot(e.clientX - sgLast[0], e.clientY - sgLast[1]) / Math.max(t - sgLast[2], 8);
-      sgT = Math.max(sgT, Math.min(1, (v - .7) / 3.2)); }
-    sgLast = [e.clientX, e.clientY, t]; sigKick();
-  }, { passive: true });
-  addEventListener('wheel', e => { if (document.body.classList.contains('on-field')) { sgT = Math.max(sgT, Math.min(.8, Math.abs(e.deltaY) / 400)); sigKick(); } }, { passive: true });
-  ['hashchange', 'click', 'keyup'].forEach(ev => addEventListener(ev, () => sigKick(), { passive: true }));
 
   // a change of view is a change of channel: a burst of static masks the cut
   const crt = $('.crt');
