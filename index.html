@@ -189,6 +189,16 @@
      The window's edges fade, so a piece slides in and out of the glass instead of being cut by the title. */
   .cs-top { position: fixed; left: 0; right: 0; top: calc(var(--hd) + 6px); z-index: 3; text-align: center; padding: 0 var(--m); pointer-events: none; }
   .cs-t { font-size: clamp(30px, 3.4vw, 52px); }
+  .cs-top { padding: 0 calc(var(--m) + 52px); }
+  @media (max-width: 380px) { .cs-t { font-size: 7vw; } }
+  /* the way out, always in the same corner: back to wherever the project was opened from */
+  .cs-x { position: fixed; right: calc(var(--m) - 10px); top: calc(var(--hd) + 2px); z-index: 48; display: grid; place-items: center; width: 48px; height: 48px; color: var(--ink); border-radius: 50%;
+    transition: transform .3s var(--spring), background-color .2s var(--ease); }
+  .cs-x svg { width: 24px; height: 24px; }
+  .cs-x:hover { transform: rotate(90deg); }
+  .cs-x:active { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+  .cs-x:focus-visible { outline: 1.5px solid currentColor; outline-offset: -4px; }
+  @media (max-width: 699px) { .cs-top { padding: 0 var(--m); } .cs-x { width: 44px; height: 44px; } }
   .cs-m { margin-top: 9px; color: var(--mute); }
   .cs-m span + span::before { content: ' · '; }
   .reel { position: fixed; z-index: 2; left: 0; right: 0; top: calc(var(--hd) + 96px); bottom: 74px; overflow-y: auto; overflow-x: hidden;
@@ -861,7 +871,7 @@ document.body.classList.add('on-field', 'tv');
   // The title stays at the top and the way out at the bottom; between them the pieces pass one per screen and snap.
   // Scroll, swipe, the arrow keys or the thumbnails move through it; a click on a piece looks closer.
   const view = { field, list: listV, case: $('#case') };
-  let cs = null, pendingFrom = null;
+  let cs = null, pendingFrom = null, caseBack = '#/work';
   const room = n => M[n][3] ? (innerWidth < 900 ? .94 : .84) : 1;   // garments get air around the silhouette
   function pieceHTML(p, n, c, i) {
     const alt = esc(`${p.t}, ${c}`);
@@ -871,6 +881,7 @@ document.body.classList.add('on-field', 'tv');
   function renderCase(k, j, from) {
     const p = P[k], nx = P[(k + 1) % P.length];
     view.case.innerHTML =
+      `<a class="cs-x" href="${caseBack}" aria-label="Close ${esc(p.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></a>` +
       `<div class="cs-top"><h1 class="cs-t title">${esc(p.t)}</h1><div class="cs-m mono"><span>${p.n}</span><span>${p.d}</span><span>${p.y}</span>${p.meta.map(m => `<span>${esc(m)}</span>`).join('')}</div></div>` +
       `<div class="reel">${p.shots.map(([n, c], i) => `<section class="slide" data-j="${i}" aria-label="${i + 1} of ${p.shots.length}: ${esc(c)}"><figure class="sl-box">${pieceHTML(p, n, c, i)}</figure></section>`).join('')}</div>` +
       `<div class="strip" role="group" aria-label="Pieces in ${esc(p.t)}">${p.shots.map(([n, c], i) => `<button type="button" class="th${V[n] ? ' vid' : ''}" data-j="${i}" aria-label="${i + 1}: ${esc(c)}">${artHTML(n, .92)}</button>`).join('')}</div>` +
@@ -1021,7 +1032,7 @@ document.body.classList.add('on-field', 'tv');
       const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key] || (e.key === ' ' && !e.target.closest('button, a') ? (e.shiftKey ? -1 : 1) : 0);
       if (d) { e.preventDefault(); goSlide(cs.j + d); }
       if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); goSlide(e.key === 'Home' ? 0 : cs.slides.length - 1); }
-      if (e.key === 'Escape') { if (zm) unzoom(); else go('#/work'); }
+      if (e.key === 'Escape') { if (zm) unzoom(); else go(caseBack); }
     }
   });
 
@@ -1080,6 +1091,7 @@ document.body.classList.add('on-field', 'tv');
       if (name === 'field') { buildCanvas(); cvStart(); fontsReady.then(intro); }
       else cvStop();
       if (name === 'case') {
+        if (prev !== 'case') caseBack = prev === 'field' ? '#/' : '#/work';
         const j = m[2] ? +m[2] - 1 : 0;
         if (!cs || cs.k !== k || prev !== 'case') {
           renderCase(k, j, from);
