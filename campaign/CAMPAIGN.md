@@ -27,7 +27,8 @@
 - **Horizon rule:** the thick dark rule above CLOSING is the horizon. The sun (a radial gradient from the bottom edge) rises behind it, so the night is above it (cream text) and the sunrise below it (dark text). That keeps every line of text in sufficient contrast.
 - **1:1 · 1200×1200:** the main piece.
 - **4:5 · 960×1200:** the same layout with the headline at 146 px (Hightide always ≥100 px).
-- **9:16 · 1080×1920:** built to the strictest Reels safe zone (14% top, 35% bottom, 6% sides). Logo, message and CTA sit between y 270 and 1248, and only the sunrise falls under the Instagram interface. Check: `out/revision_9x16_zonas-seguras.png`.
+- **9:16 · 1080×1920:** built to the strictest Reels safe zone (14% top, 35% bottom, 6% sides). Logo, message and CTA sit between y 272 and 1180, and only the sunrise falls under the Instagram interface. Check: `out/revision_9x16_zonas-seguras.png`.
+- **One grid:** every row (sets, closing, and the "CUÁNDO" footer) has a label column and a content column, and each label sits on the baseline of its line. There is no right-aligned text anywhere, as the manual asks.
 - **Known deviation:** the edge of the sun is sharper than the manual's "almost imperceptible transition". It's deliberate, to draw the horizon, and worth mentioning in the note.
 
 ## Campaign extensions (beyond the test)

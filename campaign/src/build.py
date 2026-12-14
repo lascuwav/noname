@@ -34,17 +34,17 @@ body{background:var(--brasa);color:var(--cream)}
 .kick{position:absolute;left:%(m)spx;top:%(ktop)spx;font:500 %(kfs)spx/1.2 Jakarta;font-feature-settings:"ss02";letter-spacing:-.02em;opacity:.75}
 .head{position:absolute;left:%(hl)spx;top:%(htop)spx;font-size:%(hfs)spx}
 .lu{position:absolute;left:%(m)spx;right:%(m)spx;top:%(lutop)spx}
-.row{display:grid;grid-template-columns:%(lcol)spx 1fr;align-items:end;padding:%(rpad)spx 0 %(rpadb)spx}
-.lab{font:700 %(lfs)spx/1 Jakarta;letter-spacing:.14em;padding-bottom:%(lpb)spx;opacity:.8}
+.row{display:grid;grid-template-columns:%(lcol)spx 1fr;align-items:last baseline;padding:%(rpad)spx 0 %(rpadb)spx}
+.lab{font:700 %(lfs)spx/1 Jakarta;letter-spacing:.14em;opacity:.8}
 .act{font-size:%(afs)spx}
 .rule{height:var(--t);background:currentColor;opacity:.9}
-.close{color:var(--brasa)} .close .lab{opacity:.85}
-.foot{position:absolute;left:%(m)spx;right:%(m)spx;bottom:%(fb)spx;display:flex;justify-content:space-between;font:600 %(ffs)spx/1 Jakarta;font-feature-settings:"ss02";color:var(--brasa);letter-spacing:-.01em}
+.close{color:var(--brasa);padding-top:calc(%(rpad)spx + .2em)} .close .lab{opacity:.85}
+.foot{position:absolute;left:%(m)spx;right:%(m)spx;bottom:%(fb)spx;display:grid;grid-template-columns:%(lcol)spx 1fr;align-items:last baseline;font:600 %(ffs)spx/1 Jakarta;font-feature-settings:"ss02";color:var(--brasa);letter-spacing:-.01em}
 """ % f
     head = 'After<br>office' if f.get('stack') else 'After office'
     sets = f.get('sets', ['SQL','Python','Power BI'])
     rows = '\n'.join(f' <div class="rule" style="--t:{t}px"></div>\n <div class="row"><span class="lab">SET 0{i+1}</span><span class="act ht">{a}</span></div>' for i,(a,t) in enumerate(zip(sets,[2,3,5])))
-    foot = '' if f.get('nofoot') else '<div class="foot"><span>En vivo y online</span><span>Después del trabajo</span></div>'
+    foot = '' if f.get('nofoot') else '<div class="foot"><span class="lab">CUÁNDO</span><span>Después del trabajo, en vivo y online</span></div>'
     body = f"""<div class="sky"></div>{svg(logo,'logo')}<div class="bubble">Sacá tu lugar</div>
 <div class="kick">{f['kick']}</div>
 <div class="head ht" data-fit="head">{head}</div>
@@ -61,8 +61,8 @@ A('A_1x1', 1200, 1200, dict(base, ell='125% 46%', ktop=222, hl=64, htop=286, hfs
 A('A_4x5', 960, 1200, dict(base, m=58, top=76, logo=250, btop=62, bh=66, bh2=33, bpad=30, bfs=27, kfs=26, lfs=19, afs=100, lcol=140,
             ffs=23, fb=52, ell='140% 49%', ktop=214, hl=52, htop=262, hfs=146, lutop=440, rpad=26, rpadb=24))
 # 9:16 · built to the strictest Reels safe zone (top 14%, bottom 35%, sides 6%): every message sits in y 270–1248; the bottom is pure sunrise
-A('A_9x16', 1080, 1920, dict(base, m=66, top=272, logo=300, btop=258, bh=78, bh2=39, bpad=36, bfs=33, kfs=32, lfs=24, lpb=7, afs=100,
-            lcol=160, rpad=22, rpadb=20, ell='160% 79%', ktop=398, hl=60, htop=448, hfs=164, lutop=612, nofoot=True,
+A('A_9x16', 1080, 1920, dict(base, m=66, top=293, logo=300, btop=272, bh=78, bh2=39, bpad=36, bfs=33, kfs=32, lfs=24, lpb=7, afs=100,
+            lcol=160, rpad=22, rpadb=20, ell='160% 79%', ktop=384, hl=60, htop=448, hfs=164, lutop=612, nofoot=True,
             kick='Carrera de Data Analytics · En vivo y online'))
 # ---------- B · TERMINA EN LABURO (day, their ad system) ----------
 page('B_laburo', """
