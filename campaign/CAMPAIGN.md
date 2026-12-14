@@ -1,5 +1,7 @@
 # AFTER OFFICE · Coderhouse (spec campaign, design test)
 
+**Status: locked, 14 Dec 2026.** Route B is final. The submission is in `out/final/` (kept local): the three PNGs (1200×1200, 960×1200, 1080×1920, sRGB, no transparency), `nota.txt` with the five lines, and `SHA256SUMS`. Don't re-run `build.py` into these files; any change starts a new version.
+
 **Idea in one sentence:** Coderhouse's live classes happen after work, so the course is an "after office" (after-work drinks), and this one ends somewhere better: in a new job.
 
 **Where the idea comes from**
