@@ -49,14 +49,13 @@ More endings for the same slot: … en un aumento · … el lunes, con otra cara
 - **AI Automation:** Prompts, n8n y agentes, después del trabajo. Lo que hoy hacés a mano, mañana lo hace un agente, y vos recuperás tus horas.
 - **UX/UI:** Research, Figma y prototipos, en vivo y después del trabajo. Te vas con algo que ningún after te da: tu primer portfolio.
 
-## v8 "créditos" (cinematic variation, current; not yet chosen over v6)
-Feedback on v7: "more cinematic, like music videos with the credits on a still picture"; keep the structure.
+## v9 "videoclip" (cinematic variation, current; not yet chosen over v6)
+Feedback: "more cinematic, the text like music videos with the credits on a still picture". A first attempt (v8: grain, gate weave, flicker, widely tracked caps dissolving like film titles) was rejected and deleted. **Never use shake, weave, flicker or widely tracked caps again.**
 
-- **Treatment.** It now plays like opening credits instead of MTV cuts. The still pushes in slowly (6.5% over 9 s), with animated film grain, a 24 fps gate weave and flicker, a vignette and a fade from black.
-- **Credit cards.** Small, widely spaced Jakarta caps that dissolve in and out on bars of 120 bpm: "CODERHOUSE PRESENTA" (0.5 s), then "con / SQL, PYTHON Y POWER BI" (2.0 s), with the tools billed as the cast. Both sit where the title will appear.
-- **Title card (3.5 s).** The headline resolves out of a 10 px blur while its tracking closes. Then come the logo, the credit line "DATA ANALYTICS / EN VIVO, DESPUÉS DEL TRABAJO" in spaced caps, and the CTA bubble, which fades up gently instead of popping. The message is complete at about 5 s and holds to 9 s.
-- **Same structure as v7.** Centred logo, headline, credit, CTA, riders below. Headline 104 px (9:16 and 1:1) and 100 px (4:5, margin 48).
-- **Files.** `src/v8.py`, output in `out/final/variation_carrera/`. v7 is in `previous_v7/`.
+- **The read.** The classic music-video credit: a plain, left-aligned block in sentence case with normal spacing. Artist, then "song title" in quotes, then the details: *Coderhouse / "Esta carrera se corre después del laburo" / Data Analytics / Clases en vivo, después del trabajo.*
+- **Layout.** v7's photo and framing. The logo sits top-left like a channel logo and the "Sacá tu lugar" bubble top-right, which is the original brand system. The credit block sits just above the riders.
+- **Motion.** v7's slow pull-out and warm light. The credit lines fade in on half-beats (0.5, 1.0, 1.75, 2.0 s) and the CTA arrives at 2.5 s. The message is complete at about 3 s and holds to 9 s.
+- **Files.** `src/v9.py`, output in `out/final/variation_carrera/`. v7 is in `previous_v7/`.
 
 ## Previous: v7 "la carrera"
 The client asked for a cinematic route like Coderhouse's current feed (a couch in a field, a wave of mails) and generated the photo in Midjourney: a white horse racing a motorcycle, as a 1970s magazine scan. The photo stays local in `out/img/race.webp`.
