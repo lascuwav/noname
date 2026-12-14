@@ -49,8 +49,21 @@ More endings for the same slot: … en un aumento · … el lunes, con otra cara
 - **AI Automation:** Prompts, n8n y agentes, después del trabajo. Lo que hoy hacés a mano, mañana lo hace un agente, y vos recuperás tus horas.
 - **UX/UI:** Research, Figma y prototipos, en vivo y después del trabajo. Te vas con algo que ningún after te da: tu primer portfolio.
 
-### Story / Reel idea (if a motion piece is wanted)
-Ten seconds, works without sound: "ESTE AFTER OFFICE" lands on cream, then the sun rises from the bottom edge as "TERMINA EN UN LABURO NUEVO." types in. The pills pop in one by one. Hold the full frame with "Sacá tu lugar" for 3 s.
+## Motion version (option B of the test)
+Made from the locked B statics, in `out/final/motion/` (kept local): `apellido_coderhouse_afteroffice_9x16.mp4` (1080×1920, main) and `_1x1.mp4` (1080×1080), H.264 High, 30 fps, 9.0 s, no audio track, plus `nota.txt`.
+
+- **Rhythm:** a 120 bpm grid (0.5 s per beat), like an after. ESTE / AFTER / OFFICE land on beats 1–3 at 0.5, 1.0 and 1.5 s. TERMINA / EN / UN / LABURO / NUEVO. land at 2.0, 2.5, 2.75, 3.0 and 3.5 s.
+- **Sunrise:** the gradient rises from the bottom edge from 2.0 to 4.6 s, behind the second half of the headline.
+- **Close:** the line of copy at 4.0 s, the pills at 4.5, 4.75 and 5.0 s, and "Sacá tu lugar" at 5.5 s. The full frame holds from 5.8 to 9 s (more than the 2 s required).
+- **Silent by design:** every message is on screen; nothing depends on sound.
+- **How it's made:** `src/motion.py` turns the B pages into animated pages, and `src/render_motion.js` steps the timeline frame by frame and encodes with ffmpeg.
+
+### Note for the motion option (5 lines, Spanish)
+1. Las clases de Coderhouse pasan después del trabajo; por eso el titular convierte la clase en un "after office" que termina en un laburo nuevo.
+2. El montaje va a 120 bpm, como un after: cada palabra entra en un tiempo y el sol sale desde el borde inferior detrás de "termina en un laburo nuevo".
+3. Funciona sin sonido: todo el mensaje está escrito y el cuadro final, con las herramientas y el CTA, queda fijo más de 3 segundos.
+4. Usé el sistema de anuncios actual de la marca: logo arriba a la izquierda, globo de CTA arriba a la derecha y las herramientas en pills abajo.
+5. En 9:16 todo el mensaje queda fuera de la interfaz de Reels; el 1:1 usa el mismo montaje y los mismos tiempos.
 
 ### Route A, kept for the interview
 The line-up route was developed further before B was chosen: 1:1, 4:5, 9:16, AI and UX/UI line-ups, "SQL b2b Python" and a five-slide carousel. Those files carry `A-lineup` in their names.
