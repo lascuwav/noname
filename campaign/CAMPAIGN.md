@@ -49,20 +49,32 @@ More endings for the same slot: … en un aumento · … el lunes, con otra cara
 - **AI Automation:** Prompts, n8n y agentes, después del trabajo. Lo que hoy hacés a mano, mañana lo hace un agente, y vos recuperás tus horas.
 - **UX/UI:** Research, Figma y prototipos, en vivo y después del trabajo. Te vas con algo que ningún after te da: tu primer portfolio.
 
-## Motion version (option B of the test)
-Made from the locked B statics, in `out/final/motion/` (kept local): `apellido_coderhouse_afteroffice_9x16.mp4` (1080×1920, main) and `_1x1.mp4` (1080×1080), H.264 High, 30 fps, 9.0 s, no audio track, plus `nota.txt`.
+## Motion version (option B of the test): v2, "the seal"
+Submitted version, in `out/final/motion/` (kept local): `apellido_coderhouse_afteroffice_9x16.mp4` (1080×1920, main) and `_1x1.mp4` (1080×1080), H.264 High, 60 fps, 9.0 s, no audio track, plus `nota.txt`. v1 (30 fps, no seal) stays in `out/` as `B_motion_*.mp4`.
 
-- **Rhythm:** a 120 bpm grid (0.5 s per beat), like an after. ESTE / AFTER / OFFICE land on beats 1–3 at 0.5, 1.0 and 1.5 s. TERMINA / EN / UN / LABURO / NUEVO. land at 2.0, 2.5, 2.75, 3.0 and 3.5 s.
-- **Sunrise:** the gradient rises from the bottom edge from 2.0 to 4.6 s, behind the second half of the headline.
-- **Close:** the line of copy at 4.0 s, the pills at 4.5, 4.75 and 5.0 s, and "Sacá tu lugar" at 5.5 s. The full frame holds from 5.8 to 9 s (more than the 2 s required).
-- **Silent by design:** every message is on screen; nothing depends on sound.
-- **How it's made:** `src/motion.py` turns the B pages into animated pages, and `src/render_motion.js` steps the timeline frame by frame and encodes with ffmpeg.
+**References and what was taken from each**
+| Reference | Why it works | What we took | What we left |
+|---|---|---|---|
+| Orbiting mark | One small object in a big empty field, turning: the eye has nowhere else to go. | The open: a small sun with its text ring tilted like an orbit. | Nothing extra; restraint is the point. |
+| Circular text badge (duotone crowd) | Text on a circle reads as a seal or a record label, and turning text loops forever without getting boring. | The seal: "AFTER OFFICE · DATA ANALYTICS · EN VIVO · ONLINE ·" around a sun, turning at 28°/s; it also fills the empty sunrise in the layout. | The photo and duotone: no real footage, and stock would weaken the system. |
+| Kinetic type (weekly stats series) | Each word gets its own moment, and the rhythm makes the hierarchy. | Words land on half-beats; LABURO and NUEVO. land with a little overshoot and NUEVO. gets a full beat. | The warped, scattered type: Coderhouse's grid and Hightide stay straight. |
+| Chrome logo with scanlines | Light and material make flat type feel premium. | Only the lesson that light leads: the sunrise is the light move. | Chrome, scanlines and linear light sweeps: the brand allows radial gradients from the bottom only. |
+
+**Timeline (120 bpm)**
+- 0–0.45 s: the sun pops in the centre. 0.2–1.6 s: the text ring fades in tilted 74° (an orbit), spins fast, then turns to face camera.
+- 1.5–2.6 s: the seal travels to its place and grows to full size. Logo and tag at 1.6–1.7 s.
+- Headline at 2.0, 2.25, 2.5 / 3.0, 3.25, 3.5 / 4.0, 4.5 s. Sunrise 2.5–4.8 s.
+- Copy 4.75 s, pills 5.0, 5.25, 5.5 s, "Sacá tu lugar" 5.75 s. The message is complete at 6.1 s and holds to 9 s; only the seal keeps turning.
+
+**Seal placement:** 1:1, 296 px at (980, 888), right of the copy and above the pills. 9:16, 310 px at (859, 972), with the copy narrowed to 600 px to make room; inside the Reels safe zone.
+
+**How it's made:** `src/motion2.py` builds the animated pages from the B statics and `src/render_motion.js` renders them at 60 fps and encodes with ffmpeg.
 
 ### Note for the motion option (5 lines, Spanish)
 1. Las clases de Coderhouse pasan después del trabajo; por eso el titular convierte la clase en un "after office" que termina en un laburo nuevo.
-2. El montaje va a 120 bpm, como un after: cada palabra entra en un tiempo y el sol sale desde el borde inferior detrás de "termina en un laburo nuevo".
-3. Funciona sin sonido: todo el mensaje está escrito y el cuadro final, con las herramientas y el CTA, queda fijo más de 3 segundos.
-4. Usé el sistema de anuncios actual de la marca: logo arriba a la izquierda, globo de CTA arriba a la derecha y las herramientas en pills abajo.
+2. Abre con un sol en órbita: su anillo de texto gira de frente, se vuelve un sello y se ubica en el aviso mientras el titular entra a 120 bpm.
+3. Funciona sin sonido: todo el mensaje está escrito y el cuadro final queda fijo casi 3 segundos; solo el sello sigue girando.
+4. Usé el sistema de anuncios actual de la marca (logo, globo de CTA, herramientas en pills) y el gradiente sale desde el borde inferior.
 5. En 9:16 todo el mensaje queda fuera de la interfaz de Reels; el 1:1 usa el mismo montaje y los mismos tiempos.
 
 ### Route A, kept for the interview
