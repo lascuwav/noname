@@ -49,6 +49,15 @@ More endings for the same slot: … en un aumento · … el lunes, con otra cara
 - **AI Automation:** Prompts, n8n y agentes, después del trabajo. Lo que hoy hacés a mano, mañana lo hace un agente, y vos recuperás tus horas.
 - **UX/UI:** Research, Figma y prototipos, en vivo y después del trabajo. Te vas con algo que ningún after te da: tu primer portfolio.
 
+## v7 "la carrera" (cinematic variation, not yet chosen over v6)
+The client asked for a cinematic route like Coderhouse's current feed (a couch in a field, a wave of mails) and generated the photo in Midjourney: a white horse racing a motorcycle, as a 1970s magazine scan. The photo stays local in `out/img/race.webp`.
+
+- **Idea.** *Carrera* is both a race and a degree, and Coderhouse sells *carreras*. Headline: ESTA CARRERA / SE CORRE DESPUÉS / DEL LABURO. Sub: "Data Analytics: clases en vivo, después del trabajo."
+- **Layout.** Centred like their feed: logo, headline, sub and the orange "Sacá tu lugar" bubble in cream over a dark top veil; the riders sit below the text. No tag and no pills. In 9:16 the riders and the message are all inside the Reels safe zone.
+- **Colour.** A warm amber soft-light glow rises from the bottom edge (the brand's horizon as golden-hour light). Pink was dropped because it muddies the green.
+- **Motion.** ESTA and CARRERA cut full-frame on the first two beats over the dimmed photo. CARRERA lands in the headline at 1.0 s and the rest lands on half-beats. The photo pulls out from 112% to its final framing over 5.5 s. The message is complete at 4 s and holds to 9 s.
+- **Files.** `src/v7.py`, output in `out/final/variation_carrera/`.
+
 ## v6 "big words" (current)
 Feedback on v5: the motion was too timid, and the composition and type details needed work. The client picked the MTV move: full-frame words.
 
