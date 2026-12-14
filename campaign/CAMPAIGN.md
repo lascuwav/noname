@@ -18,11 +18,18 @@
 
 ## Draft note (5 lines, in Spanish for the submission, review before sending)
 1. Las clases de Coderhouse pasan después del trabajo; por eso planteé la carrera como un "after office" con line-up.
-2. El cierre del line-up es "tu próximo laburo", y llega con el amanecer: el horizonte de la marca, con el gradiente subiendo desde el borde inferior.
+2. El cierre del line-up es "tu próximo laburo": la línea gruesa es el horizonte de la marca y detrás sale el sol, con el gradiente desde el borde inferior.
 3. Hightide solo en mayúsculas para el impacto, y Jakarta con ss02 para la información; nunca alineado a la derecha.
-4. Mantuve el sistema de anuncios actual (logo arriba a la izquierda, globo de CTA) para que se reconozca en el feed.
+4. Mantuve el sistema de anuncios actual (logo arriba a la izquierda, globo de CTA); en 9:16 todo el mensaje queda fuera de la interfaz de Reels.
 5. Lo vi en el celular: el titular y la acción se leen sin hacer zoom.
+
+## Chosen variation: A · LINE UP (statics)
+- **Horizon rule:** the thick dark rule above CLOSING is the horizon. The sun (a radial gradient from the bottom edge) rises behind it, so the night is above it (cream text) and the sunrise below it (dark text). That keeps every line of text in sufficient contrast.
+- **1:1 · 1200×1200:** the main piece.
+- **4:5 · 960×1200:** the same layout with the headline at 146 px (Hightide always ≥100 px).
+- **9:16 · 1080×1920:** built to the strictest Reels safe zone (14% top, 35% bottom, 6% sides). Logo, message and CTA sit between y 270 and 1248, and only the sunrise falls under the Instagram interface. Check: `out/revision_9x16_zonas-seguras.png`.
+- **Known deviation:** the edge of the sun is sharper than the manual's "almost imperceptible transition". It's deliberate, to draw the horizon, and worth mentioning in the note.
 
 ## Open items
 - Course name, data and CTA are invented for the test: confirm them against the brief.
-- Adaptations to 9:16 (1080×1920) and 4:5 (960×1200) are pending the chosen variation.
+- Replace "apellido" in the file names with your surname.

@@ -1,12 +1,13 @@
 import re, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
+OUT = R/'out'/'html'   # generated pages embed the logo: keep them out of git
 logo = (R/'extract/logo.svg').read_text()
 iso  = (R/'extract/iso.svg').read_text()
 def svg(s, cls): return s.replace('<svg ', f'<svg class="{cls}" ', 1)
 
 BASE = """<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>
-@font-face{font-family:Hightide;src:url(../fonts/BNHightide.otf)}
-@font-face{font-family:Jakarta;src:url(../fonts/PlusJakartaSans.ttf);font-weight:200 800}
+@font-face{font-family:Hightide;src:url(../../fonts/BNHightide.otf)}
+@font-face{font-family:Jakarta;src:url(../../fonts/PlusJakartaSans.ttf);font-weight:200 800}
 :root{--cream:#F8F2E8;--brasa:#260700;--naranja:#FF632B;--rosa:#FE64A3;--amar:#FE872D;--sol:#FDAB2E}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:%(W)dpx;height:%(H)dpx;overflow:hidden}
@@ -20,25 +21,31 @@ body{font-family:Jakarta;font-feature-settings:"ss02";-webkit-font-smoothing:ant
 </style></head><body>%(BODY)s</body></html>"""
 
 def page(name, css, body, W=1200, H=1200):
-    (R/'src'/f'{name}.html').write_text(BASE % dict(W=W,H=H,CSS=css,BODY=body))
+    OUT.mkdir(parents=True,exist_ok=True); (OUT/f'{name}.html').write_text(BASE % dict(W=W,H=H,CSS=css,BODY=body))
 
-# ---------- A · LINE UP (night flyer) ----------
-page('A_lineup', """
+# ---------- A · LINE UP (night flyer), one layout per format ----------
+def A(name, W, H, f):
+    css = """
 body{background:var(--brasa);color:var(--cream)}
-.sky{position:absolute;inset:0;background:radial-gradient(118% 50% at 50% 100%,#F9F3EA 0%,#FDAB2E 22%,#FF632B 44%,#FE64A3 66%,rgba(254,100,163,.35) 82%,rgba(38,7,0,0) 100%)}
-.logo{color:var(--cream)} .bubble{background:var(--naranja);color:var(--cream)} .bubble:after{border-top-color:var(--naranja)}
-.kick{position:absolute;left:72px;top:222px;font:500 30px/1.2 Jakarta;letter-spacing:-.02em;opacity:.75}
-.head{position:absolute;left:64px;top:286px;font-size:184px}
-.lu{position:absolute;left:72px;right:72px;top:484px}
-.row{display:grid;grid-template-columns:170px 1fr;align-items:end;padding:22px 0 20px}
-.lab{font:700 22px/1 Jakarta;letter-spacing:.14em;padding-bottom:6px;opacity:.8}
-.act{font-size:100px}
+.sky{position:absolute;inset:0;background:radial-gradient(%(ell)s at 50%% 100%%,#F9F3EA 0%%,#FDAB2E 24%%,#FF632B 44%%,#FE64A3 60%%,rgba(254,100,163,.22) 65%%,rgba(38,7,0,0) 70%%)}
+.logo{color:var(--cream);left:%(m)spx;top:%(top)spx;width:%(logo)spx}
+.bubble{background:var(--naranja);color:var(--cream);right:%(m)spx;top:%(btop)spx;height:%(bh)spx;border-radius:%(bh2)spx;padding:0 %(bpad)spx;font-size:%(bfs)spx}
+.bubble:after{border-top-color:var(--naranja)}
+.kick{position:absolute;left:%(m)spx;top:%(ktop)spx;font:500 %(kfs)spx/1.2 Jakarta;font-feature-settings:"ss02";letter-spacing:-.02em;opacity:.75}
+.head{position:absolute;left:%(hl)spx;top:%(htop)spx;font-size:%(hfs)spx}
+.lu{position:absolute;left:%(m)spx;right:%(m)spx;top:%(lutop)spx}
+.row{display:grid;grid-template-columns:%(lcol)spx 1fr;align-items:end;padding:%(rpad)spx 0 %(rpadb)spx}
+.lab{font:700 %(lfs)spx/1 Jakarta;letter-spacing:.14em;padding-bottom:%(lpb)spx;opacity:.8}
+.act{font-size:%(afs)spx}
 .rule{height:var(--t);background:currentColor;opacity:.9}
 .close{color:var(--brasa)} .close .lab{opacity:.85}
-.foot{position:absolute;left:72px;right:72px;bottom:56px;display:flex;justify-content:space-between;font:600 26px/1 Jakarta;color:var(--brasa);letter-spacing:-.01em}
-""", f"""<div class="sky"></div>{svg(logo,'logo')}<div class="bubble">Sacá tu lugar</div>
-<div class="kick">Carrera de Data Analytics</div>
-<div class="head ht" data-fit="head">After office</div>
+.foot{position:absolute;left:%(m)spx;right:%(m)spx;bottom:%(fb)spx;display:flex;justify-content:space-between;font:600 %(ffs)spx/1 Jakarta;font-feature-settings:"ss02";color:var(--brasa);letter-spacing:-.01em}
+""" % f
+    head = 'After<br>office' if f.get('stack') else 'After office'
+    foot = '' if f.get('nofoot') else '<div class="foot"><span>En vivo y online</span><span>Después del trabajo</span></div>'
+    body = f"""<div class="sky"></div>{svg(logo,'logo')}<div class="bubble">Sacá tu lugar</div>
+<div class="kick">{f['kick']}</div>
+<div class="head ht" data-fit="head">{head}</div>
 <div class="lu">
  <div class="rule" style="--t:2px"></div>
  <div class="row"><span class="lab">SET 01</span><span class="act ht">SQL</span></div>
@@ -48,9 +55,18 @@ body{background:var(--brasa);color:var(--cream)}
  <div class="row"><span class="lab">SET 03</span><span class="act ht">Power BI</span></div>
  <div class="rule" style="--t:7px;color:var(--brasa)"></div>
  <div class="row close"><span class="lab">CLOSING</span><span class="act ht" data-fit="closing">Tu próximo laburo</span></div>
-</div>
-<div class="foot"><span>En vivo y online</span><span>Después del trabajo</span></div>""")
+</div>{foot}"""
+    page(name, css, body, W, H)
 
+base = dict(m=72, top=84, logo=300, btop=70, bh=76, bh2=38, bpad=38, bfs=32, kfs=30, lfs=22, lpb=6, afs=100,
+            rpad=22, rpadb=20, lcol=170, ffs=26, fb=56, kick='Carrera de Data Analytics')
+A('A_1x1', 1200, 1200, dict(base, ell='125% 46%', ktop=222, hl=64, htop=286, hfs=184, lutop=484))
+A('A_4x5', 960, 1200, dict(base, m=58, top=76, logo=250, btop=62, bh=66, bh2=33, bpad=30, bfs=27, kfs=26, lfs=19, afs=100, lcol=140,
+            ffs=23, fb=52, ell='140% 49%', ktop=214, hl=52, htop=262, hfs=146, lutop=440, rpad=26, rpadb=24))
+# 9:16 · built to the strictest Reels safe zone (top 14%, bottom 35%, sides 6%): every message sits in y 270–1248; the bottom is pure sunrise
+A('A_9x16', 1080, 1920, dict(base, m=66, top=272, logo=300, btop=258, bh=78, bh2=39, bpad=36, bfs=33, kfs=32, lfs=24, lpb=7, afs=100,
+            lcol=160, rpad=22, rpadb=20, ell='160% 79%', ktop=398, hl=60, htop=448, hfs=164, lutop=612, nofoot=True,
+            kick='Carrera de Data Analytics · En vivo y online'))
 # ---------- B · TERMINA EN LABURO (day, their ad system) ----------
 page('B_laburo', """
 body{background:var(--cream);color:var(--brasa)}
