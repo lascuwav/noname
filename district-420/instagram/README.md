@@ -5,3 +5,5 @@
 - `site/index.html` — the client presentation (published as the "District 420 Instagram" artifact). To rebuild it locally, copy `out/*` into `site/img/` and the current-profile crops into `site/img/before/` (kept out of git: they are the client's existing posts).
 
 Photographs are generated placeholders for a shoot of the room and the artist.
+
+- `film/` — the showcase film: `film.html` sets every frame from a timeline; serve `district-420/instagram/` on port 8765 and run `node film/film.cjs <frames-dir> <out.mp4>` (needs ffmpeg).
