@@ -24,7 +24,7 @@ def page(name, css, body, W=1200, H=1200):
     OUT.mkdir(parents=True,exist_ok=True); (OUT/f'{name}.html').write_text(BASE % dict(W=W,H=H,CSS=css,BODY=body))
 
 # ---------- A · LINE UP (night flyer), one layout per format ----------
-def A(name, W, H, f):
+def A(name, W, H, f, out=None):
     css = """
 body{background:var(--brasa);color:var(--cream)}
 .sky{position:absolute;inset:0;background:radial-gradient(%(ell)s at 50%% 100%%,#F9F3EA 0%%,#FDAB2E 24%%,#FF632B 44%%,#FE64A3 60%%,rgba(254,100,163,.22) 65%%,rgba(38,7,0,0) 70%%)}
@@ -42,19 +42,16 @@ body{background:var(--brasa);color:var(--cream)}
 .foot{position:absolute;left:%(m)spx;right:%(m)spx;bottom:%(fb)spx;display:flex;justify-content:space-between;font:600 %(ffs)spx/1 Jakarta;font-feature-settings:"ss02";color:var(--brasa);letter-spacing:-.01em}
 """ % f
     head = 'After<br>office' if f.get('stack') else 'After office'
+    sets = f.get('sets', ['SQL','Python','Power BI'])
+    rows = '\n'.join(f' <div class="rule" style="--t:{t}px"></div>\n <div class="row"><span class="lab">SET 0{i+1}</span><span class="act ht">{a}</span></div>' for i,(a,t) in enumerate(zip(sets,[2,3,5])))
     foot = '' if f.get('nofoot') else '<div class="foot"><span>En vivo y online</span><span>Después del trabajo</span></div>'
     body = f"""<div class="sky"></div>{svg(logo,'logo')}<div class="bubble">Sacá tu lugar</div>
 <div class="kick">{f['kick']}</div>
 <div class="head ht" data-fit="head">{head}</div>
 <div class="lu">
- <div class="rule" style="--t:2px"></div>
- <div class="row"><span class="lab">SET 01</span><span class="act ht">SQL</span></div>
- <div class="rule" style="--t:3px"></div>
- <div class="row"><span class="lab">SET 02</span><span class="act ht">Python</span></div>
- <div class="rule" style="--t:5px"></div>
- <div class="row"><span class="lab">SET 03</span><span class="act ht">Power BI</span></div>
+ {rows}
  <div class="rule" style="--t:7px;color:var(--brasa)"></div>
- <div class="row close"><span class="lab">CLOSING</span><span class="act ht" data-fit="closing">Tu próximo laburo</span></div>
+ <div class="row close"><span class="lab">CLOSING</span><span class="act ht" data-fit="closing">{f.get('closing','Tu próximo laburo')}</span></div>
 </div>{foot}"""
     page(name, css, body, W, H)
 
@@ -121,4 +118,82 @@ body{background:var(--cream);color:var(--brasa)}
  </div>
  <div class="stub">{svg(iso,'iso')}<div class="bars"><i style="--t:4px"></i><i style="--t:7px"></i><i style="--t:10px"></i><i style="--t:14px"></i><i style="--t:18px"></i></div><span class="no">EN VIVO</span></div>
 </div>""")
+
+# ================= Campaign extensions =================
+# Same 1:1 flyer, other courses (shows the system stretches)
+A('X_ai_1x1', 1200, 1200, dict(base, ell='125% 46%', ktop=222, hl=64, htop=286, hfs=184, lutop=484,
+   kick='Carrera de AI Automation', sets=['Prompts','n8n','Agentes'], closing='Tu tiempo de vuelta'))
+A('X_ux_1x1', 1200, 1200, dict(base, ell='125% 46%', ktop=222, hl=64, htop=286, hfs=184, lutop=484,
+   kick='Carrera de UX/UI Design', sets=['Research','Figma','Prototipos'], closing='Tu primer portfolio'))
+
+# Shared sky: night above the horizon line, the sun (radial from the bottom, brandbook order) rising behind it.
+SUN_CSS = """
+body{background:var(--brasa);color:var(--cream)}
+.logo{color:var(--cream)}
+.sunclip{position:absolute;left:0;right:0;top:0;height:var(--hy);overflow:hidden}
+.sun{position:absolute;left:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);margin-left:calc(var(--r)*-1);border-radius:50%;
+ top:calc(var(--hy) - var(--rise));background:radial-gradient(circle at 50% 100%,#F9F3EA 0%,#FDAB2E 38%,#FF632B 66%,#FE64A3 100%)}
+.glow{position:absolute;left:0;right:0;top:0;height:var(--hy);background:radial-gradient(70% 60% at 50% 100%,rgba(255,99,43,var(--ga)) 0%,rgba(254,100,163,calc(var(--ga)*.45)) 45%,rgba(38,7,0,0) 100%)}
+.hz{position:absolute;left:0;right:0;top:var(--hy);display:flex;flex-direction:column}
+.hz i{display:block;height:var(--t);background:var(--cream);margin-bottom:var(--g)}
+.auto{white-space:nowrap}
+"""
+FIT_JS = """<script>document.fonts.ready.then(()=>{document.querySelectorAll('[data-auto]').forEach(e=>{let s=+e.dataset.auto;e.style.fontSize=s+'px';
+const w=+e.dataset.w;while(e.scrollWidth>w&&s>40){s-=2;e.style.fontSize=s+'px'}})})</script>"""
+
+def stripes(gaps):
+    return '<div class="hz">' + ''.join(f'<i style="--t:{t}px;--g:{g}px"></i>' for t,g in gaps) + '</div>'
+
+# B2B: the DJ term, applied to the curriculum (LASCU register)
+page('X_b2b_1x1', SUN_CSS + """
+:root{--hy:820px;--r:260px;--rise:150px;--ga:.55}
+.bubble{background:var(--naranja);color:var(--cream)} .bubble:after{border-top-color:var(--naranja)}
+.kick{position:absolute;left:72px;top:226px;font:500 30px/1.2 Jakarta;font-feature-settings:"ss02";letter-spacing:-.02em;opacity:.75}
+.head{position:absolute;left:64px;top:280px;font-size:212px}
+.head .o{color:var(--naranja)}
+.sub{position:absolute;left:72px;right:72px;top:1000px;font:600 34px/1.25 Jakarta;font-feature-settings:"ss02";letter-spacing:-.02em;color:var(--cream)}
+.sub span{opacity:.7;font-weight:500}
+""", f"""<div class="glow"></div><div class="sunclip"><div class="sun"></div></div>
+{stripes([(3,22),(5,20),(8,18),(12,0)])}
+{svg(logo,'logo')}<div class="bubble">Sacá tu lugar</div>
+<div class="kick">Esta noche, back to back</div>
+<div class="head ht">SQL <span class="o">b2b</span><br>Python</div>
+<div class="sub">Dos herramientas, un mismo set.<br><span>Carrera de Data Analytics. En vivo, después del trabajo.</span></div>""")
+
+# Carousel 4:5 (960×1200): each swipe raises the sun; the last slide completes the isotipo (sun over horizon lines)
+W, H, HY, R = 960, 1200, 900, 200
+slides = [
+  dict(rise=40,  ga=.25, lab='Carrera de Data Analytics', act='After office', desc='Line up completo →', cover=True),
+  dict(rise=130, ga=.35, lab='SET 01', act='SQL',      desc='Preguntale a una base de datos y que te conteste en segundos.'),
+  dict(rise=220, ga=.45, lab='SET 02', act='Python',   desc='Automatizá lo que hoy hacés a mano en el Excel.'),
+  dict(rise=310, ga=.55, lab='SET 03', act='Power BI', desc='Convertí números en un tablero que tu jefe entiende.'),
+  dict(rise=400, ga=.7,  lab='CLOSING', act='Tu próximo laburo', desc='Clases en vivo, después del trabajo.', last=True),
+]
+for i, sl in enumerate(slides, 1):
+    css = SUN_CSS + f"""
+:root{{--hy:{HY}px;--r:{R}px;--rise:{sl['rise']}px;--ga:{sl['ga']}}}
+.logo{{left:58px;top:72px;width:230px}}
+.count{{position:absolute;right:58px;top:76px;font:700 19px/1 Jakarta;letter-spacing:.14em;opacity:.7}}
+.bubble{{right:58px;top:58px;height:64px;padding:0 30px;border-radius:32px;font-size:26px;background:var(--naranja);color:var(--cream)}}
+.bubble:after{{border-top-color:var(--naranja)}}
+.lab{{position:absolute;left:58px;top:200px;font:700 22px/1 Jakarta;letter-spacing:.14em;opacity:.8}}
+.lab.k{{font:500 28px/1 Jakarta;font-feature-settings:"ss02";letter-spacing:-.02em;opacity:.75}}
+.act{{position:absolute;left:54px;top:244px;line-height:.8}}
+.desc{{position:absolute;left:58px;width:780px;top:var(--dt);font:500 36px/1.28 Jakarta;font-feature-settings:"ss02";letter-spacing:-.02em}}
+.swipe{{position:absolute;left:58px;right:58px;bottom:44px;display:flex;justify-content:space-between;font:600 20px/1 Jakarta;letter-spacing:.12em;opacity:.55}}
+"""
+    two = sl.get('last')
+    act = 'Tu próximo<br>laburo' if two else sl['act']
+    size = 150 if two else (190 if sl.get('cover') else 240)
+    dt = 1036 if two else 244 + 0.8*size*1.06 + 34
+    top_right = '<div class="bubble">Sacá tu lugar</div>' if two else f'<div class="count">{i}/5</div>'
+    body = f"""<div class="glow"></div><div class="sunclip"><div class="sun"></div></div>
+{stripes([(3,16),(5,15),(8,14),(12,13),(17,0)])}
+{svg(logo,'logo')}{top_right}
+<div class="lab{' k' if sl.get('cover') else ''}">{sl['lab']}</div>
+<div class="act ht {'' if two else 'auto'}" data-auto="{size}" data-w="852" style="font-size:{size}px">{act}</div>
+<div class="desc" style="--dt:{dt:.0f}px">{sl['desc']}</div>
+<div class="swipe"><span>AFTER OFFICE</span><span>{'CODERHOUSE' if two else 'DESLIZÁ →'}</span></div>{FIT_JS}"""
+    page(f'X_car_{i}', css, body, W, H)
+
 print('built')

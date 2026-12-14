@@ -30,6 +30,30 @@
 - **9:16 · 1080×1920:** built to the strictest Reels safe zone (14% top, 35% bottom, 6% sides). Logo, message and CTA sit between y 270 and 1248, and only the sunrise falls under the Instagram interface. Check: `out/revision_9x16_zonas-seguras.png`.
 - **Known deviation:** the edge of the sun is sharper than the manual's "almost imperceptible transition". It's deliberate, to draw the horizon, and worth mentioning in the note.
 
+## Campaign extensions (beyond the test)
+The test asks for one piece. These show that AFTER OFFICE is a system, not a single ad: same night, same horizon, a different course or format.
+
+| Piece | Format | What it adds |
+|---|---|---|
+| **AI Automation line-up** | 1:1 | Same flyer. Sets: Prompts / n8n / Agentes. Closing: "Tu tiempo de vuelta". |
+| **UX/UI line-up** | 1:1 | Sets: Research / Figma / Prototipos. Closing: "Tu primer portfolio". |
+| **Back to back** | 1:1 | DJ term for two artists sharing one set: "SQL b2b Python". The sun is just coming up. |
+| **Carrusel** | 5 × 4:5 | One set per slide. The sun rises a little more on every swipe and the horizon is at the same height on every slide, so it reads as one continuous line. The last slide is the full sunrise plus the CTA. |
+
+### Captions (Instagram, rioplatense)
+- **Line-up (main piece):** Salís del laburo y arranca la noche. Tres sets en vivo y un cierre que no te esperabas: tu próximo laburo. Carrera de Data Analytics, online y después del trabajo. Sacá tu lugar, link en bio.
+- **AI Automation:** Prompts, n8n y agentes, en ese orden. El cierre es tuyo: horas de vuelta todas las semanas.
+- **UX/UI:** Esta noche tocan Research, Figma y Prototipos. Te vas con algo que ninguna fiesta te da: tu primer portfolio.
+- **B2B:** SQL y Python, back to back. Una pregunta y la respuesta, en el mismo set.
+- **Carrusel:** Line-up completo de la Carrera de Data Analytics. Deslizá hasta el amanecer.
+
+### Alternative closings (same slot, swap per course or audience)
+Tu próximo laburo · Tu primer portfolio · Tu tiempo de vuelta · Tu aumento · El lunes, otra persona · Hasta que salga el sol
+
+### Story / Reel idea (if a motion piece is wanted)
+Ten seconds, works without sound: the line-up appears set by set (one every second, like a cue on the decks). On CLOSING, the sun comes up from behind the thick rule and the screen goes to the sunrise. Hold "Tu próximo laburo" + "Sacá tu lugar" for 3 s.
+
 ## Open items
 - Course name, data and CTA are invented for the test: confirm them against the brief.
 - Replace "apellido" in the file names with your surname.
+- The extensions are campaign support, not part of the test submission: send the three A files only, unless the brief asks for more.
