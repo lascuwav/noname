@@ -1,6 +1,6 @@
 # AFTER OFFICE · Coderhouse (spec campaign, design test)
 
-**Status: v5 "one move", 14 Dec 2026.** Submit the motion option: `out/final/motion/` (two MP4s + `nota.txt`). Matching statics are in `out/final/` with their own `nota.txt`. Earlier sets: `out/final/previous_v4/`, `previous_v3/`, `previous_v2/`.
+**Status: v6 "big words", 14 Dec 2026.** Submit the motion option: `out/final/motion/` (two MP4s + `nota.txt`). Matching statics are in `out/final/` with their own `nota.txt`. Earlier sets: `out/final/previous_v5/`, `previous_v4/`, `previous_v3/`, `previous_v2/`.
 
 **Idea in one sentence:** Coderhouse's live classes happen after work, so the course is an "after office" (after-work drinks), and this one ends somewhere better: in a new job.
 
@@ -49,7 +49,16 @@ More endings for the same slot: … en un aumento · … el lunes, con otra cara
 - **AI Automation:** Prompts, n8n y agentes, después del trabajo. Lo que hoy hacés a mano, mañana lo hace un agente, y vos recuperás tus horas.
 - **UX/UI:** Research, Figma y prototipos, en vivo y después del trabajo. Te vas con algo que ningún after te da: tu primer portfolio.
 
-## v5 "one move" (current)
+## v6 "big words" (current)
+Feedback on v5: the motion was too timid, and the composition and type details needed work. The client picked the MTV move: full-frame words.
+
+- **Opening.** ESTE, AFTER and OFFICE each fill the frame for one beat at 120 bpm (0, 0.5 and 1.0 s), brasa on cream, with a hard cut on the beat. Each word settles from 104% to 100% so the cut has weight. At 1.5 s, OFFICE shrinks into its exact place in the headline (0.42 s, cubic in-out) while ESTE and AFTER drop in around it.
+- **Then the v5 move.** The logo and the tag appear, the last two lines land on half-beats from 2.0 s and the sunrise rises from the bottom edge (1.5–5.1 s). Copy at 3.6 s, pills at 3.85, 4.1 and 4.35 s, CTA at 4.6 s. The message is complete at about 5 s and holds to 9 s, with the slow swell of the sun.
+- **Composition.** The headline is now four lines (ESTE / AFTER OFFICE / TERMINA EN UN / LABURO NUEVO.) and is fitted in the browser to the full copy width. In 9:16 that is 143 px, and the message runs from y 430 to 1240, inside the Reels safe zone (272–1248). The empty cream top of v5 is gone.
+- **Type.** Bigger pill labels for phone reading: 29 px in 9:16, 26 px in 1:1, 23 px in 4:5.
+- **Files.** `src/v6.py` (derived from `src/v5.py`), rendered with `src/render_motion.js`.
+
+## Previous: v5 "one move"
 Feedback on v4: the horizon lines and the looping ticker read as filler. Look at how simple the references are.
 
 **What the references have in common.** Each one makes one move with one hero: a single mark turning in empty space, a logo revealed by light, words landing on a beat, one badge turning over one image. Every frame is mostly negative space, and the motion is the decoration. We had been adding objects (lines, a seal, bands) instead of trusting one move.
