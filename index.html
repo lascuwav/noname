@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LASCU — Juan Lascurain</title>
-<meta name="claude:search" content="A designer and DJ's portfolio site on a dark CRT screen. It opens on one endless dark table of all the work: garments as cut-outs and branding pieces as cards, wrapping in every direction. It glides on its own; you can drag and fling it, and it tilts with your speed, while the LASCU name stands large in the bottom left. Pointing at a piece stops the glide, lifts it and names its project; a click opens it. The Work page shows every piece at once in a clean grid, not grouped by project: each garment is a tile of its own, and each identity or website is one big tile that loops through its images. Pointing at a tile zooms it in slowly, and a tee with two sides turns from back to front. It filters by All, Identity, Web or Apparel; a click opens the piece in its project. The website itself is a project, shown in a 24-second film and screenshots. Each project scrolls piece by piece, a click zooms into the picture, and an X closes it. Small hints say how each page works (drag to explore, scroll for more pieces, click to zoom).">
+<meta name="claude:search" content="A designer and DJ's portfolio site on a dark CRT screen. It opens on one endless dark table of all the work: garments as cut-outs and branding pieces as cards, wrapping in every direction. It glides on its own; you can drag and fling it, and it tilts with your speed, while the LASCU name stands large in the bottom left. Pointing at a piece stops the glide, lifts it and names its project; a click opens it. The Work page shows every piece at once in a clean grid, not grouped by project: each garment is a tile of its own, and each identity or website is one big tile that loops through its images. Pointing at a tile zooms it in slowly, and a tee with two sides turns from back to front. It filters by All, Identity, Web or Apparel; a click opens the piece in its project. The website itself is a project, shown in a 25-second showcase and screenshots. Each project scrolls piece by piece, a click zooms into the picture, and an X closes it. Small hints say how each page works (drag to explore, scroll for more pieces, click to zoom).">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="LASCU is Juan Lascurain, a designer and DJ based in Madrid: apparel graphics, visual identity, motion and art direction.">
 <meta name="color-scheme" content="light dark">
@@ -477,7 +477,7 @@ document.body.classList.add('on-field', 'tv');
       ['digital-jesus', 'Digital Jesus, tee'], ['reborn-tee', 'Reborn, tee'], ['love-n-hate', 'Love N Hate, hoodie'], ['safeplace-tee', 'Safeplace, Botanical Gardens tee'],
       ['keagan', 'Graphic'], ['ecco-back', 'Ecco, back']] },
     { s: 'lascu-portfolio', t: 'LASCU portfolio', d: 'Web', y: '2026', meta: ['Portfolio website', 'Web design', 'Art direction'], shots: [
-      ['web-film', 'Film, 24 s'], ['web-landing', 'Landing, a table of work you can drag'], ['web-work', 'Work, every piece at once'], ['web-case', 'Project page, one piece per screen'],
+      ['web-film', 'Showcase, one take through the site'], ['web-landing', 'Landing, a table of work you can drag'], ['web-work', 'Work, every piece at once'], ['web-case', 'Project page, one piece per screen'],
       ['web-phone', 'On a phone']] },
   ];
   // the work is split into channels; projects keep their order inside each channel and are numbered straight through
@@ -489,7 +489,7 @@ document.body.classList.add('on-field', 'tv');
   const CH = CH_ALL.filter(c => P.some(p => (CH_OF[p.s] || 'apparel') === c.id));
   P.forEach(p => p.c = CH.findIndex(c => c.id === (CH_OF[p.s] || 'apparel')));
   // Motion pieces: name -> [file, seconds, has sound]. The poster is the image of the same name in M (that also gives the size and the thumbnail).
-  const V = { 'd420-reel': ['video/d420-reel.mp4', 22], 'web-film': ['video/web-film.mp4', 24] };
+  const V = { 'd420-reel': ['video/d420-reel.mp4', 22], 'web-film': ['video/web-film.mp4', 25] };
   P.sort((a, b) => a.c - b.c);
   P.forEach((p, k) => p.n = String(k + 1).padStart(2, '0'));
   // full-bleed printed matter (no plain background to take out) gets a hairline paper edge
