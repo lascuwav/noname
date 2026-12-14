@@ -1,6 +1,6 @@
 # AFTER OFFICE · Coderhouse (spec campaign, design test)
 
-**Status: motion v2 ("the seal") approved for submission, 14 Dec 2026.** Send `out/final/motion/`: the two MP4s and `nota.txt`. The B statics in `out/final/` stay locked as the alternative. Route B is final. The submission is in `out/final/` (kept local): the three PNGs (1200×1200, 960×1200, 1080×1920, sRGB, no transparency), `nota.txt` with the five lines, and `SHA256SUMS`. Don't re-run `build.py` into these files; any change starts a new version.
+**Status: v3 "sunrise" approved direction, 14 Dec 2026.** Submit the motion option: `out/final/motion/` (two MP4s + `nota.txt`). Matching statics are in `out/final/` with their own `nota.txt`. The previous approved set (v2 statics and the seal motion) is in `out/final/previous_v2/`.
 
 **Idea in one sentence:** Coderhouse's live classes happen after work, so the course is an "after office" (after-work drinks), and this one ends somewhere better: in a new job.
 
@@ -49,8 +49,32 @@ More endings for the same slot: … en un aumento · … el lunes, con otra cara
 - **AI Automation:** Prompts, n8n y agentes, después del trabajo. Lo que hoy hacés a mano, mañana lo hace un agente, y vos recuperás tus horas.
 - **UX/UI:** Research, Figma y prototipos, en vivo y después del trabajo. Te vas con algo que ningún after te da: tu primer portfolio.
 
-## Motion version (option B of the test): v2, "the seal"
-Submitted version, in `out/final/motion/` (kept local): `apellido_coderhouse_afteroffice_9x16.mp4` (1080×1920, main) and `_1x1.mp4` (1080×1080), H.264 High, 60 fps, 9.0 s, no audio track, plus `nota.txt`. v1 (30 fps, no seal) stays in `out/` as `B_motion_*.mp4`.
+## v3 "sunrise" (current)
+Feedback on v2: the top and bottom of the 9:16 felt empty, the seal didn't fit, and the buttons needed to be cleaner.
+
+- **The empty zones.** They're the Reels interface zones, so they carry no message, but they're designed: a brasa ticker ("AFTER OFFICE · DATA ANALYTICS · EN VIVO · ONLINE ·") on top, and the horizon with its dark ground at the bottom, where a cream ticker runs. The dark ground also makes Instagram's white caption easier to read.
+- **The circle, repurposed.** The seal's sun becomes a big sun rising behind brasa horizon bars that thicken into the ground (the brand's "El Horizonte"). The full-frame gradient is gone: cream down to the horizon, and the sun is the only gradient, radial from its bottom edge. The seal's text becomes the tickers.
+- **Buttons.** The tool pills are outlined (2.5 px brasa, tracked capitals), matching the tag. The orange "Sacá tu lugar" bubble is now the only filled button, so the hierarchy is clear.
+- **Layout.** The pills sit right under the copy; the copy is back to two lines.
+- **Motion (9 s, 60 fps, 120 bpm).** The bars wipe in from the left (0–0.9 s) and the tickers start. The headline lands on half-beats, one line per second from 1 s, with the last word getting a full beat. The sun rises through the bars from 1.2 to 4 s. Copy at 3.75 s, pills at 4, 4.25 and 4.5 s, CTA at 4.75 s. The message is complete at 5.1 s and holds to 9 s; only the tickers keep moving.
+- **Files.** `src/v3.py` builds one page per format; its final frame is the static and its timeline is the motion (`src/render_motion.js`). The AI and UX/UI versions use the same template.
+
+### Note for the motion option (5 lines, Spanish)
+1. Las clases de Coderhouse pasan después del trabajo; por eso el titular convierte la clase en un "after office" que termina en un laburo nuevo.
+2. Abre con las líneas del horizonte; el sol sale entre ellas mientras el titular entra a 120 bpm y una cinta de texto recorre las zonas que tapa Reels.
+3. Funciona sin sonido: todo el mensaje está escrito y el cuadro final queda fijo casi 4 segundos; solo se mueven las cintas.
+4. Usé el sistema actual de la marca: logo arriba a la izquierda, globo de CTA como único botón lleno y las herramientas en pills de contorno.
+5. El sol es el único gradiente y nace desde abajo; en 9:16 el mensaje queda fuera de la interfaz de Reels y el 1:1 usa el mismo montaje.
+
+### Note for the statics option (5 lines, Spanish)
+1. Las clases de Coderhouse pasan después del trabajo; por eso el titular convierte la clase en un "after office" que termina en un laburo nuevo.
+2. Usé el sistema actual de la marca: logo arriba a la izquierda, globo de CTA como único botón lleno y las herramientas en pills de contorno.
+3. El sol sale detrás de las líneas del horizonte, el concepto de la marca; es el único gradiente y nace desde el borde inferior.
+4. Hightide solo en mayúsculas para el titular y Jakarta con ss02 para la información; en 9:16 el mensaje queda fuera de la interfaz de Reels.
+5. Lo revisé al tamaño del celular: el titular, las herramientas y la acción se leen sin hacer zoom.
+
+## Previous: motion v2, "the seal"
+Superseded by v3; kept in `out/final/previous_v2/`: `apellido_coderhouse_afteroffice_9x16.mp4` (1080×1920, main) and `_1x1.mp4` (1080×1080), H.264 High, 60 fps, 9.0 s, no audio track, plus `nota.txt`. v1 (30 fps, no seal) stays in `out/` as `B_motion_*.mp4`.
 
 **References and what was taken from each**
 | Reference | Why it works | What we took | What we left |
