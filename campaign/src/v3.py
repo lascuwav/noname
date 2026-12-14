@@ -15,16 +15,14 @@ TEXT = 'AFTER OFFICE · DATA ANALYTICS · EN VIVO · ONLINE · '
 
 FMT = {
     # W, H, pill size, gap above pills, sun top, horizon, sun diameter, bars and gaps below the horizon, tickers
-    '9x16': dict(W=1080, H=1920, ph=72, pfs=24, pmt=56, stop=1096, hz=1300, d=900,
+    '9x16': dict(W=1080, H=1920, ph=72, pfs=24, pmt=56, stop=1120, hz=1300, d=900, extra='',
                  bars=[6, 10, 16, 24, 34, 46], gaps=[24, 20, 16, 12, 9, 6],
-                 ticks=[dict(top=120, h=78, fs=28, ink='var(--brasa)', dir=-1),
-                        dict(top=1700, h=90, fs=30, ink='var(--cream)', dir=1)]),
-    '1x1': dict(W=1200, H=1200, ph=72, pfs=24, pmt=40, stop=912, hz=1012, d=760,
-                bars=[4, 7, 11, 16, 24], gaps=[14, 11, 8, 6, 4],
-                ticks=[dict(top=1128, h=60, fs=22, ink='var(--cream)', dir=1)]),
-    '4x5': dict(W=960, H=1200, ph=66, pfs=21, pmt=36, stop=880, hz=990, d=700,
-                bars=[4, 7, 11, 16, 24], gaps=[14, 11, 8, 6, 4],
-                ticks=[dict(top=1116, h=60, fs=21, ink='var(--cream)', dir=1)]),
+                 ticks=[dict(top=128, h=64, fs=22, ink='var(--brasa)', dir=-1),
+                        dict(top=1690, h=84, fs=28, ink='var(--cream)', dir=1)]),
+    '1x1': dict(W=1200, H=1200, ph=72, pfs=24, pmt=40, stop=884, hz=1040, d=820, extra='.copy{top:204px}',
+                bars=[5, 8, 12, 18, 26], gaps=[16, 13, 10, 7, 5], ticks=[]),
+    '4x5': dict(W=960, H=1200, ph=66, pfs=21, pmt=36, stop=850, hz=1012, d=740, extra='',
+                bars=[5, 8, 12, 18, 26], gaps=[16, 13, 10, 7, 5], ticks=[]),
 }
 
 CSS = """<style>
@@ -34,11 +32,12 @@ CSS = """<style>
  font:700 %(pfs)spx/1 Jakarta;letter-spacing:.12em;text-transform:uppercase}
 .stage{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;pointer-events:none}
 .sun{position:absolute;left:50%%;width:%(d)spx;height:%(d)spx;margin-left:-%(r)spx;top:%(stop)spx;border-radius:50%%;
- background:radial-gradient(circle at 50%% 100%%,#F9F3EA 0%%,#FDAB2E 32%%,#FF632B 62%%,#FE64A3 100%%);will-change:transform}
+ background:radial-gradient(circle %(d)spx at 50%% 100%%,#F9F3EA 0px,#FDAB2E %(g1)spx,#FF632B %(g2)spx,#FE64A3 %(d)spx);will-change:transform}
 .hz{position:absolute;left:0;right:0;top:%(hz)spx;bottom:0;display:flex;flex-direction:column}
 .hz i{display:block;background:var(--brasa);transform-origin:0 50%%;will-change:transform}
 .hz b{display:block}
-.tick{position:absolute;left:0;right:0;display:flex;align-items:center;overflow:hidden}
+.tick{position:absolute;left:0;right:0;display:flex;align-items:center;overflow:hidden;border-top:1.5px solid;border-bottom:1.5px solid;border-color:currentColor}
+.tick.dark{border-color:rgba(248,242,232,.35)}
 .tick span{white-space:nowrap;font-weight:700;font-family:Jakarta;letter-spacing:.16em;will-change:transform}
 .tag,.sub,.pill,.bubble,.w,.logo,.tick{opacity:0}
 .w{display:inline-block;will-change:transform}
@@ -95,10 +94,12 @@ for key, g in JOBS:
     s = re.sub(r'(<div class="sub">.*?</div>)(</div>)', lambda m: m[1] + pills + m[2], s, count=1)
     rows = ''.join(f'<i style="height:{b}px"></i><b style="height:{g}px"></b>' for b, g in zip(f['bars'], f['gaps']))
     stage = f'<div class="stage"><div class="sun"></div><div class="hz">{rows}<i style="flex:1"></i></div>'
-    stage += ''.join(f'<div class="tick" style="top:{k["top"]}px;height:{k["h"]}px;color:{k["ink"]}"><span style="font-size:{k["fs"]}px">{TEXT*6}</span></div>' for k in f['ticks'])
+    stage += ''.join(f'<div class="tick{' dark' if 'cream' in k['ink'] else ''}" style="top:{k["top"]}px;height:{k["h"]}px;color:{k["ink"]}"><span style="font-size:{k["fs"]}px">{TEXT*6}</span></div>' for k in f['ticks'])
     stage += '</div>'
     s = s.replace('<div class="copy">', stage + '\n<div class="copy">', 1)
-    s = s.replace('</head>', CSS % dict(f, r=f['d']//2) + '</head>', 1)
+    dh = f['stop'] + f['d'] - f['hz']                       # distance from the sun's bottom to the horizon
+    g1, g2 = round(dh * .9), dh + round((f['d'] - dh) * .4)
+    s = s.replace('</head>', CSS % dict(f, r=f['d']//2, g1=g1, g2=g2) + '<style>' + f['extra'] + '</style></head>', 1)
     base_top = f['hz'] + sum(f['bars']) + sum(f['gaps'])
     cfg = dict(rise=base_top - f['stop'] + 40, dirs=[k['dir'] for k in f['ticks']])
     s = s.replace('</body>', JS.replace('@F', json.dumps(cfg)) + '</body>', 1)

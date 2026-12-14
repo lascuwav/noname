@@ -1,6 +1,6 @@
 # AFTER OFFICE · Coderhouse (spec campaign, design test)
 
-**Status: v3 "sunrise" approved direction, 14 Dec 2026.** Submit the motion option: `out/final/motion/` (two MP4s + `nota.txt`). Matching statics are in `out/final/` with their own `nota.txt`. The previous approved set (v2 statics and the seal motion) is in `out/final/previous_v2/`.
+**Status: v4 "sun gradient", 14 Dec 2026.** Submit the motion option: `out/final/motion/` (two MP4s + `nota.txt`). Matching statics are in `out/final/` with their own `nota.txt`. Earlier sets: `out/final/previous_v3/` (sun disc and dark ground) and `out/final/previous_v2/` (B statics and the seal motion).
 
 **Idea in one sentence:** Coderhouse's live classes happen after work, so the course is an "after office" (after-work drinks), and this one ends somewhere better: in a new job.
 
@@ -49,7 +49,16 @@ More endings for the same slot: … en un aumento · … el lunes, con otra cara
 - **AI Automation:** Prompts, n8n y agentes, después del trabajo. Lo que hoy hacés a mano, mañana lo hace un agente, y vos recuperás tus horas.
 - **UX/UI:** Research, Figma y prototipos, en vivo y después del trabajo. Te vas con algo que ningún after te da: tu primer portfolio.
 
-## v3 "sunrise" (current)
+## v4 "sun gradient" (current)
+Feedback on v3: go back to the sun-gradient look, but keep the new motion.
+
+- **Look.** B's full-frame sunrise gradient is back: cream at the top, a radial gradient from the bottom edge (cream, amber, orange, pink). The gradient is the sun; there is no sun disc and no dark ground.
+- **Horizon.** Thin brasa lines that thicken downward (2 to 12 px) sit under the pills, where the gradient is strongest. They're the brand's "El Horizonte" stripes.
+- **Kept from v3.** Outlined pills (the CTA bubble is the only filled button), tickers in the 9:16's Reels zones (now both brasa, with hairline rules), and the squares without tickers.
+- **Motion (9 s, 60 fps, 120 bpm).** The horizon lines wipe in (0–0.9 s) and the 9:16 tickers start. The headline lands one line per second from 1 s. The whole gradient rises from below the frame, up through the lines, from 1.2 to 4 s. Copy, pills and CTA arrive by 5.1 s, and the message holds to 9 s.
+- **Files.** `src/v4.py` (derived from `src/v3.py`), rendered with `src/render_motion.js`.
+
+## Previous: v3 "sunrise"
 Feedback on v2: the top and bottom of the 9:16 felt empty, the seal didn't fit, and the buttons needed to be cleaner.
 
 - **The empty zones.** They're the Reels interface zones, so they carry no message, but they're designed: a brasa ticker ("AFTER OFFICE · DATA ANALYTICS · EN VIVO · ONLINE ·") on top, and the horizon with its dark ground at the bottom, where a cream ticker runs. The dark ground also makes Instagram's white caption easier to read.
