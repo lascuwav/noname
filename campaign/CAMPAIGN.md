@@ -49,7 +49,19 @@ More endings for the same slot: … en un aumento · … el lunes, con otra cara
 - **AI Automation:** Prompts, n8n y agentes, después del trabajo. Lo que hoy hacés a mano, mañana lo hace un agente, y vos recuperás tus horas.
 - **UX/UI:** Research, Figma y prototipos, en vivo y después del trabajo. Te vas con algo que ningún after te da: tu primer portfolio.
 
-## v9 "videoclip" (cinematic variation, current; not yet chosen over v6)
+## v10 "videoclip en movimiento" (cinematic variation, current; not yet chosen over v6)
+Feedback on v9: the graphic is good, but the motion design is not executed well. Use the references and the first concept's motion; the imagery has big potential.
+
+- **What the references do, applied here.**
+  - MTV Infographica and concept 1 / v6: type on the beat. The opening is hard cuts at 120 bpm between close-ups of the photo (horse at 0 s, rider at 0.5 s, wide at 1.0 s), with one giant word each ("“Esta", "carrera") in Jakarta bold, sentence case. Each shot drifts smoothly with the race.
+  - Travis Scott badge: the photo is treated graphically, as a brasa-naranja-sol duotone, for the opening.
+  - Nike AMD: a reveal by light. From 1.0 to 2.0 s, a soft band of light sweeps left to right with the race and turns the duotone into the colour photo.
+  - Concept 1: "carrera" flies into its slot in the credit, then the title snaps in word by word through masks on eighth notes (1.5–2.5 s). The artist line comes at 1.25 s, the details at 2.85 and 3.1 s, and the CTA pops at 3.4 s.
+- **Then.** v7's slow pull-out to the final framing (until 6 s) and the warm light from the bottom. The message is complete at about 3.8 s and holds to 9 s.
+- **Smooth throughout.** Only easing: no shake, no flicker, no tracked caps.
+- **Files.** `src/v10.py`, output in `out/final/variation_carrera/`. v9 is in `previous_v9/` and v7 in `previous_v7/`.
+
+## Previous: v9 "videoclip"
 Feedback: "more cinematic, the text like music videos with the credits on a still picture". A first attempt (v8: grain, gate weave, flicker, widely tracked caps dissolving like film titles) was rejected and deleted. **Never use shake, weave, flicker or widely tracked caps again.**
 
 - **The read.** The classic music-video credit: a plain, left-aligned block in sentence case with normal spacing. Artist, then "song title" in quotes, then the details: *Coderhouse / "Esta carrera se corre después del laburo" / Data Analytics / Clases en vivo, después del trabajo.*
