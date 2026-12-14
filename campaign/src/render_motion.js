@@ -18,7 +18,7 @@ const [, , page, out, w, h, ow, oh, secs = '9', fps = '30'] = process.argv;
   await b.close();
   const scale = ow ? ['-vf', `scale=${ow}:${oh}:flags=lanczos`] : [];
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', fps, '-i', path.join(dir, 'f%04d.png'), ...scale,
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
+    '-c:v', 'libx264', '-preset', process.env.PRESET || 'slow', '-crf', process.env.CRF || '16', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
     '-movflags', '+faststart', '-an', out]);
   fs.rmSync(dir, { recursive: true });
   console.log('wrote', out, n, 'frames');
