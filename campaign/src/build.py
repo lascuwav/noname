@@ -80,6 +80,45 @@ body{background:var(--cream);color:var(--brasa)}
 <div class="sub">Clases en vivo, después del trabajo. Aprendé a leer datos y a decidir con ellos.</div>
 <div class="pills"><span class="pill">SQL</span><span class="pill">Python</span><span class="pill">Power BI</span></div>""")
 
+# ---------- B · TERMINA EN LABURO, developed (chosen): their ad system, one idea in the headline ----------
+def B(name, W, H, f):
+    css = """
+body{background:var(--cream);color:var(--brasa)}
+.sky{position:absolute;inset:0;background:radial-gradient(%(ell)s at 50%% 100%%,#F9F3EA 4%%,#FDAB2E 26%%,#FF632B 48%%,#FE64A3 70%%,rgba(248,242,232,0) 100%%)}
+.logo{color:var(--brasa);left:%(m)spx;top:%(top)spx;width:%(logo)spx}
+.bubble{background:var(--naranja);color:var(--cream);right:%(m)spx;top:%(btop)spx;height:%(bh)spx;border-radius:%(bh2)spx;padding:0 %(bpad)spx;font-size:%(bfs)spx}
+.bubble:after{border-top-color:var(--naranja)}
+.copy{position:absolute;left:%(m)spx;right:%(m)spx;top:%(ctop)spx}
+.tag{display:inline-block;font:700 %(tfs)spx/1 Jakarta;letter-spacing:.14em;padding:%(tpy)spx %(tpx)spx;border:2px solid var(--brasa);border-radius:%(tr)spx;margin-bottom:%(tmb)spx}
+.head{font-size:%(hfs)spx;margin-left:-.04em;white-space:nowrap}
+.sub{margin-top:%(smt)spx;max-width:%(sw)spx;font:500 %(sfs)spx/1.3 Jakarta;font-feature-settings:"ss02";letter-spacing:-.02em}
+.pills{position:absolute;left:%(m)spx;right:%(m)spx;top:%(ptop)spx;display:flex;gap:%(pg)spx}
+.pill{flex:1;height:%(ph)spx;border-radius:999px;background:var(--brasa);color:var(--cream);display:flex;align-items:center;justify-content:center;font:600 %(pfs)spx/1 Jakarta;font-feature-settings:"ss02";letter-spacing:-.02em}
+""" % f
+    body = f"""<div class="sky"></div>{svg(logo,'logo')}<div class="bubble">Sacá tu lugar</div>
+<div class="copy"><div class="tag">AFTER OFFICE · {f.get('course','DATA ANALYTICS')}</div>
+<div class="head ht" data-fit="head">{f.get('head','Este after office<br>termina en un<br>laburo nuevo.')}</div>
+<div class="sub">{f.get('sub','Clases en vivo, después del trabajo. Aprendé a leer datos y a decidir con ellos.')}</div></div>
+<div class="pills">{''.join(f'<span class="pill">{t}</span>' for t in f.get('pills',['SQL','Python','Power BI']))}</div>"""
+    page(name, css, body, W, H)
+
+bb = dict(m=72, top=84, logo=300, btop=70, bh=76, bh2=38, bpad=38, bfs=32, tfs=22, tpy=12, tpx=16, tr=6, tmb=26,
+          smt=40, sfs=38, sw=820, pg=22, ph=80, pfs=32)
+B('B_1x1', 1200, 1200, dict(bb, ell='150% 64%', ctop=236, hfs=132, ptop=1056))
+B('B_4x5', 960, 1200, dict(bb, m=58, top=76, logo=250, btop=62, bh=66, bh2=33, bpad=30, bfs=27, tfs=19, tpy=10, tpx=14, tmb=24,
+          ell='160% 62%', ctop=232, hfs=106, sfs=34, sw=760, pg=16, ph=74, pfs=29, ptop=1068))
+# 9:16 · Reels safe zone (top 14%, bottom 35%, sides 6%): logo to pills sit in y 272-1248, the sunrise runs under the interface
+B('B_9x16', 1080, 1920, dict(bb, m=66, top=293, logo=300, btop=272, bh=78, bh2=39, bpad=36, bfs=33, tfs=22, tmb=26,
+          ell='170% 70%', ctop=430, hfs=118, sfs=38, sw=900, pg=18, ph=84, pfs=32, ptop=1150))
+
+# B as a system: same headline formula, the ending changes per course
+B('B_ai_1x1', 1200, 1200, dict(bb, ell='150% 64%', ctop=236, hfs=130, ptop=1056, course='AI AUTOMATION',
+  head='Este after office<br>termina con tu<br>tiempo de vuelta.', sub='Clases en vivo, después del trabajo. Automatizá lo repetitivo y recuperá tus horas.',
+  pills=['Prompts','n8n','Agentes']))
+B('B_ux_1x1', 1200, 1200, dict(bb, ell='150% 64%', ctop=236, hfs=124, ptop=1056, course='UX/UI DESIGN',
+  head='Este after office<br>termina en tu<br>primer portfolio.', sub='Clases en vivo, después del trabajo. Diseñá productos que la gente entiende.',
+  pills=['Research','Figma','Prototipos']))
+
 # ---------- C · ENTRADA (ticket, Estúdio 017 vernacular) ----------
 page('C_entrada', """
 body{background:var(--cream);color:var(--brasa)}
