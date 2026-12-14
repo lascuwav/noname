@@ -1,6 +1,6 @@
 # AFTER OFFICE · Coderhouse (spec campaign, design test)
 
-**Status: v4 "sun gradient", 14 Dec 2026.** Submit the motion option: `out/final/motion/` (two MP4s + `nota.txt`). Matching statics are in `out/final/` with their own `nota.txt`. Earlier sets: `out/final/previous_v3/` (sun disc and dark ground) and `out/final/previous_v2/` (B statics and the seal motion).
+**Status: v5 "one move", 14 Dec 2026.** Submit the motion option: `out/final/motion/` (two MP4s + `nota.txt`). Matching statics are in `out/final/` with their own `nota.txt`. Earlier sets: `out/final/previous_v4/`, `previous_v3/`, `previous_v2/`.
 
 **Idea in one sentence:** Coderhouse's live classes happen after work, so the course is an "after office" (after-work drinks), and this one ends somewhere better: in a new job.
 
@@ -49,7 +49,16 @@ More endings for the same slot: … en un aumento · … el lunes, con otra cara
 - **AI Automation:** Prompts, n8n y agentes, después del trabajo. Lo que hoy hacés a mano, mañana lo hace un agente, y vos recuperás tus horas.
 - **UX/UI:** Research, Figma y prototipos, en vivo y después del trabajo. Te vas con algo que ningún after te da: tu primer portfolio.
 
-## v4 "sun gradient" (current)
+## v5 "one move" (current)
+Feedback on v4: the horizon lines and the looping ticker read as filler. Look at how simple the references are.
+
+**What the references have in common.** Each one makes one move with one hero: a single mark turning in empty space, a logo revealed by light, words landing on a beat, one badge turning over one image. Every frame is mostly negative space, and the motion is the decoration. We had been adding objects (lines, a seal, bands) instead of trusting one move.
+
+- **Look.** Cream, the headline, outlined pills, the CTA bubble, and B's sunrise gradient from the bottom edge. No lines, no tickers, no sun disc. The bottom ticker was removed too, by the same principle; with the full gradient, the 9:16's bottom zone is no longer empty.
+- **The one move.** The sunrise rises from the bottom edge (0.2–4.6 s, ease-out, so the glow shows from the first second) while the headline lands word by word on half-beats from 0.5 s. Copy at 3.25 s, pills at 3.5, 3.75 and 4.0 s, CTA at 4.25 s. The message is complete at 4.6 s and holds to 9 s. During the hold the sun keeps swelling very slowly from its bottom edge (6% over 4.5 s), so the frame stays alive without adding anything.
+- **Files.** `src/v5.py` (derived from `src/v4.py`), rendered with `src/render_motion.js`.
+
+## Previous: v4 "sun gradient"
 Feedback on v3: go back to the sun-gradient look, but keep the new motion.
 
 - **Look.** B's full-frame sunrise gradient is back: cream at the top, a radial gradient from the bottom edge (cream, amber, orange, pink). The gradient is the sun; there is no sun disc and no dark ground.
