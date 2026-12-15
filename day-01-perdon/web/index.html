@@ -3,14 +3,16 @@
 <title>DAY 01 — PERDÓN®</title>
 <meta name="claude:search" content="Presentación de identidad de marca para una floristería ficticia abierta 24 horas en Madrid, con un wordmark escrito a mano. Se recorren ocho piezas: logo, usos, papel de envolver, etiquetas, tarjeta de disculpas, ticket de compra y dos carteles. Estética editorial a una tinta, rojo cereza, blanco roto y negro, como un brand book o case study de estudio.">
 <style>
-:root{color-scheme:light dark;--cz:#C8102E;--bg:light-dark(#F4EFE6,#0E0B0B);--ink:light-dark(#0E0B0B,#F4EFE6);--mute:light-dark(#5b5550,#a59d95);--line:light-dark(#0E0B0B,#3a3431)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--cz:#C8102E;--bg:#F4EFE6;--ink:#0E0B0B;--mute:#5b5550;--line:#0E0B0B}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0E0B0B;--ink:#F4EFE6;--mute:#a59d95;--line:#3a3431}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0E0B0B;--ink:#F4EFE6;--mute:#a59d95;--line:#3a3431}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,36px)}
 small,.s{font-size:13px;line-height:1.35}
-.hero{background:var(--cz);color:#0E0B0B;min-height:min(78vh,760px);display:grid;grid-template-rows:auto 1fr auto;padding:20px clamp(16px,3vw,36px)}
+.hero{background:var(--cz);color:#0E0B0B;min-height:clamp(440px,62vw,760px);display:grid;grid-template-rows:auto 1fr auto;padding:20px clamp(16px,3vw,36px)}
 .hero .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .mark{align-self:center;position:relative;width:min(100%,1100px);margin:0 auto}
 .mark svg{width:100%;height:auto;display:block;color:#0E0B0B}
@@ -29,19 +31,19 @@ h2{font-size:clamp(24px,3vw,34px)}
 .piece p{margin:0 0 12px;max-width:52ch}
 .ref{border-top:1px solid var(--line);padding-top:8px;color:var(--mute)}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);padding:clamp(32px,5vw,64px) 0;border-bottom:1px solid var(--line)}
-.pair img{width:100%;display:block}
+.pair img{width:100%;height:auto;display:block}
 .pair p{margin:10px 0 0;max-width:46ch}
 .sys{background:var(--cz);color:#0E0B0B;padding:clamp(48px,7vw,96px) 0}
 .sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 40px}
 .sw div{aspect-ratio:4/3;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid #0E0B0B;font-size:13px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .cols p{margin:6px 0 0}
-.note{padding:clamp(48px,7vw,96px) 0}
+.note{padding-block:clamp(48px,7vw,96px)}
 .note ul{padding:0;margin:20px 0 0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
 .note li{border-top:1px solid var(--line);padding-top:10px}
 .note b{display:block;margin-bottom:4px}
-footer{padding:20px 0 36px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:820px){.idea,.piece,.piece.tall,.pair,.cols,.note ul{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}}
+footer{padding-block:20px 36px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:820px){.idea,.piece,.piece.tall,.pair,.cols,.note ul,.sw{grid-template-columns:minmax(0,1fr)}.sw div{aspect-ratio:auto;min-height:72px}.hero .row span:nth-child(2){display:none}}
 </style></head><body>
 
 <header class="hero">
@@ -72,28 +74,28 @@ footer{padding:20px 0 36px;color:var(--mute);display:flex;justify-content:space-
   </section>
 
   <section class="piece tall">
-    <img src="img/03-papel.jpg" alt="Papel de envolver con perdón escrito cien veces en rojo" width="2000" height="2843" loading="lazy">
+    <img src="img/03-papel.jpg" alt="Papel de envolver con perdón escrito cien veces en rojo" width="2000" height="2843">
     <div><span class="n">03</span><h3>Papel de envolver «100 veces»</h3><p>El castigo del colegio: «perdón» escrito cien veces. La letra empeora línea a línea, como la de quien lo escribe de verdad.</p><p class="ref s">Altar: repetición y escala extrema. Moodboard: una sola tinta roja.</p></div>
   </section>
 
   <section class="piece">
-    <img src="img/04-etiquetas.jpg" alt="Hoja de etiquetas: cinta, etiqueta de ramo, pegatina, envío, precinto y bolsa" width="2000" height="1375" loading="lazy">
+    <img src="img/04-etiquetas.jpg" alt="Hoja de etiquetas: cinta, etiqueta de ramo, pegatina, envío, precinto y bolsa" width="2000" height="1375">
     <div><span class="n">04</span><h3>Etiquetas y packaging</h3><p>Cinta de cierre, etiqueta del ramo con casillas («Reincidencia: ■ otra vez», rodeado a rotulador), pegatina, etiqueta de envío, precinto y bolsa.</p><p class="ref s">Milfshakes: hoja densa de imprenta, varios registros tipográficos.</p></div>
   </section>
 
   <section class="piece">
-    <img src="img/05-tarjeta.jpg" alt="Tarjeta de disculpas, anverso rojo y reverso con formulario escrito a mano" width="2000" height="1333" loading="lazy">
+    <img src="img/05-tarjeta.jpg" alt="Tarjeta de disculpas, anverso rojo y reverso con formulario escrito a mano" width="2000" height="1333">
     <div><span class="n">05</span><h3>Tarjeta de disculpas</h3><p>Un formulario impreso que se rellena a rotulador: «lo siento.», un «pero» tachado y «de verdad.». La casilla «De» se queda en blanco a propósito.</p><p class="ref s">1591: papel impreso y mano encima.</p></div>
   </section>
 
   <section class="piece tall">
-    <img src="img/06-ticket.jpg" alt="Ticket térmico a las 03:47 con anotaciones a rotulador" width="2000" height="2500" loading="lazy">
+    <img src="img/06-ticket.jpg" alt="Ticket térmico a las 03:47 con anotaciones a rotulador" width="2000" height="2500">
     <div><span class="n">06</span><h3>Ticket 03:47</h3><p>15 de febrero, el día después de San Valentín. La hora va rodeada a rotulador y una flecha con «otra vez» señala el suplemento por reincidencia.</p><p class="ref s">1591: el ticket como pieza de identidad, anotado a mano.</p></div>
   </section>
 
   <section class="pair">
-    <div><img src="img/07-cartel-rojo.jpg" alt="Cartel rojo con foto pequeña de una rosa y la firma perdón" width="2000" height="2828" loading="lazy"><p><span class="n" style="color:var(--cz);font-weight:700">07</span> Cartel rojo. Una foto pequeña, la firma enorme y una regla de 24 horas con las 03 rodeadas. <span style="color:var(--mute)">Garde.</span></p></div>
-    <div><img src="img/08-cartel-foto.jpg" alt="Cartel con fotografía de rosas con flash y texto rojo" width="2000" height="2828" loading="lazy"><p><span class="n" style="color:var(--cz);font-weight:700">08</span> Cartel foto. Rosas con flash a sangre, el texto en rojo encima y el 03:47 rodeado. <span style="color:var(--mute)">Garde y 1591.</span></p></div>
+    <div><img src="img/07-cartel-rojo.jpg" alt="Cartel rojo con foto pequeña de una rosa y la firma perdón" width="2000" height="2828"><p><span class="n" style="color:var(--cz);font-weight:700">07</span> Cartel rojo. Una foto pequeña, la firma enorme y una regla de 24 horas con las 03 rodeadas. <span style="color:var(--mute)">Garde.</span></p></div>
+    <div><img src="img/08-cartel-foto.jpg" alt="Cartel con fotografía de rosas con flash y texto rojo" width="2000" height="2828"><p><span class="n" style="color:var(--cz);font-weight:700">08</span> Cartel foto. Rosas con flash a sangre, el texto en rojo encima y el 03:47 rodeado. <span style="color:var(--mute)">Garde y 1591.</span></p></div>
   </section>
 </main>
 
