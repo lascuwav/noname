@@ -6,15 +6,15 @@
 <title>District 420</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Mr+Dafoe&display=swap" rel="stylesheet">
 <style>
 :root{--g:#088306;--dg:#133F3B;--w:#FCFFF3;--k:#121212;--mut:#6a6c62;--line:#dcdfd0}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--w);color:var(--k);font:400 18px/1.55 Inter,system-ui,sans-serif}
+body{margin:0;background:var(--w);color:var(--k);font:400 18px/1.5 'Inter Tight',system-ui,sans-serif;letter-spacing:-.005em}
 img,video{display:block;max-width:100%;height:auto}
 h1,h2,h3,p{margin:0}
-h2,h3,.t{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spacing:-.03em}
+h2,h3,.t{font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.03em}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
 .band{padding:140px 0}
 .dark{background:var(--k);color:var(--w)}
@@ -43,8 +43,8 @@ h2,h3,.t{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spaci
 
 /* key */
 .key{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.key .d{max-width:420px;width:100%;margin:0 auto}
-.ramp{margin-top:110px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:2px solid rgba(18,18,18,.35);padding-bottom:18px}
+.key .d{max-width:340px;width:100%;margin:0 auto}
+.ramp{margin-top:56px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:2px solid rgba(18,18,18,.35);padding-bottom:18px}
 .ramp figure{margin:0;text-align:center;flex:0 1 auto;min-width:0}
 .ramp img{max-width:100%;height:auto}
 .ramp img{margin:0 auto 12px}
@@ -67,7 +67,7 @@ h2,h3,.t{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spaci
 .ph div{border-radius:34px;overflow:hidden;aspect-ratio:9/19}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
 .ba figcaption{text-align:center;margin-top:24px;font:600 22px 'Inter Tight',sans-serif;letter-spacing:-.02em}
-.ba figcaption span{display:block;font:400 15px Inter,sans-serif;opacity:.55;margin-top:4px;letter-spacing:0}
+.ba figcaption span{display:block;font:400 15px 'Inter Tight',sans-serif;opacity:.55;margin-top:4px;letter-spacing:0}
 .ba .old figcaption{opacity:.6}
 .counts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 40px;margin-top:100px;font:500 17px 'Inter Tight',sans-serif}
 .counts b{font-size:42px;font-weight:600;letter-spacing:-.03em;color:#2fbf2b;margin-right:8px}
@@ -82,7 +82,7 @@ h2,h3,.t{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spaci
 .note{margin-top:28px;font-size:14px;opacity:.55;text-align:center}
 
 /* club */
-.shot{margin-top:72px;border-radius:16px;overflow:hidden}
+.shot{margin-top:72px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .legend{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:26px;font:500 16px 'Inter Tight',sans-serif}
 .legend span{display:inline-flex;align-items:center;gap:10px}
 .legend i{font-style:normal;width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;font-size:13px}
@@ -148,11 +148,11 @@ h2,h3,.t{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spaci
   <h2 class="h2">Todo lo que no hace,<br>la hace distinta.</h2>
   <div class="vs">
     <div class="row head"><span>Lo de siempre</span><span></span><span>District 420</span></div>
-    <div class="row"><span class="no">Una hoja de marihuana</span><span class="ar">→</span><span class="yes">Una cerradura dentro de la <span class="acc">d</span></span></div>
-    <div class="row"><span class="no">Verde neón y efectos</span><span class="ar">→</span><span class="yes">Verde profundo, negro y blanco</span></div>
-    <div class="row"><span class="no">Estética de calle</span><span class="ar">→</span><span class="yes">Estética de club privado</span></div>
-    <div class="row"><span class="no">Cada post con un estilo</span><span class="ar">→</span><span class="yes">Un sistema que se reconoce de lejos</span></div>
-    <div class="row"><span class="no">Clientes</span><span class="ar">→</span><span class="yes">Socios</span></div>
+    <div class="row"><span class="no">Una hoja de marihuana</span><span class="ar"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="yes">Una cerradura dentro de la <span class="acc">d</span></span></div>
+    <div class="row"><span class="no">Verde neón y efectos</span><span class="ar"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="yes">Verde profundo, negro y blanco</span></div>
+    <div class="row"><span class="no">Estética de calle</span><span class="ar"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="yes">Estética de club privado</span></div>
+    <div class="row"><span class="no">Cada post con un estilo</span><span class="ar"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="yes">Un sistema que se reconoce de lejos</span></div>
+    <div class="row"><span class="no">Clientes</span><span class="ar"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="yes">Socios</span></div>
   </div>
   <p class="lead" style="margin-top:40px">Además, sin hojas ni producto a la vista, la marca puede vivir en Instagram, en una tarjeta o en una pared sin llamar la atención de quien no debe.</p>
 </div></section>
@@ -190,7 +190,7 @@ h2,h3,.t{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spaci
   <div class="lab">Color y letra</div>
   <h2 class="h2">Cuatro colores.<br>Dos letras.</h2>
   <div class="bar" role="img" aria-label="Paleta: negro 50 por ciento, blanco 25, verde 15, verde oscuro 10">
-    <div style="flex:50;background:#000;box-shadow:inset 0 0 0 1px #2c2c2c"><span>Black · #121212</span><b>50%</b></div>
+    <div style="flex:50;background:#121212;box-shadow:inset 0 0 0 1px #3a3a3a"><span>Black · #121212</span><b>50%</b></div>
     <div style="flex:25;background:#FCFFF3;color:#121212"><span>White · #FCFFF3</span><b>25%</b></div>
     <div style="flex:15;background:#088306"><span>Green · #088306</span><b>15%</b></div>
     <div style="flex:10;background:#133F3B"><span>Dark · #133F3B</span><b>10%</b></div>
