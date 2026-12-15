@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+/* Tarjeta de disculpas en formato recordatorio (70 × 110 mm). Cara y dorso, planos. */
+body{width:1920px;height:1200px;background:var(--cereza);display:flex;align-items:center;justify-content:center;gap:80px;position:relative}
+.card{width:620px;height:975px;position:relative}
+.front{background:var(--negro)}
+.front .photo{position:absolute;inset:0}
+.front .photo img{object-position:50% 30%}
+.front .frame{position:absolute;inset:22px;border:1px solid #F4EFE6aa}
+.front .wm{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);width:250px}
+.back{background:var(--roto);color:var(--negro);display:flex;flex-direction:column;align-items:center;text-align:center;padding:70px 64px 56px}
+.back .frame{position:absolute;inset:22px;border:1px solid #0E0B0B55}
+.reg{font-family:"BodoniS";font-weight:600;font-size:88px;line-height:1;color:var(--cereza)}
+.k{font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-top:18px}
+.mem{font-family:"Bodoni";font-weight:900;font-size:64px;line-height:.95;letter-spacing:-.01em;margin-top:56px}
+.mem i{font-weight:500}
+.txt{font-family:"BodoniS";font-weight:600;font-size:25px;line-height:1.38;margin-top:38px}
+.txt i{color:var(--cereza)}
+.firma{font-family:"Bodoni";font-weight:500;font-style:italic;font-size:40px;margin-top:auto;color:var(--cereza)}
+.pie{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:22px;color:#0E0B0Baa}
+.cap{position:absolute;bottom:40px;font-size:14px;color:var(--roto)}
+</style></head><body>
+<div class="card front">
+  <div class="photo"><img src="../assets/photo/rosa-flash.jpg" alt=""></div>
+  <div class="frame"></div>
+  <img class="wm" src="../assets/logo/perdon-small-roto.svg" alt="PERDÓN®">
+</div>
+<div class="card back">
+  <div class="frame"></div>
+  <div class="reg">®</div>
+  <div class="k">Recordatorio</div>
+  <div class="mem">En memoria<br><i>de mi orgullo,</i></div>
+  <div class="txt">que nos dejó en Madrid<br>el 15 de febrero, a las 03:47.<br><br>Quien lo dejó marchar<br>te pide <i>perdón.</i></div>
+  <div class="firma">D.</div>
+  <div class="pie">PERDÓN® · Floristería 24 h · Madrid</div>
+</div>
+<div class="cap" style="left:56px">Tarjeta de disculpas · formato recordatorio · 70 × 110 mm</div>
+<div class="cap" style="right:56px">Cara / dorso</div>
+</body></html>
