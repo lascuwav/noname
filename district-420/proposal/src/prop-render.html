@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>District 420 proposal render</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#888}.a{margin:0 0 20px}.a svg{display:block}
+.G{font-family:'Inter Tight';font-weight:500}.GS{font-family:'Inter Tight';font-weight:600;letter-spacing:-.025em}.GB{font-family:'Inter Tight';font-weight:700;letter-spacing:-.035em}.R{font-family:'Inter Tight';font-weight:400}.SC{font-family:'Mr Dafoe'}</style>
+</head><body><div id="root"></div>
+<script src="../../instagram/src/assets.js"></script>
+<script src="prop.js"></script>
+<script>
+(async()=>{
+  await Promise.all(['500 100px "Inter Tight"','600 100px "Inter Tight"','700 100px "Inter Tight"','400 100px "Inter Tight"','100px "Mr Dafoe"'].map(f=>document.fonts.load(f)));
+  await document.fonts.ready;
+  const a=mt('H','G',100).actualBoundingBoxAscent/100;if(a>.5&&a<.9)CAP=a;
+  const only=new URLSearchParams(location.search).get('only');
+  const ids=Object.keys(PA).filter(k=>!only||k===only);
+  for(const k of new Set(ids.flatMap(i=>PNEED[i]||[])))PH[k]=await SPEC[k]();
+  document.getElementById('root').innerHTML=ids.map(k=>{const[w,h,fn]=PA[k];return`<div class="a" id="a-${k}" style="width:${w}px;height:${h}px">${fn()}</div>`}).join('');
+  await new Promise(r=>setTimeout(r,300));
+  document.documentElement.dataset.ready='1';
+})().catch(e=>{document.title='ERR '+e;console.error(e.stack||e)});
+</script></body></html>
