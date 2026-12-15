@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 const path = require('node:path');
 const out=path.resolve(process.argv[2]||path.join(__dirname,'../site/img'));const only=process.argv[3];
-const PHOTO=new Set(['posterRoom','posterSmoke','knollPrint','knollObj','wall']);const ALPHA=new Set(['mono','monoW']);
+const PHOTO=new Set(['posterRoom','posterSmoke','knollPrint','knollObj','wall']);const ALPHA=new Set(['mono','monoW','wordmark']);
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:1700,height:1200},deviceScaleFactor:2});
 p.on('console',m=>{if(m.type()==='error')console.log('console:',m.text())});
 p.on('pageerror',e=>console.log('pageerror:',e.message));

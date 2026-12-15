@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>District 420 Propuesta</title>
+<title>District 420</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500&family=Mr+Dafoe&display=swap" rel="stylesheet">
@@ -27,8 +27,11 @@ h2,h3,.t{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spaci
 .acc{color:var(--g)}
 
 /* cover */
-.cover img{width:100%}
-.cover .wrap{display:flex;justify-content:space-between;gap:24px;padding-top:26px;padding-bottom:26px;font:500 14px 'Inter Tight',sans-serif;color:#8e9087}
+.cover{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.cover>.wrap{width:100%}
+.cover .mark{flex:1;display:flex;align-items:center;justify-content:center;padding-top:120px;padding-bottom:40px}
+.cover .mark img{width:100%}
+.cover .meta{display:flex;justify-content:space-between;gap:24px;padding-top:0;padding-bottom:40px;font:500 14px 'Inter Tight',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7f8178}
 
 /* why */
 .vs{margin-top:72px;border-top:1px solid var(--k)}
@@ -119,7 +122,7 @@ h2,h3,.t{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spaci
   .str{grid-template-columns:repeat(5,1fr);gap:5px}
   .files{grid-template-columns:1fr}
   .ramp figcaption{display:none}
-  .cover .wrap{flex-direction:column;gap:4px}
+  .cover{min-height:70svh}
 }
 @media print{.vid video{display:none}.vid .pr{display:block}}
 </style>
@@ -127,14 +130,14 @@ h2,h3,.t{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spaci
 <body>
 
 <header class="cover dark">
-  <img src="img/p-cover.jpg" width="3200" height="1800" alt="District 420">
-  <div class="wrap"><span>District 420 Social Club · Madrid</span></div>
+  <div class="wrap mark"><img src="img/p-wordmark.png" width="3200" height="660" alt="district"></div>
+  <div class="wrap meta"><span>Private Social Club</span><span>Madrid</span></div>
 </header>
 
 <main>
-<!-- La idea -->
+<!-- El club -->
 <section class="band" data-pg><div class="wrap">
-  <div class="lab">La idea</div>
+  <div class="lab">El club</div>
   <h1 class="h">Un club,<br>no una tienda.</h1>
   <p class="lead">Casi todos los clubes cannábicos se parecen: hojas, neón y estética de calle. District&nbsp;420 se presenta como lo que es: un club privado de socios, a cinco minutos del Bernabéu.</p>
 </div></section>
@@ -160,7 +163,7 @@ h2,h3,.t{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spaci
     <div>
       <div class="lab">El símbolo</div>
       <h2 class="h2" style="color:var(--k)">La d es una puerta.</h2>
-      <p class="lead" style="color:var(--k);opacity:.85">Tiene una cerradura: solo entran socios. Toda la marca sale de esta idea, y se entiende en una sola letra.</p>
+      <p class="lead" style="color:var(--k);opacity:.85">Tiene una cerradura: solo entran socios. Toda la marca sale de aquí, y se entiende en una sola letra.</p>
     </div>
     <img class="d" src="img/p-mono.png" width="1600" height="1600" alt="Monograma: la d con una cerradura">
   </div>
@@ -233,7 +236,6 @@ h2,h3,.t{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spaci
       </div>
     </div>
   </div>
-  <p class="note">Ejemplos hechos con tus publicaciones actuales. Las piezas finales se hacen con tus fotos y tus eventos.</p>
 </div></section>
 
 <!-- Dentro del club -->
@@ -271,6 +273,6 @@ h2,h3,.t{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spaci
   <h2 class="h" style="color:var(--k)">Members,<br>not customers.</h2>
   <p>District 420 Social Club · Madrid</p>
 </div></section>
-<footer class="foot"><div class="wrap">Fotos de ambiente generadas para esta propuesta. Nombres y números de ejemplo.</div></footer>
+
 </body>
 </html>

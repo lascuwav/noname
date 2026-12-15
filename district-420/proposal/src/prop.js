@@ -94,3 +94,4 @@ Object.assign(PA,{
     s+=Rc(0,1180,2400,120,0,'#152320');return SV(2400,1300,s)}]
 });
 PNEED.wall=['smokeL','smokeD'];
+PA.wordmark=[1600,330,()=>SV(1600,330,WM(800,165,1600,C.g))];
