@@ -66,3 +66,31 @@ label:[210,220,()=>{const bg=C.g,ink=C.w,title='FLOWER';let s=Rc(0,0,210,220,0,b
 book:[600,800,()=>SV(600,800,T(48,84,'GUEST BOOK','G',18,C.w)+T(552,84,'VOL. 01','G',18,C.w,{a:'end'})+`<g opacity=".92">${MONO(300,330,220,C.w)}</g>`+T(300,590,'Signed by hand','SC',64,C.w,{a:'middle'})+BF(48,752,504,C.w).s,C.dg)]
 };
 const PNEED={posterRoom:['smokeL'],posterSmoke:['smokeD']};
+
+/* ---------- proposal v2: knolling layouts and marks ---------- */
+const SHF=`<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="9"/></filter><filter id="sh2" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="2"/></filter></defs>`;
+/* place a PA piece: x,y top-left on the surface, s = surface px per piece px, r = corner radius for the shadow */
+function PL(id,x,y,s,r=0,rot=0){const[w,h,fn]=PA[id],W=w*s,H=h*s;
+  return`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot} ${f1(W/2)} ${f1(H/2)})"><rect x="2" y="10" width="${f1(W)}" height="${f1(H)}" rx="${r*s}" fill="rgba(0,0,0,.28)" filter="url(#sh)"/><rect x="0" y="1.5" width="${f1(W)}" height="${f1(H)}" rx="${r*s}" fill="rgba(0,0,0,.25)" filter="url(#sh2)"/><g transform="scale(${s})">${fn()}</g></g>`}
+const NUM=(x,y,n,ink=C.k)=>`<circle cx="${x}" cy="${y}" r="21" fill="none" stroke="${ink}" stroke-width="2"/>`+T(x,y+8,String(n),'G',22,ink,{a:'middle'});
+Object.assign(PA,{
+  mono:[800,800,()=>SV(800,800,MONO(400,400,600,C.k))],
+  monoW:[800,800,()=>SV(800,800,MONO(400,400,600,C.w))],
+  /* print pieces at about 3.6 px per mm */
+  knollPrint:[2400,1360,()=>{const S='#E4E2D9';let s=SHF+Rc(0,0,2400,1360,0,S);
+    const P=[['ledger',90,100,945/1000,0],['flyer',906,100,756/764,0],['deed',1489,100,756/600,0],['lease',2068,100,504/600,0],
+             ['idFront',906,940,308/392,16],['idBack',1140,940,308/392,16],['bizFront',1598,940,198/340,0],['bizBack',1970,940,198/340,0]];
+    P.forEach(([id,x,y,k,r])=>s+=PL(id,x,y,k,r));
+    const L=[[1,'idFront'],[2,'lease'],[3,'deed'],[4,'bizFront'],[5,'flyer'],[6,'ledger']];
+    L.forEach(([n,id])=>{const q=P.find(p=>p[0]===id),h=PA[id][1];s+=NUM(q[1]+22,q[2]+h*q[3]+46,n)});
+    return SV(2400,1360,s)}],
+  knollObj:[2130,1360,()=>{const S='#E4E2D9';let s=SHF+Rc(0,0,2130,1360,0,S);
+    const P=[['book',90,100,1100/800,0],['stickers',1010,100,1.3,12],['match',1010,900,250/320,0],['match',1236,900,250/320,0],['label',1500,900,250/220,0],['label',1794,900,250/220,0]];
+    P.forEach(([id,x,y,k,r])=>s+=PL(id,x,y,k,r));
+    [[1,1010,1150+46],[2,1010+988+40-22,121],[3,1500,1150+46],[4,90,1200+46]].forEach(([n,x,y])=>s+=NUM(x+22,y,n));
+    return SV(2130,1360,s)}],
+  wall:[2400,1300,()=>{let s=SHF+Rc(0,0,2400,1300,0,'#1B2B28');const w=600,h=750,g=110,x0=(2400-3*w-2*g)/2,y0=230;
+    ['posterSlow','posterRoom','posterSmoke'].forEach((id,i)=>s+=PL(id,x0+i*(w+g),y0,w/800));
+    s+=Rc(0,1180,2400,120,0,'#152320');return SV(2400,1300,s)}]
+});
+PNEED.wall=['smokeL','smokeD'];

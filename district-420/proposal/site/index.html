@@ -6,415 +6,271 @@
 <title>District 420 Propuesta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<script>
-/* ================================================================
-   EDITA AQUÍ: precios, estudio, contacto, plazos y condiciones.
-   Todo lo demás de la página se rellena desde este bloque.
-   ================================================================ */
-const CONFIG = {
-  estudio:   '[Nombre del estudio]',
-  contacto:  '[email] · [teléfono]',
-  fecha:     'Diciembre 2026',
-  validez:   '30 días',
-  iva:       'Precios sin IVA (21 %).',
-  plazo:     '4 a 6 semanas desde el anticipo y la recepción del material.',
-  rondas:    2,
-  paquetes: [
-    { nombre: 'Identidad', precio: 'A confirmar',
-      para: 'La base de la marca, lista para usar.',
-      incluye: ['Logo en 5 versiones y 3 colores', 'Colores y tipografías', 'Manual de marca (10 a 12 páginas)', 'Archivos del logo para web, redes e imprenta'] },
-    { nombre: 'Identidad + Instagram', precio: 'A confirmar', recomendado: true,
-      para: 'La marca y un perfil de Instagram listo para relanzar.',
-      incluye: ['Todo lo de Identidad', 'Perfil renovado: foto, bio y 5 portadas', '9 publicaciones de lanzamiento', '5 stories para los destacados', '4 plantillas editables y guía de uso', 'Vídeo de presentación vertical (Reels)'] },
-    { nombre: 'Completo', precio: 'A confirmar',
-      para: 'Todo lo anterior y el club impreso, de la puerta a la mesa.',
-      incluye: ['Todo lo de Identidad + Instagram', '7 impresos del club', '4 objetos del club', 'Archivos listos para imprenta'] }
-  ],
-  mensual: { nombre: 'Contenido mensual', precio: 'A confirmar / mes',
-             texto: 'Opcional, después del lanzamiento: publicaciones y stories cada mes con las plantillas, para que el perfil no se pare.' }
-};
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500&family=Mr+Dafoe&display=swap" rel="stylesheet">
 <style>
-:root{--g:#088306;--dg:#133F3B;--w:#FCFFF3;--k:#121212;--mut:#5f6157;--line:#dfe1d3;--paper:#EEEFE4;--card:#ffffff}
+:root{--g:#088306;--dg:#133F3B;--w:#FCFFF3;--k:#121212;--mut:#6a6c62;--line:#dcdfd0}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--w);color:var(--k);font:400 17px/1.55 Inter,system-ui,sans-serif}
+body{margin:0;background:var(--w);color:var(--k);font:400 18px/1.55 Inter,system-ui,sans-serif}
 img,video{display:block;max-width:100%;height:auto}
-h1,h2,h3,.tight{font-family:'Inter Tight',Inter,sans-serif}
-h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
-p{margin:0}
-.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
-.lab{font:500 12px/1.3 'Inter Tight',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.green{color:var(--g)}
+h1,h2,h3,p{margin:0}
+h2,h3,.t{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spacing:-.03em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.band{padding:140px 0}
+.dark{background:var(--k);color:var(--w)}
+.green{background:var(--g);color:var(--w)}
+.lab{font:500 13px/1 'Inter Tight',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-bottom:28px}
+.h{font-size:clamp(44px,7.4vw,108px);line-height:.94;text-wrap:balance}
+.h2{font-size:clamp(34px,4.6vw,64px);line-height:1;text-wrap:balance}
+.lead{margin-top:28px;font-size:clamp(18px,1.6vw,21px);max-width:44ch;opacity:.72}
+.cap{margin-top:14px;font-size:14px;opacity:.6}
+.acc{color:var(--g)}
 
 /* cover */
-.cover{background:var(--k)}
 .cover img{width:100%}
-.intro{padding-top:72px;padding-bottom:64px;border-bottom:1px solid var(--line)}
-.intro h1{font-size:clamp(40px,6vw,76px);line-height:.98;max-width:13ch}
-.intro .sub{margin-top:22px;font-size:21px;color:var(--mut);max-width:40ch}
-.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
-.meta div{border-top:1px solid var(--k);padding-top:12px}
-.meta b{display:block;font:500 16px/1.4 'Inter Tight',sans-serif;margin-top:6px}
+.cover .wrap{display:flex;justify-content:space-between;gap:24px;padding-top:26px;padding-bottom:26px;font:500 14px 'Inter Tight',sans-serif;color:#8e9087}
 
-/* section */
-section{padding:96px 0 0}
-.sh{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:start;margin-bottom:44px}
-.num{font:600 15px/1 'Inter Tight',sans-serif;color:var(--g);padding-top:10px;letter-spacing:.04em}
-.sh h2{font-size:clamp(30px,4vw,48px);line-height:1.02}
-.sh p{margin-top:16px;color:var(--mut);max-width:58ch;font-size:18px}
-.body{margin-left:144px}
+/* why */
+.vs{margin-top:72px;border-top:1px solid var(--k)}
+.vs .row{display:grid;grid-template-columns:1fr 60px 1fr;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
+.vs .no{font:500 clamp(18px,2vw,24px)/1.2 'Inter Tight',sans-serif;color:#9a9c91;text-decoration:line-through;text-decoration-thickness:1.5px}
+.vs .ar{color:var(--g);font:600 22px 'Inter Tight',sans-serif}
+.vs .yes{font:600 clamp(22px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-.025em}
+.vs .head{padding:14px 0;font:500 13px 'Inter Tight',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 
-/* summary cards */
-.big{font:600 clamp(26px,3.2vw,40px)/1.12 'Inter Tight',sans-serif;letter-spacing:-.025em;max-width:24ch;margin-bottom:48px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px 26px;display:flex;flex-direction:column}
-.card .n{font:600 13px 'Inter Tight',sans-serif;color:var(--g);letter-spacing:.06em}
-.card h3{font-size:24px;margin:10px 0 4px}
-.card .c{font-size:14px;color:var(--mut);margin-bottom:16px}
-.card ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.45}
-.card li{padding:7px 0;border-top:1px solid var(--line)}
-.card li:first-child{border-top:0}
+/* key */
+.key{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.key .d{max-width:420px;width:100%;margin:0 auto}
+.ramp{margin-top:110px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:2px solid rgba(18,18,18,.35);padding-bottom:18px}
+.ramp figure{margin:0;text-align:center;flex:0 1 auto;min-width:0}
+.ramp img{max-width:100%;height:auto}
+.ramp img{margin:0 auto 12px}
+.ramp figcaption{font:500 13px 'Inter Tight',sans-serif;color:var(--k);opacity:.75;white-space:nowrap}
 
-/* images */
-.plate{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-.stack{display:grid;gap:16px}
-.cap{margin-top:10px;font-size:14px;color:var(--mut)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.voice{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}
-.phr{font:600 22px/1.25 'Inter Tight',sans-serif;letter-spacing:-.02em;padding:12px 0;border-top:1px solid var(--line)}
-.phr:first-of-type{border-top:0}
-.rules{margin:0;padding:0;list-style:none}
-.rules li{padding:12px 0 12px 30px;border-top:1px solid var(--line);position:relative}
-.rules li:first-child{border-top:0}
-.rules li::before{content:'';position:absolute;left:0;top:19px;width:14px;height:6px;border-radius:3px;background:var(--g)}
+/* color + type */
+.bar{display:flex;height:200px;margin-top:64px;border-radius:14px;overflow:hidden}
+.bar div{display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;font:500 14px/1.3 'Inter Tight',sans-serif}
+.bar b{font-size:30px;font-weight:600;letter-spacing:-.03em}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.types>div{border:1px solid #2c2c2c;border-radius:14px;padding:30px 32px 34px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.types .aa{font:700 150px/.9 'Inter Tight',sans-serif;letter-spacing:-.05em}
+.types .sc{font:400 140px/1 'Mr Dafoe',cursive;color:#2fbf2b;transform:translateY(10px)}
+.types p{font-size:15px;opacity:.65}
 
 /* instagram */
-.ig{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:start}
-.ig .ph img{filter:drop-shadow(0 24px 40px rgba(0,0,0,.22))}
-.list{margin:0;padding:0;list-style:none;counter-reset:i}
-.list li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:16px 0;border-top:1px solid var(--line)}
-.list li:first-child{border-top:1px solid var(--k)}
-.list li::before{counter-increment:i;content:counter(i,decimal-leading-zero);font:600 14px 'Inter Tight',sans-serif;color:var(--g);padding-top:3px}
-.list b{font:600 19px/1.3 'Inter Tight',sans-serif;letter-spacing:-.01em;display:block}
-.list span{color:var(--mut);font-size:15px}
-.note{display:flex;gap:14px;align-items:flex-start;background:#E8F1E1;border-radius:12px;padding:18px 20px;margin:56px 0 24px;font-size:15px}
-.note::before{content:'';flex:none;width:10px;height:10px;border-radius:50%;background:var(--g);margin-top:7px}
-.note b{font-weight:600}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--k);padding:4px;border-radius:12px}
-.grid3 figure{margin:0;position:relative;aspect-ratio:3/4;overflow:hidden}
-.grid3 img{width:100%;height:100%;object-fit:cover}
-.grid3 .pin::after{content:'Fijada';position:absolute;top:8px;right:8px;font:500 11px 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:3px 7px;border-radius:4px}
-.stories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.stories figure{margin:0}
-.stories img{border-radius:10px;aspect-ratio:9/16;object-fit:cover;width:100%;background:var(--k)}
-.stories figcaption,.hls figcaption{font-size:13px;color:var(--mut);margin-top:8px;text-align:center}
-.hls{display:flex;gap:22px;justify-content:center;background:var(--k);border-radius:12px;padding:26px 20px 22px}
-.hls figure{margin:0;width:86px}
-.hls img{border-radius:50%;width:86px;height:86px}
-.hls figcaption{color:#c9cbc0}
-.vid{background:var(--k);border-radius:12px;overflow:hidden}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:880px;margin:80px auto 0}
+.ba figure{margin:0}
+.ph{background:#000;border-radius:46px;padding:12px;box-shadow:0 0 0 1px #2e2e2e,0 30px 80px rgba(0,0,0,.6)}
+.ph div{border-radius:34px;overflow:hidden;aspect-ratio:9/19}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ba figcaption{text-align:center;margin-top:24px;font:600 22px 'Inter Tight',sans-serif;letter-spacing:-.02em}
+.ba figcaption span{display:block;font:400 15px Inter,sans-serif;opacity:.55;margin-top:4px;letter-spacing:0}
+.ba .old figcaption{opacity:.6}
+.counts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 40px;margin-top:100px;font:500 17px 'Inter Tight',sans-serif}
+.counts b{font-size:42px;font-weight:600;letter-spacing:-.03em;color:#2fbf2b;margin-right:8px}
+.feed{display:grid;grid-template-columns:5fr 7fr;gap:16px;margin-top:64px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#2c2c2c;padding:3px;border-radius:12px;overflow:hidden}
+.grid3 img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.str{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.str img{aspect-ratio:9/16;object-fit:cover;width:100%;border-radius:10px;box-shadow:0 0 0 1px #2c2c2c}
+.vid{border-radius:12px;overflow:hidden;background:#000;margin-top:16px;box-shadow:0 0 0 1px #2c2c2c}
 .vid video,.vid img{width:100%}
 .vid .pr{display:none}
+.note{margin-top:28px;font-size:14px;opacity:.55;text-align:center}
 
-/* print pieces */
-.table{background:var(--paper);border-radius:14px;padding:44px;display:flex;flex-wrap:wrap;gap:36px;align-items:flex-end;justify-content:center}
-.table figure{margin:0;text-align:center}
-.table img{box-shadow:0 1px 2px rgba(0,0,0,.12),0 14px 34px rgba(0,0,0,.14);margin:0 auto}
-.table figcaption{margin-top:14px;font:500 14px/1.35 'Inter Tight',sans-serif}
-.table figcaption small{display:block;font:400 13px Inter,sans-serif;color:var(--mut)}
-.r16 img{border-radius:9px}
-.pair img{min-width:0;flex:0 1 auto}
-.table figure{min-width:0;max-width:100%}
-.pair{display:flex;gap:14px;align-items:flex-end;justify-content:center}
+/* club */
+.shot{margin-top:72px;border-radius:16px;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:26px;font:500 16px 'Inter Tight',sans-serif}
+.legend span{display:inline-flex;align-items:center;gap:10px}
+.legend i{font-style:normal;width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;font-size:13px}
 
-/* folder tree */
-.tree{font:500 15px/1.5 'Inter Tight',sans-serif;background:var(--k);color:var(--w);border-radius:12px;padding:30px 32px}
-.tree div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:9px 0;border-top:1px solid #2a2a2a}
-.tree div:first-child{border-top:0;padding-top:0;font-weight:600;color:#7bd06f}
-.tree div span:last-child{color:#9a9c92;font-weight:400;text-align:right}
-
-/* pricing */
-.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
-.pack{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 26px;display:flex;flex-direction:column}
-.pack.rec{background:var(--k);color:var(--w);border-color:var(--k)}
-.pack .tag{align-self:flex-start;min-height:22px;font:600 11px 'Inter Tight',sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--g);color:var(--w);padding:5px 9px;border-radius:4px;margin-bottom:14px}
-.pack h3{font-size:26px}
-.pack .para{font-size:15px;color:var(--mut);margin:8px 0 22px;min-height:46px}
-.pack.rec .para{color:#b9bbb0}
-.pack .price{font:600 34px/1 'Inter Tight',sans-serif;letter-spacing:-.03em;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:18px}
-.pack.rec .price{border-color:#333}
-.pack ul{margin:0;padding:0;list-style:none;font-size:15px}
-.pack li{padding:7px 0 7px 22px;position:relative}
-.pack li::before{content:'';position:absolute;left:0;top:15px;width:10px;height:4px;border-radius:2px;background:var(--g)}
-.monthly{margin-top:16px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border:1px dashed #b9bcaa;border-radius:14px;padding:22px 26px}
-.monthly b{font:600 20px 'Inter Tight',sans-serif}
-.monthly p{color:var(--mut);font-size:15px;margin-top:4px}
-.monthly .price{font:600 22px 'Inter Tight',sans-serif;white-space:nowrap}
-.small{font-size:14px;color:var(--mut);margin-top:14px}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--k)}
-.steps div{padding:18px 18px 0 0}
-.steps i{font:600 13px 'Inter Tight',sans-serif;font-style:normal;color:var(--g)}
-.steps b{display:block;font:600 18px/1.25 'Inter Tight',sans-serif;margin:8px 0 6px}
-.steps span{font-size:14px;color:var(--mut)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
-.cols ul{margin:12px 0 0;padding:0;list-style:none}
-.cols li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-.cols li:first-child{border-top:0}
+/* receive */
+.recv{margin-top:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--k)}
+.recv>div{padding:26px 28px 10px 0}
+.recv h3{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--mut);margin-bottom:12px}
+.recv ul{list-style:none;margin:0;padding:0}
+.recv li{display:flex;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:17px}
+.recv li b{font:600 44px/1 'Inter Tight',sans-serif;letter-spacing:-.04em;min-width:58px;color:var(--g)}
+.files{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.files div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.files b{display:block;font:600 18px 'Inter Tight',sans-serif;letter-spacing:-.01em}
+.files span{font-size:14px;color:var(--mut)}
 
 /* end */
-.end{margin-top:110px;background:var(--g);color:var(--w)}
-.end .wrap{padding-top:80px;padding-bottom:72px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end}
-.end h2{font-size:clamp(34px,5vw,60px);line-height:1}
-.end p{margin-top:18px;font-size:18px;max-width:40ch}
-.end .who{border-top:1px solid rgba(252,255,243,.5);padding-top:14px;font:500 17px/1.6 'Inter Tight',sans-serif}
-.end .who .lab{color:rgba(252,255,243,.75)}
-.foot{background:var(--k);color:#8d8f86;font-size:13px}
-.foot .wrap{padding-top:22px;padding-bottom:22px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.end{padding:160px 0 130px}
+.end .h{font-size:clamp(56px,10vw,150px)}
+.end p{margin-top:36px;font:500 16px 'Inter Tight',sans-serif;opacity:.85}
+.foot{background:var(--k);color:#7f8178;font-size:13px}
+.foot .wrap{padding-top:20px;padding-bottom:20px}
 
-@media (max-width:980px){
-  .body{margin-left:0}.sh{grid-template-columns:1fr;gap:8px}
-  .cards{grid-template-columns:1fr 1fr}.packs{grid-template-columns:1fr}
-  .ig{grid-template-columns:1fr}.ig .ph{max-width:360px}
-  .steps{grid-template-columns:1fr 1fr;row-gap:20px}
-  .meta{grid-template-columns:1fr 1fr}
-  .end .wrap{grid-template-columns:1fr}
+@media (max-width:900px){
+  .band{padding:96px 0}
+  .key,.types,.feed{grid-template-columns:1fr}
+  .key .d{max-width:300px;margin:0}
+  .recv{grid-template-columns:1fr}.files{grid-template-columns:1fr 1fr}
+  .ramp{gap:8px}.ramp figcaption{font-size:11px}
 }
-@media (max-width:640px){
-  body{font-size:16px}.wrap{padding:0 20px}section{padding-top:72px}
-  .cards,.row2,.voice,.cols{grid-template-columns:1fr}
-  .stories{grid-template-columns:repeat(3,1fr)}
-  .table{padding:24px 16px;gap:24px}
-  .hls{gap:10px;padding:18px 10px}.hls figure{width:56px}.hls img{width:56px;height:56px}
-  .monthly{grid-template-columns:1fr}
-  .pair{flex-wrap:wrap}.table img{max-width:100%;height:auto}
-  .tree div{grid-template-columns:1fr;gap:2px}.tree div span:last-child{text-align:left}
-  .steps{grid-template-columns:1fr}
+@media (max-width:600px){
+  body{font-size:16px}.wrap{padding:0 20px}
+  .vs .row{grid-template-columns:1fr;gap:6px}.vs .ar{display:none}.vs .head{display:none}
+  .ba{gap:14px}.ph{border-radius:26px;padding:6px}.ph div{border-radius:21px}.ba figcaption{font-size:17px}
+  .bar{height:150px}.bar div{padding:10px;font-size:11px}.bar b{font-size:18px}
+  .types .aa{font-size:110px}.types .sc{font-size:96px}
+  .str{grid-template-columns:repeat(5,1fr);gap:5px}
+  .files{grid-template-columns:1fr}
+  .ramp figcaption{display:none}
+  .cover .wrap{flex-direction:column;gap:4px}
 }
-@media print{
-  .vid video{display:none}.vid .pr{display:block}
-  .card,.pack,.table figure,.box,.stories figure,.grid3 figure{break-inside:avoid}
-}
+@media print{.vid video{display:none}.vid .pr{display:block}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="cover"><img src="img/p-cover.jpg" width="3200" height="1800" alt="District 420, propuesta de identidad de marca e Instagram"></div>
-  <div class="wrap intro">
-    <div class="lab">Propuesta</div>
-    <h1 style="margin-top:14px">Identidad de marca e Instagram para District 420.</h1>
-    <p class="sub">Qué vas a recibir, cómo se verá, cuánto cuesta y cómo trabajaremos.</p>
-    <div class="meta">
-      <div><span class="lab">Para</span><b>District 420 Social Club<br>Madrid</b></div>
-      <div><span class="lab">De</span><b data-c="estudio"></b></div>
-      <div><span class="lab">Fecha</span><b data-c="fecha"></b></div>
-      <div><span class="lab">Válida</span><b data-c="validez"></b></div>
-    </div>
-  </div>
+<header class="cover dark">
+  <img src="img/p-cover.jpg" width="3200" height="1800" alt="District 420">
+  <div class="wrap"><span>District 420 Social Club · Madrid</span></div>
 </header>
 
 <main>
-<!-- 01 -->
-<section id="resumen"><div class="wrap">
-  <div class="sh"><div class="num">01</div><div><h2>Lo que recibes, en una página</h2><p>Cuatro bloques. Cada uno se entrega terminado, ordenado en carpetas y en alta calidad.</p></div></div>
-  <div class="body">
-    <p class="big">Una marca que se ve como un club privado, <span class="green">no como una tienda</span>.</p>
-    <div class="cards">
-      <div class="card"><span class="n">01</span><h3>Identidad</h3><span class="c">La base de todo</span>
-        <ul><li>Logo en 5 versiones</li><li>3 colores de logo</li><li>Paleta de 4 colores</li><li>2 tipografías</li><li>Manual de marca</li></ul></div>
-      <div class="card"><span class="n">02</span><h3>Instagram</h3><span class="c">Perfil listo para relanzar</span>
-        <ul><li>Foto, bio y 5 portadas</li><li>9 publicaciones de lanzamiento</li><li>5 stories destacadas</li><li>4 plantillas editables</li><li>Vídeo vertical de presentación</li></ul></div>
-      <div class="card"><span class="n">03</span><h3>Impresos</h3><span class="c">Dentro del club</span>
-        <ul><li>Carné de socio</li><li>Pase de invitado</li><li>Escritura de socio</li><li>Tarjeta de visita y flyer</li><li>Carta de socios y 3 carteles</li></ul></div>
-      <div class="card"><span class="n">04</span><h3>Objetos</h3><span class="c">Los detalles que se llevan</span>
-        <ul><li>Cajas de cerillas</li><li>Pegatinas (set de 5)</li><li>Etiqueta de tarro</li><li>Libro de invitados</li></ul></div>
+<!-- La idea -->
+<section class="band" data-pg><div class="wrap">
+  <div class="lab">La idea</div>
+  <h1 class="h">Un club,<br>no una tienda.</h1>
+  <p class="lead">Casi todos los clubes cannábicos se parecen: hojas, neón y estética de calle. District&nbsp;420 se presenta como lo que es: un club privado de socios, a cinco minutos del Bernabéu.</p>
+</div></section>
+
+<!-- Por qué -->
+<section class="band" style="padding-top:0" data-pg><div class="wrap">
+  <div class="lab">Por qué esta identidad</div>
+  <h2 class="h2">Todo lo que no hace,<br>la hace distinta.</h2>
+  <div class="vs">
+    <div class="row head"><span>Lo de siempre</span><span></span><span>District 420</span></div>
+    <div class="row"><span class="no">Una hoja de marihuana</span><span class="ar">→</span><span class="yes">Una cerradura dentro de la <span class="acc">d</span></span></div>
+    <div class="row"><span class="no">Verde neón y efectos</span><span class="ar">→</span><span class="yes">Verde profundo, negro y blanco</span></div>
+    <div class="row"><span class="no">Estética de calle</span><span class="ar">→</span><span class="yes">Estética de club privado</span></div>
+    <div class="row"><span class="no">Cada post con un estilo</span><span class="ar">→</span><span class="yes">Un sistema que se reconoce de lejos</span></div>
+    <div class="row"><span class="no">Clientes</span><span class="ar">→</span><span class="yes">Socios</span></div>
+  </div>
+  <p class="lead" style="margin-top:40px">Además, sin hojas ni producto a la vista, la marca puede vivir en Instagram, en una tarjeta o en una pared sin llamar la atención de quien no debe.</p>
+</div></section>
+
+<!-- La cerradura -->
+<section class="band green" data-pg><div class="wrap">
+  <div class="key">
+    <div>
+      <div class="lab">El símbolo</div>
+      <h2 class="h2" style="color:var(--k)">La d es una puerta.</h2>
+      <p class="lead" style="color:var(--k);opacity:.85">Tiene una cerradura: solo entran socios. Toda la marca sale de esta idea, y se entiende en una sola letra.</p>
     </div>
+    <img class="d" src="img/p-mono.png" width="1600" height="1600" alt="Monograma: la d con una cerradura">
+  </div>
+  <div class="ramp" aria-label="El monograma a distintos tamaños">
+    <figure><img src="img/p-mono.png" alt="" style="width:34px"><figcaption>Icono</figcaption></figure>
+    <figure><img src="img/p-mono.png" alt="" style="width:60px"><figcaption>Pegatina</figcaption></figure>
+    <figure><img src="img/p-mono.png" alt="" style="width:96px"><figcaption>Carné</figcaption></figure>
+    <figure><img src="img/p-mono.png" alt="" style="width:150px"><figcaption>Libro de invitados</figcaption></figure>
+    <figure><img src="img/p-mono.png" alt="" style="width:230px"><figcaption>Pared de la sala</figcaption></figure>
+  </div>
+  <p class="cap" style="color:var(--k);opacity:.75">Funciona igual a 1 cm que a 2 metros.</p>
+</div></section>
+
+<!-- Logos -->
+<section class="band" data-pg><div class="wrap">
+  <div class="lab">El logo</div>
+  <h2 class="h2">Cinco versiones,<br>una sola marca.</h2>
+  <img class="shot" src="img/p-logos.png" width="3200" height="2000" alt="Wordmark, monograma, 4 2 0, lockup, sello y foto de perfil">
+  <p class="cap">Wordmark, monograma, 4 2 0, lockup y sello. Cada una en verde, negro y blanco. La foto de perfil sale del monograma.</p>
+</div></section>
+
+<!-- Color y letra -->
+<section class="band dark" data-pg><div class="wrap">
+  <div class="lab">Color y letra</div>
+  <h2 class="h2">Cuatro colores.<br>Dos letras.</h2>
+  <div class="bar" role="img" aria-label="Paleta: negro 50 por ciento, blanco 25, verde 15, verde oscuro 10">
+    <div style="flex:50;background:#000;box-shadow:inset 0 0 0 1px #2c2c2c"><span>Black · #121212</span><b>50%</b></div>
+    <div style="flex:25;background:#FCFFF3;color:#121212"><span>White · #FCFFF3</span><b>25%</b></div>
+    <div style="flex:15;background:#088306"><span>Green · #088306</span><b>15%</b></div>
+    <div style="flex:10;background:#133F3B"><span>Dark · #133F3B</span><b>10%</b></div>
+  </div>
+  <div class="types">
+    <div><span class="aa">Aa</span><p>Inter Tight. Para todo: titulares, textos, datos.</p></div>
+    <div><span class="sc">district</span><p>Mr Dafoe. La firma, una vez por pieza.</p></div>
   </div>
 </div></section>
 
-<!-- 02 -->
-<section id="identidad"><div class="wrap">
-  <div class="sh"><div class="num">02</div><div><h2>Identidad</h2><p>El logo y sus reglas. Con esto cualquier persona puede usar la marca sin romperla.</p></div></div>
-  <div class="body stack">
-    <div><img class="plate" src="img/p-logos.png" width="3200" height="2000" alt="Las 5 versiones del logo y la foto de perfil"><p class="cap">Las 5 versiones del logo: wordmark, monograma, 4 2 0, lockup y sello. La foto de perfil sale del monograma.</p></div>
-    <div><img class="plate" src="img/p-versions.png" width="3200" height="1000" alt="El logo en verde, negro y blanco"><p class="cap">Cada versión en 3 colores: verde, negro y blanco.</p></div>
-    <div><img class="plate" src="img/p-palette.png" width="3200" height="1400" alt="Paleta de 4 colores"><p class="cap">4 colores, con sus códigos para pantalla e imprenta y cuánto se usa cada uno.</p></div>
-    <div><img class="plate" src="img/p-type.png" width="3200" height="1400" alt="Tipografías Inter Tight y Mr Dafoe"><p class="cap">2 tipografías: Inter Tight para todo, Mr Dafoe como firma, una vez por pieza.</p></div>
-    <div class="voice">
-      <div class="box"><div class="lab" style="margin-bottom:10px">Cómo habla la marca</div>
-        <p class="phr">Members, not customers.</p><p class="phr">A district, not a dispensary.</p><p class="phr">Nothing for sale. Only for members.</p><p class="phr">Slow by design.</p><p class="phr">See you at 16:20.</p></div>
-      <div class="box"><div class="lab" style="margin-bottom:10px">3 reglas que no se rompen</div>
-        <ul class="rules"><li><b>Grande contra pequeño.</b> Un elemento enorme, todo lo demás pequeño.</li><li><b>Nunca una hoja de marihuana.</b> El club se cuenta con la sala, la gente y el tiempo.</li><li><b>Nada de cara a la calle.</b> Todo va dirigido a socios: dentro del club o en canales privados.</li></ul>
-        <p class="small">El manual de marca (10 a 12 páginas) recoge todo esto con ejemplos de uso correcto e incorrecto.</p></div>
-    </div>
+<!-- Instagram -->
+<section class="band dark" style="padding-top:20px" data-pg><div class="wrap">
+  <div class="lab">Instagram</div>
+  <h2 class="h2">Tu perfil, hoy<br>y con District 420.</h2>
+  <div class="ba">
+    <figure class="old"><div class="ph"><div><img src="img/before.jpg" width="828" height="1792" alt="Perfil de Instagram actual"></div></div><figcaption>Hoy<span>Cada post en un estilo</span></figcaption></figure>
+    <figure><div class="ph"><div><img src="img/after.png" width="736" height="1646" alt="Perfil de Instagram con la nueva identidad"></div></div><figcaption>Con District 420<span>Un club que se reconoce</span></figcaption></figure>
   </div>
-</div></section>
-
-<!-- 03 -->
-<section id="instagram"><div class="wrap">
-  <div class="sh"><div class="num">03</div><div><h2>Instagram</h2><p>Un perfil oscuro, ordenado y silencioso, como la sala. Se entrega listo para publicar y con plantillas para seguir solo.</p></div></div>
-  <div class="body">
-    <div class="ig">
-      <div class="ph"><img src="img/phone.png" width="780" height="1690" alt="Ejemplo del perfil de Instagram renovado"></div>
-      <div>
-        <div class="lab" style="margin-bottom:14px">Lo que hacemos</div>
-        <ol class="list">
-          <li><div><b>Perfil renovado</b><span>Foto de perfil, nombre, bio y enlace. 5 portadas para los destacados.</span></div></li>
-          <li><div><b>9 publicaciones de lanzamiento</b><span>3 fijadas arriba que presentan el club y 6 más para el primer mes, con tus fotos y tus eventos.</span></div></li>
-          <li><div><b>5 stories para los destacados</b><span>Horario, eventos, partidos, la sala y socios.</span></div></li>
-          <li><div><b>4 plantillas editables</b><span>Partido, evento, aviso y story. Cambias texto y foto, la marca se mantiene.</span></div></li>
-          <li><div><b>Guía de Instagram</b><span>Ritmo de colores de la cuadrícula, márgenes, textos y pies de foto de ejemplo.</span></div></li>
-          <li><div><b>Vídeo de presentación vertical</b><span>Un reel corto para anunciar la nueva imagen.</span></div></li>
-        </ol>
+  <div class="counts"><span><b>9</b>publicaciones</span><span><b>5</b>stories</span><span><b>5</b>portadas</span><span><b>4</b>plantillas</span><span><b>1</b>vídeo</span></div>
+  <div class="feed">
+    <div class="grid3">
+      <img src="img/ig/01-pin-left.jpg" width="1080" height="1350" alt="Publicación fijada">
+      <img src="img/ig/02-pin-welcome.jpg" width="1080" height="1350" alt="Publicación fijada de bienvenida">
+      <img src="img/ig/03-pin-right.jpg" width="1080" height="1350" alt="Publicación fijada">
+      <img src="img/ig/04-matchday.jpg" width="1080" height="1350" alt="Publicación de partido">
+      <img src="img/ig/10-the-room.jpg" width="1080" height="1350" alt="Publicación de la sala">
+      <img src="img/ig/06-clasico.jpg" width="1080" height="1350" alt="Publicación de El Clásico">
+      <img src="img/ig/11-bernabeu.jpg" width="1080" height="1350" alt="Publicación del Bernabéu">
+      <img src="img/ig/09-king-magneto.jpg" width="1080" height="1350" alt="Publicación de evento">
+      <img src="img/ig/12-420-day.jpg" width="1080" height="1350" alt="Publicación del 20 de abril">
+    </div>
+    <div>
+      <div class="str">
+        <img src="img/ig/s1-hours.jpg" width="1080" height="1920" alt="Story de horario">
+        <img src="img/ig/s2-events.jpg" width="1080" height="1920" alt="Story de eventos">
+        <img src="img/ig/s3-matchday.jpg" width="1080" height="1920" alt="Story de partido">
+        <img src="img/ig/s4-the-room.jpg" width="1080" height="1920" alt="Story de la sala">
+        <img src="img/ig/s5-members.jpg" width="1080" height="1920" alt="Story de socios">
+      </div>
+      <div class="vid">
+        <video src="media/showcase.mp4" poster="media/showcase-poster.jpg" controls playsinline preload="none" width="1920" height="1080"></video>
+        <img class="pr" src="media/showcase-poster.jpg" width="1920" height="1080" alt="Vídeo del perfil">
       </div>
     </div>
-
-    <p class="note"><span><b>Esto son ejemplos de la dirección visual.</b> Los hicimos a partir de tus publicaciones actuales para que veas el estilo. Las piezas finales se harán con tus fotos, tus eventos y tus fechas reales.</span></p>
-
-    <div class="row2" style="align-items:start">
-      <div><div class="grid3">
-        <figure class="pin"><img src="img/ig/01-pin-left.jpg" width="1080" height="1350" alt="Publicación fijada: A district, not a dispensary" loading="lazy"></figure>
-        <figure class="pin"><img src="img/ig/02-pin-welcome.jpg" width="1080" height="1350" alt="Publicación fijada: Welcome to District 420" loading="lazy"></figure>
-        <figure class="pin"><img src="img/ig/03-pin-right.jpg" width="1080" height="1350" alt="Publicación fijada: Nothing for sale" loading="lazy"></figure>
-        <figure><img src="img/ig/04-matchday.jpg" width="1080" height="1350" alt="Publicación de partido" loading="lazy"></figure>
-        <figure><img src="img/ig/10-the-room.jpg" width="1080" height="1350" alt="Publicación de la sala" loading="lazy"></figure>
-        <figure><img src="img/ig/06-clasico.jpg" width="1080" height="1350" alt="Publicación de El Clásico" loading="lazy"></figure>
-        <figure><img src="img/ig/11-bernabeu.jpg" width="1080" height="1350" alt="Publicación: cinco minutos del Bernabéu" loading="lazy"></figure>
-        <figure><img src="img/ig/09-king-magneto.jpg" width="1080" height="1350" alt="Publicación de evento" loading="lazy"></figure>
-        <figure><img src="img/ig/12-420-day.jpg" width="1080" height="1350" alt="Publicación del 20 de abril" loading="lazy"></figure>
-      </div><p class="cap">Ejemplo de cuadrícula: 3 fijadas y 6 publicaciones.</p></div>
-      <div class="stack">
-        <div><div class="hls">
-          <figure><img src="img/ig/hl-hours.png" width="1080" height="1080" alt="" loading="lazy"><figcaption>Hours</figcaption></figure>
-          <figure><img src="img/ig/hl-events.png" width="1080" height="1080" alt="" loading="lazy"><figcaption>Events</figcaption></figure>
-          <figure><img src="img/ig/hl-matchday.png" width="1080" height="1080" alt="" loading="lazy"><figcaption>Matchday</figcaption></figure>
-          <figure><img src="img/ig/hl-the-room.png" width="1080" height="1080" alt="" loading="lazy"><figcaption>The room</figcaption></figure>
-          <figure><img src="img/ig/hl-members.png" width="1080" height="1080" alt="" loading="lazy"><figcaption>Members</figcaption></figure>
-        </div><p class="cap">Las 5 portadas de los destacados.</p></div>
-        <div><div class="stories">
-          <figure><img src="img/ig/s1-hours.jpg" width="1080" height="1920" alt="Story de horario" loading="lazy"><figcaption>Horario</figcaption></figure>
-          <figure><img src="img/ig/s2-events.jpg" width="1080" height="1920" alt="Story de eventos" loading="lazy"><figcaption>Eventos</figcaption></figure>
-          <figure><img src="img/ig/s3-matchday.jpg" width="1080" height="1920" alt="Story de partido" loading="lazy"><figcaption>Partidos</figcaption></figure>
-          <figure><img src="img/ig/s4-the-room.jpg" width="1080" height="1920" alt="Story de la sala" loading="lazy"><figcaption>La sala</figcaption></figure>
-          <figure><img src="img/ig/s5-members.jpg" width="1080" height="1920" alt="Story de socios" loading="lazy"><figcaption>Socios</figcaption></figure>
-        </div></div>
-        <div><div class="vid">
-          <video src="media/showcase.mp4" poster="media/showcase-poster.jpg" controls playsinline preload="none" width="1920" height="1080"></video>
-          <img class="pr" src="media/showcase-poster.jpg" width="1920" height="1080" alt="Vídeo del perfil de Instagram">
-        </div><p class="cap">Vídeo de 36 segundos con el perfil en marcha.</p></div>
-      </div>
-    </div>
   </div>
+  <p class="note">Ejemplos hechos con tus publicaciones actuales. Las piezas finales se hacen con tus fotos y tus eventos.</p>
 </div></section>
 
-<!-- 04 -->
-<section id="impresos"><div class="wrap">
-  <div class="sh"><div class="num">04</div><div><h2>Impresos del club</h2><p>Todo lo que un socio toca dentro del club. Se entrega listo para imprenta, con sangrado y en los tamaños reales.</p></div></div>
-  <div class="body stack">
-    <div class="table">
-      <figure class="r16"><div class="pair"><img src="img/p-idFront.png" width="276" height="392" style="width:184px" alt="Carné de socio, frente"><img src="img/p-idBack.png" width="276" height="392" style="width:184px" alt="Carné de socio, dorso"></div><figcaption>1 · Carné de socio<small>Tamaño tarjeta, frente y dorso</small></figcaption></figure>
-      <figure><img src="img/p-lease.png" width="300" height="600" style="width:150px" alt="Pase de invitado"><figcaption>2 · Pase de invitado<small>Para un día, con firma del socio</small></figcaption></figure>
-      <figure><div class="pair"><img src="img/p-deed.png" width="420" height="600" style="width:210px" alt="Escritura de socio, frente"><img src="img/p-deedBack.png" width="420" height="600" style="width:210px" alt="Escritura de socio, dorso"></div><figcaption>3 · Escritura de socio<small>Bienvenida al hacerse socio, frente y dorso</small></figcaption></figure>
-    </div>
-    <div class="table">
-      <figure><div class="pair" style="flex-direction:column;align-items:center"><img src="img/p-bizFront.png" width="600" height="340" style="width:300px" alt="Tarjeta de visita, frente"><img src="img/p-bizBack.png" width="600" height="340" style="width:300px" alt="Tarjeta de visita, dorso"></div><figcaption>4 · Tarjeta de visita<small>Frente y dorso</small></figcaption></figure>
-      <figure><img src="img/p-flyer.png" width="540" height="764" style="width:270px" alt="Flyer A5"><figcaption>5 · Flyer A5<small>Horario, happy hour y socio referido. Para socios</small></figcaption></figure>
-      <figure><img src="img/p-ledger.png" width="800" height="1000" style="width:300px" alt="Carta de socios"><figcaption>6 · Carta de socios<small>Uso interno, dentro del club</small></figcaption></figure>
-    </div>
-    <div class="table">
-      <figure><div class="pair"><img src="img/p-posterSlow.png" width="800" height="1000" style="width:240px" alt="Cartel Slow by design"><img src="img/p-posterRoom.jpg" width="800" height="1000" style="width:240px" alt="Cartel The room sets the pace"><img src="img/p-posterSmoke.jpg" width="800" height="1000" style="width:240px" alt="Cartel Smoke meets silence"></div><figcaption>7 · Serie de 3 carteles interiores<small>Para las paredes de la sala</small></figcaption></figure>
-    </div>
-  </div>
+<!-- Dentro del club -->
+<section class="band" data-pg><div class="wrap">
+  <div class="lab">Dentro del club</div>
+  <h2 class="h2">Todo lo que un socio<br>tiene en la mano.</h2>
+  <img class="shot" src="img/p-knollPrint.jpg" width="4800" height="2720" alt="Impresos del club a escala real">
+  <div class="legend"><span><i>1</i>Carné de socio</span><span><i>2</i>Pase de invitado</span><span><i>3</i>Escritura de socio</span><span><i>4</i>Tarjeta de visita</span><span><i>5</i>Flyer A5</span><span><i>6</i>Carta de socios</span></div>
+  <img class="shot" src="img/p-wall.jpg" width="4800" height="2600" alt="Serie de 3 carteles en la pared de la sala">
+  <div class="legend"><span><i>7</i>Serie de 3 carteles para las paredes de la sala</span></div>
+  <img class="shot" src="img/p-knollObj.jpg" width="4260" height="2720" alt="Objetos del club">
+  <div class="legend"><span><i>1</i>Cerillas</span><span><i>2</i>Pegatinas</span><span><i>3</i>Etiqueta de tarro</span><span><i>4</i>Libro de invitados</span></div>
 </div></section>
 
-<!-- 05 -->
-<section id="objetos"><div class="wrap">
-  <div class="sh"><div class="num">05</div><div><h2>Objetos del club</h2><p>Pequeñas piezas con la marca que los socios usan y se llevan. Entregamos el diseño listo para el proveedor.</p></div></div>
-  <div class="body">
-    <div class="table">
-      <figure><img src="img/p-match.png" width="230" height="320" style="width:150px" alt="Caja de cerillas"><figcaption>1 · Cerillas<small>Caja de bolsillo</small></figcaption></figure>
-      <figure><img src="img/p-stickers.png" width="760" height="560" style="width:340px" alt="Set de pegatinas"><figcaption>2 · Pegatinas<small>Set de 5, troqueladas</small></figcaption></figure>
-      <figure><img src="img/p-label.png" width="210" height="220" style="width:150px" alt="Etiqueta de tarro"><figcaption>3 · Etiqueta de tarro<small>Variedad, lote y peso</small></figcaption></figure>
-      <figure><img src="img/p-book.png" width="600" height="800" style="width:210px" alt="Libro de invitados"><figcaption>4 · Libro de invitados<small>Portada</small></figcaption></figure>
-    </div>
+<!-- Lo que recibes -->
+<section class="band" style="padding-top:40px" data-pg><div class="wrap">
+  <div class="lab">Lo que recibes</div>
+  <h2 class="h2">Todo, listo para usar.</h2>
+  <div class="recv">
+    <div><h3>Marca</h3><ul><li><b>5</b>versiones de logo</li><li><b>4</b>colores</li><li><b>2</b>tipografías</li><li><b>1</b>manual de marca</li></ul></div>
+    <div><h3>Instagram</h3><ul><li><b>9</b>publicaciones de lanzamiento</li><li><b>5</b>stories y 5 portadas</li><li><b>4</b>plantillas editables</li><li><b>1</b>vídeo vertical</li></ul></div>
+    <div><h3>Club</h3><ul><li><b>7</b>impresos</li><li><b>4</b>objetos</li></ul></div>
   </div>
-</div></section>
-
-<!-- 06 -->
-<section id="entrega"><div class="wrap">
-  <div class="sh"><div class="num">06</div><div><h2>Cómo te lo entregamos</h2><p>Una carpeta compartida, ordenada por bloques. Cada archivo con un nombre claro y en el formato que pide quien lo va a usar.</p></div></div>
-  <div class="body row2" style="align-items:start">
-    <div class="tree">
-      <div><span>District420_Marca/</span><span></span></div>
-      <div><span>01_Logo</span><span>SVG · PDF · PNG</span></div>
-      <div><span>02_Colores_y_Tipografias</span><span>Paleta .ASE · fuentes</span></div>
-      <div><span>03_Manual_de_Marca.pdf</span><span>10 a 12 páginas</span></div>
-      <div><span>04_Instagram</span><span>JPG · PNG · MP4 · plantillas</span></div>
-      <div><span>05_Impresos</span><span>PDF imprenta, con sangrado</span></div>
-      <div><span>06_Objetos</span><span>PDF para proveedor</span></div>
-    </div>
-    <div class="box">
-      <div class="lab" style="margin-bottom:10px">En pocas palabras</div>
-      <ul class="rules">
-        <li><b>Para redes y web:</b> PNG y JPG en alta resolución.</li>
-        <li><b>Para imprenta:</b> PDF en CMYK, con sangrado y marcas de corte.</li>
-        <li><b>Para el logo:</b> SVG y PDF, que se pueden ampliar sin perder calidad.</li>
-        <li><b>Para seguir publicando:</b> plantillas editables y la guía.</li>
-      </ul>
-    </div>
+  <div class="files">
+    <div><b>Logo</b><span>SVG, PDF y PNG</span></div>
+    <div><b>Manual</b><span>Cómo usar la marca, en PDF</span></div>
+    <div><b>Instagram</b><span>Listo para publicar</span></div>
+    <div><b>Impresos</b><span>Listos para imprenta</span></div>
   </div>
-</div></section>
-
-<!-- 07 -->
-<section id="inversion"><div class="wrap">
-  <div class="sh"><div class="num">07</div><div><h2>Inversión</h2><p>Tres opciones. Puedes empezar por la identidad y sumar el resto después.</p></div></div>
-  <div class="body">
-    <div class="packs" id="packs"></div>
-    <div class="monthly" id="monthly"></div>
-    <p class="small"><span data-c="iva"></span> Propuesta válida <span data-c="validez"></span>.</p>
-  </div>
-</div></section>
-
-<!-- 08 -->
-<section id="proceso"><div class="wrap">
-  <div class="sh"><div class="num">08</div><div><h2>Cómo trabajamos</h2><p>Plazo: <span data-c="plazo"></span></p></div></div>
-  <div class="body">
-    <div class="steps">
-      <div><i>01</i><b>Aceptas</b><span>Confirmas el paquete y se abona el 50&nbsp;%.</span></div>
-      <div><i>02</i><b>Nos envías el material</b><span>Fotos, fechas y datos del club.</span></div>
-      <div><i>03</i><b>Primera versión</b><span>Te la presentamos completa, en una página como esta.</span></div>
-      <div><i>04</i><b>Cambios</b><span><span data-c="rondas"></span> rondas de cambios incluidas.</span></div>
-      <div><i>05</i><b>Entrega final</b><span>Carpeta completa y el 50&nbsp;% restante.</span></div>
-    </div>
-    <div class="cols">
-      <div class="box"><div class="lab">Lo que necesitamos de ti</div>
-        <ul><li>Fotos reales de la sala y del ambiente, o fecha para una sesión.</li><li>Calendario de eventos y partidos del primer mes.</li><li>Datos confirmados: horario, dirección, web y teléfono.</li><li>Acceso a Instagram para publicar o una persona de contacto.</li></ul></div>
-      <div class="box"><div class="lab">Opcional, aparte</div>
-        <ul><li>Sesión de fotos de la sala.</li><li>Contenido mensual para Instagram.</li><li>Logo animado.</li><li>Señalética, web y ropa del club.</li><li>Rondas de cambios extra.</li></ul></div>
-    </div>
-    <p class="small">Los derechos de uso de todos los diseños pasan al club con el pago final. Los textos de ejemplo están en inglés, como el perfil actual; se pueden hacer en español.</p>
-  </div>
+  <p class="cap" style="margin-top:18px">Se entrega en una sola carpeta, ordenada por bloques.</p>
 </div></section>
 </main>
 
-<div class="end">
-  <div class="wrap">
-    <div><h2>Siguiente paso</h2><p>Dinos qué paquete te encaja y agendamos una llamada corta para arrancar.</p></div>
-    <div class="who"><span class="lab">Contacto</span><br><span data-c="estudio"></span><br><span data-c="contacto"></span></div>
-  </div>
-</div>
-<footer class="foot"><div class="wrap"><span>District 420 · Propuesta · <span data-c="fecha"></span></span><span>Fotos de ambiente generadas para la propuesta. Nombres y números de ejemplo.</span></div></footer>
-
-<script>
-document.querySelectorAll('[data-c]').forEach(el=>{el.textContent=CONFIG[el.dataset.c]});
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('packs').innerHTML=CONFIG.paquetes.map(p=>`<div class="pack${p.recomendado?' rec':''}">${p.recomendado?'<span class="tag">Recomendado</span>':'<span class="tag" style="visibility:hidden" aria-hidden="true">·</span>'}<h3>${esc(p.nombre)}</h3><p class="para">${esc(p.para)}</p><div class="price">${esc(p.precio)}</div><ul>${p.incluye.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
-const m=CONFIG.mensual;document.getElementById('monthly').innerHTML=`<div><b>${esc(m.nombre)}</b><p>${esc(m.texto)}</p></div><div class="price">${esc(m.precio)}</div>`;
-</script>
+<section class="end green" data-pg><div class="wrap">
+  <h2 class="h" style="color:var(--k)">Members,<br>not customers.</h2>
+  <p>District 420 Social Club · Madrid</p>
+</div></section>
+<footer class="foot"><div class="wrap">Fotos de ambiente generadas para esta propuesta. Nombres y números de ejemplo.</div></footer>
 </body>
 </html>

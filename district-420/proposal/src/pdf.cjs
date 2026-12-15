@@ -7,7 +7,7 @@ const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,he
 await p.goto(url);await p.evaluate(()=>document.querySelectorAll('img[loading]').forEach(i=>i.removeAttribute('loading')));
 await p.waitForLoadState('networkidle');await p.evaluate(()=>document.fonts.ready);
 await p.emulateMedia({media:'print'});await p.setViewportSize({width:1280,height:100});
-await p.addStyleTag({content:'section{padding-bottom:88px}.end{margin-top:0}@page{margin:0}html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}'});
+await p.addStyleTag({content:'section{padding-bottom:110px!important}main>section{padding-top:110px!important}.end{margin-top:0}@page{margin:0}html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}'});
 const blocks=await p.evaluate(()=>{const L=[document.querySelector('header'),...document.querySelectorAll('main>section'),document.querySelector('.end')];L.forEach((e,i)=>e.dataset.pg=i);return L.length});
 const files=[];
 for(let i=0;i<blocks;i++){
