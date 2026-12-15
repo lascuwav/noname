@@ -99,6 +99,27 @@ h2,h3,.t{font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.0
 .files b{display:block;font:600 18px 'Inter Tight',sans-serif;letter-spacing:-.01em}
 .files span{font-size:14px;color:var(--mut)}
 
+
+/* budget */
+.budget{margin-top:72px;border-top:1px solid #3a3a3a}
+.budget .it{display:grid;grid-template-columns:64px 1fr 160px;gap:24px;align-items:baseline;padding:34px 0;border-bottom:1px solid #2c2c2c}
+.budget .n{font:600 15px 'Inter Tight',sans-serif;color:#2fbf2b;letter-spacing:.04em}
+.budget h3{font-size:clamp(24px,2.6vw,34px);line-height:1.1}
+.budget p{margin-top:10px;font-size:16px;opacity:.6;max-width:60ch}
+.budget .pr{font:600 clamp(28px,3vw,40px)/1 'Inter Tight',sans-serif;letter-spacing:-.03em;text-align:right}
+.total{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:48px 0 0}
+.total .l span{font:500 13px 'Inter Tight',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.total .l b{display:block;margin-top:14px;font:600 clamp(22px,2.4vw,30px)/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;color:var(--w)}
+.total .v{font:600 clamp(72px,11vw,150px)/.85 'Inter Tight',sans-serif;letter-spacing:-.05em;color:#2fbf2b}
+.cons{margin-top:72px;display:grid;grid-template-columns:200px 1fr;gap:24px;border-top:1px solid #2c2c2c;padding-top:26px}
+.cons .lab{margin:0;padding-top:4px}
+.cons p{font-size:17px;opacity:.72;max-width:62ch}
+@media (max-width:700px){
+  .budget .it{grid-template-columns:1fr auto;gap:8px 16px}.budget .n{grid-column:1/-1}
+  .budget .it>div{grid-column:1/2}.budget .pr{grid-column:2/3;grid-row:2}
+  .total{grid-template-columns:1fr}.cons{grid-template-columns:1fr}
+}
+
 /* end */
 .end{padding:160px 0 130px}
 .end .h{font-size:clamp(56px,10vw,150px)}
@@ -266,6 +287,19 @@ h2,h3,.t{font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.0
     <div><b>Impresos</b><span>Listos para imprenta</span></div>
   </div>
   <p class="cap" style="margin-top:18px">Se entrega en una sola carpeta, ordenada por bloques.</p>
+</div></section>
+
+<!-- Presupuesto -->
+<section class="band dark" data-pg><div class="wrap">
+  <div class="lab">Presupuesto</div>
+  <h2 class="h2">Tres partes,<br>un solo proyecto.</h2>
+  <div class="budget">
+    <div class="it"><span class="n">01</span><div><h3>Identidad visual</h3><p>Dirección creativa, conceptualización de marca, diseño de logotipo y sus cinco variantes, sistema cromático, selección tipográfica, manual de identidad y exportación de archivos finales.</p></div><span class="pr">200&nbsp;€</span></div>
+    <div class="it"><span class="n">02</span><div><h3>Rediseño de Instagram</h3><p>Dirección artística del perfil, 9 publicaciones, 5 stories, 5 portadas de historias destacadas, 4 plantillas editables, fotografía de perfil y 1 vídeo vertical.</p></div><span class="pr">150&nbsp;€</span></div>
+    <div class="it"><span class="n">03</span><div><h3>Aplicaciones de marca</h3><p>Carné de socio, pase de invitado, escritura de socio, tarjeta de visita, flyer A5, carta de socios, 3 carteles, cerillas, stickers, etiquetas y libro de invitados.</p></div><span class="pr">150&nbsp;€</span></div>
+  </div>
+  <div class="total"><div class="l"><span>Total del proyecto</span><b>Tarifa especial para District 420.</b></div><div class="v">500&nbsp;€</div></div>
+  <div class="cons"><div class="lab">Consideraciones</div><p>El presupuesto contempla una reducción significativa respecto al valor habitual de un proyecto de estas características, teniendo en cuenta la relación personal con el club y el presupuesto disponible para su renovación.</p></div>
 </div></section>
 </main>
 
