@@ -2,6 +2,31 @@
 
 Escenario: **un puesto pequeño que vende rosas en la calle, en Madrid, de madrugada.** Solo manos y cuerpos, nunca caras. Foto final en blanco y negro con solo el rojo de las rosas y de la marca.
 
+## Las 5 principales (Midjourney v9)
+
+Solo bases para mockups. Copiar y pegar tal cual.
+
+1. **El puesto**
+```
+a tiny street stall selling red roses at night in Madrid, plain blank red awning facing the camera, metal buckets full of dark red roses, wet asphalt, closed shop shutters behind, one streetlight, direct on-camera flash, harsh shadows, 35mm film, grain, documentary --ar 3:2 --style raw --v 9 --s 50 --no text, letters, logo, watermark, faces
+```
+2. **El ramo en la mano**
+```
+pov of a hand holding a bouquet of dark red roses wrapped in plain white paper, empty Madrid street at night, direct on-camera flash, harsh shadows, 35mm film, grain, candid --ar 4:5 --style raw --v 9 --s 50 --no text, letters, logo, watermark, faces, pink roses
+```
+3. **La entrega**
+```
+close-up of two hands passing a bouquet of dark red roses wrapped in plain white paper across a small street stall counter at night, buckets of roses behind, direct on-camera flash, harsh shadows, 35mm film, grain --ar 4:5 --style raw --v 9 --s 50 --no text, letters, logo, watermark, faces
+```
+4. **El felpudo**
+```
+a bouquet of dark red roses wrapped in plain white paper lying on a doormat in front of a closed apartment door, Madrid building hallway at night, direct flash from above, harsh shadow, 35mm film, grain --ar 4:5 --style raw --v 9 --s 50 --no text, letters, logo, watermark, people
+```
+5. **El ticket**
+```
+a hand holding a long blank thermal paper receipt at night next to metal buckets of dark red roses at a street stall, direct on-camera flash, harsh shadows, 35mm film, grain --ar 4:5 --style raw --v 9 --s 50 --no text, letters, numbers, logo, watermark, faces
+```
+
 ## Cómo trabajamos
 
 - **Genera en color.** Midjourney no controla bien el «B/N con un solo color». El paso a B/N con el rojo lo hago yo después, como en la fachada.
