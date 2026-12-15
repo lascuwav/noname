@@ -1,0 +1,68 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1200px;height:1700px;background:#151112;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage{position:relative}
+.ticket{width:520px;background:#F7F5F0;color:#1a1818;padding:46px 40px 40px;position:relative;transform:rotate(-2.2deg);
+  box-shadow:0 40px 60px rgba(0,0,0,.55),0 6px 12px rgba(0,0,0,.35);
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;}
+.ticket::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.05),transparent 8%,transparent 92%,rgba(0,0,0,.05)),repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.012) 3px 4px)}
+.t{font-family:"Helv";font-size:15.5px;line-height:1.5;letter-spacing:.01em;font-weight:400;color:#232020}
+.c{text-align:center}.b{font-weight:700}
+.logo{width:300px;display:block;margin:0 auto 10px;filter:grayscale(1) contrast(2) brightness(.25)}
+hr{border:0;border-top:1.5px dashed #2a2626;margin:14px 0}
+.l{display:flex;justify-content:space-between;gap:12px}
+.sub{font-size:13px;color:#4a4545;padding-left:28px;margin-top:-2px;margin-bottom:6px;line-height:1.35}
+.big{font-size:30px;font-weight:700;letter-spacing:.01em}
+.time{font-family:"Helv";font-weight:700;font-size:64px;letter-spacing:-.02em;line-height:1;text-align:center;margin:10px 0 2px}
+.bar{height:64px;margin:16px auto 6px;width:360px;background:repeating-linear-gradient(90deg,#1a1818 0 2px,transparent 2px 4px,#1a1818 4px 7px,transparent 7px 8px,#1a1818 8px 9px,transparent 9px 12px,#1a1818 12px 15px,transparent 15px 16px,#1a1818 16px 17px,transparent 17px 21px)}
+.meter{letter-spacing:.12em}
+.serifline{font-family:"Serif";font-style:italic;font-size:24px;line-height:1.15;text-align:center;margin:6px 0}
+/* rubber stamp */
+.stamp{position:absolute;right:-44px;top:985px;width:210px;height:210px;transform:rotate(-14deg);mix-blend-mode:multiply;opacity:.88;color:var(--cereza);
+  -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='210' height='210'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.0 1.8'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>")}
+.stamp svg{width:100%;height:100%}
+</style></head><body><div class="stage"><div class="ticket t">
+  <img class="logo" src="../assets/logo/wordmark-negro.svg" alt="PERDÓN®">
+  <div class="c">FLORISTERÍA 24 H<br>C/ DE LA LUNA, 24 · 28004 MADRID<br>T. 910 000 347 · PERDON.FLORES</div>
+  <hr>
+  <div class="l"><span>TICKET Nº 000347</span><span>CAJA 01</span></div>
+  <div class="l"><span>FECHA 15/02/2027</span><span>TURNO DE NOCHE</span></div>
+  <div class="l"><span>LE ATENDIÓ: ROCÍO</span><span>(SIN JUZGAR)</span></div>
+  <div class="time">03:47</div>
+  <div class="c" style="font-size:13px;letter-spacing:.14em">HORA DE LA DISCULPA</div>
+  <hr>
+  <div class="l"><span>1 x RAMO Nº 04</span><span>64,00</span></div>
+  <div class="sub">"LO DIJE PENSÁNDOLO"<br>24 rosas rojas, sin espinas (es lo mínimo)</div>
+  <div class="l"><span>1 x TARJETA "LO SIENTO"</span><span>3,50</span></div>
+  <div class="sub">Manuscrita. Por nosotros. Mejor letra.</div>
+  <div class="l"><span>1 x ENVÍO URGENTE</span><span>12,00</span></div>
+  <div class="sub">Antes de que se despierte</div>
+  <div class="l"><span>1 x SUPLEMENTO NOCTURNO</span><span>4,00</span></div>
+  <div class="l"><span>DTO. CLIENTE HABITUAL</span><span>-8,35</span></div>
+  <div class="sub">3ª visita este mes</div>
+  <hr>
+  <div class="l big"><span>TOTAL</span><span>75,15 €</span></div>
+  <div class="l"><span>IVA 21% INCLUIDO</span><span>13,04</span></div>
+  <div class="l"><span>TARJETA **** 0347</span><span>APROBADA</span></div>
+  <div class="sub" style="padding-left:0">(La tarjeta. Tú, todavía no.)</div>
+  <hr>
+  <div class="l"><span>GRAVEDAD ESTIMADA</span><span class="meter">■■■■□</span></div>
+  <div class="l"><span>PROBABILIDAD DE PERDÓN</span><span>68 %</span></div>
+  <div class="l"><span>PRÓXIMA OPORTUNIDAD</span><span>NO LA HAY</span></div>
+  <hr>
+  <div class="serifline">Conserve este ticket.<br>Es la única prueba de que lo intentaste.</div>
+  <hr>
+  <div class="c" style="font-size:13.5px">NO SE ADMITEN DEVOLUCIONES. NI EXCUSAS.<br>ABIERTO 24 H · 365 DÍAS · TAMBIÉN EL 15 DE FEBRERO</div>
+  <div class="bar"></div>
+  <div class="c" style="font-size:12px;letter-spacing:.3em">0 347 150227 0347</div>
+  <div class="c b" style="margin-top:12px;letter-spacing:.08em">GRACIAS. SUERTE.</div>
+
+  <div class="stamp"><svg viewBox="0 0 210 210">
+    <defs><path id="cir" d="M105,105 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+    <circle cx="105" cy="105" r="101" fill="none" stroke="currentColor" stroke-width="4"/>
+    <circle cx="105" cy="105" r="62" fill="none" stroke="currentColor" stroke-width="2"/>
+    <text font-family="Helv" font-weight="700" font-size="15.5" letter-spacing="2.4" fill="currentColor"><textPath href="#cir">FLORISTERÍA DE GUARDIA · MADRID · 24 H ·</textPath></text>
+    <text x="105" y="98" text-anchor="middle" font-family="Serif" font-size="30" fill="currentColor">Perdón</text>
+    <text x="105" y="128" text-anchor="middle" font-family="Helv" font-weight="700" font-size="22" fill="currentColor">03:47</text>
+  </svg></div>
+</div></div></body></html>

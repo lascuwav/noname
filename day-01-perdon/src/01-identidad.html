@@ -1,0 +1,87 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1800px;background:var(--roto);color:var(--negro)}
+.sheet{padding:64px 72px 72px}
+.top{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.02em;border-bottom:1px solid var(--negro);padding-bottom:14px}
+.hero{padding:120px 0 110px;display:flex;flex-direction:column;align-items:center}
+.hero img{width:1380px}
+.hero .desc{margin-top:34px;display:flex;gap:36px;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--cereza)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tile{height:300px;display:flex;align-items:center;justify-content:center;position:relative}
+.tile small{position:absolute;left:18px;bottom:14px;font-size:12px;letter-spacing:.04em}
+.k{background:var(--negro);color:var(--roto)}.c{background:var(--cereza);color:var(--roto)}.r{background:var(--roto);border:1px solid #0E0B0B22}
+.tile img.w{width:68%}
+.sizes{display:flex;align-items:flex-end;gap:36px}
+.thorns{display:flex;align-items:flex-end;gap:40px}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:24px}
+.panel{border-top:1px solid var(--negro);padding-top:16px}
+.panel h3{font-size:13px;font-weight:400;letter-spacing:.02em;margin-bottom:26px;display:flex;justify-content:space-between}
+.chips{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;height:250px}
+.chip{padding:16px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;line-height:1.35}
+.chip b{font-weight:400;font-size:28px;font-family:"Serif"}
+.type{display:flex;flex-direction:column;gap:10px}
+.type .a{font-family:"Serif";font-size:108px;line-height:.9;letter-spacing:-.01em}
+.type .b{font-family:"Serif";font-style:italic;font-size:58px;line-height:1;color:var(--cereza)}
+.type .c2{font-size:15px;line-height:1.45;max-width:560px;margin-top:14px}
+.note{font-size:13px;line-height:1.5;max-width:520px}
+</style></head><body><div class="sheet">
+<div class="top"><span>PERDÓN® — Identidad</span><span>Day 01 / Floristería 24 h, Madrid</span><span>Concepto · 2026</span></div>
+
+<div class="hero">
+  <img src="../assets/logo/wordmark-cereza.svg" alt="PERDÓN®">
+  <div class="desc"><span>Floristería</span><span>·</span><span>Abierta 24 horas</span><span>·</span><span>Madrid</span></div>
+</div>
+
+<div class="row">
+  <div class="tile k"><img class="w" src="../assets/logo/wordmark-blanco.svg"><small>Noche — negro / blanco roto</small></div>
+  <div class="tile c"><img class="w" src="../assets/logo/wordmark-blanco.svg"><small>Tinta única — cereza</small></div>
+  <div class="tile r">
+    <div class="sizes">
+      <img src="../assets/logo/wordmark-negro.svg" style="width:220px">
+      <img src="../assets/logo/wordmark-negro.svg" style="width:120px">
+      <img src="../assets/logo/wordmark-negro.svg" style="width:64px">
+    </div><small>Mínimo 18 mm / 64 px — la espina sigue leyéndose como tilde</small></div>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h3><span>La tilde es una espina</span><span>Símbolo</span></h3>
+    <div style="display:flex;gap:40px;align-items:center">
+      <div class="thorns">
+        <img src="../assets/logo/thorn-cereza.svg" style="width:190px">
+        <img src="../assets/logo/thorn-negro.svg" style="width:80px">
+        <img src="../assets/logo/thorn-cereza.svg" style="width:34px">
+      </div>
+      <p class="note">El acento de la Ó está dibujado como una espina de rosa. De lejos es ortografía; de cerca, una pequeña herida. Funciona sola como sello, pin, cierre de cinta o favicon. El ® convierte la disculpa en un trámite: perdón registrado.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h3><span>Color</span><span>Roles</span></h3>
+    <div class="chips">
+      <div class="chip" style="background:var(--cereza);color:var(--roto)"><b>Cereza</b><span>#C8102E · tinta única<br>La disculpa. Sellos, cintas, titulares.</span></div>
+      <div class="chip" style="background:var(--roto);border:1px solid #0E0B0B33"><b>Blanco roto</b><span>#F4EFE6<br>Papel, día.</span></div>
+      <div class="chip" style="background:var(--negro);color:var(--roto)"><b>Negro</b><span>#0E0B0B<br>Noche, flash.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h3><span>Tipografía</span><span>Instrument Serif + Helvetica Neue</span></h3>
+    <div class="type">
+      <div class="a">Son las 03:47.</div>
+      <div class="b">Todavía estás a tiempo.</div>
+      <div class="c2">La serif habla: disculpas, nombres de ramos, titulares. La Helvetica Neue informa: horas, precios, direcciones, letra pequeña — siempre con la frialdad de un trámite. Lo manuscrito, en cursiva cereza.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3><span>Sistema</span><span>Reglas</span></h3>
+    <div class="note" style="font-size:15px;max-width:none">
+      01 — Todo lleva hora. Cada pieza se sella con el minuto exacto de la compra.<br><br>
+      02 — La disculpa es un documento: carta, ticket, formulario, sello. Formal por fuera, irónico en la letra pequeña.<br><br>
+      03 — Una tinta. El cereza se imprime solo, sobre papel blanco roto o sobre negro.<br><br>
+      04 — Fotografía con flash directo, de noche, sin estilismo. Rosas como prueba, no como decoración.
+    </div>
+  </div>
+</div>
+</div></body></html>

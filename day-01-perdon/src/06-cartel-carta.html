@@ -1,0 +1,51 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1185px;height:1750px;background:var(--roto);color:var(--cereza);overflow:hidden;position:relative}
+.frame{position:absolute;inset:34px;border:2px solid var(--cereza)}
+.frame::after{content:"";position:absolute;inset:8px;border:1px solid var(--cereza)}
+.top{position:absolute;top:84px;left:0;right:0;text-align:center}
+.top img{width:640px}
+.top .sub{display:flex;justify-content:center;gap:28px;margin-top:22px;font-size:16px;letter-spacing:.16em;text-transform:uppercase}
+.title{font-family:"Serif";font-style:italic;font-size:76px;text-align:center;margin-top:34px;line-height:1}
+.heart{position:absolute;left:50%;top:500px;width:1020px;height:950px;transform:translateX(-50%)}
+.heart svg{position:absolute;inset:0;width:100%;height:100%}
+.menu{position:absolute;left:0;right:0;top:180px;text-align:center;color:var(--roto);font-family:"Serif"}
+.it{display:block;font-size:50px;line-height:1.02;margin-bottom:15px}
+.it small{font-family:"Helv";font-size:14px;letter-spacing:.14em;display:block;margin-top:4px;opacity:.9}
+.foot{position:absolute;left:84px;right:84px;bottom:84px;display:flex;justify-content:space-between;align-items:flex-end;font-size:16px;line-height:1.4}
+.foot .big{font-family:"Serif";font-size:60px;line-height:.95;text-align:right}
+.stamp{position:absolute;left:120px;top:1250px;width:230px;height:230px;transform:rotate(-12deg);mix-blend-mode:multiply;color:#0E0B0B;opacity:.8;
+ -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='230' height='230'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.0 1.8'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>")}
+.stamp svg{width:100%;height:100%}
+</style></head><body>
+<div class="frame"></div>
+<div class="top">
+  <img src="../assets/logo/wordmark-cereza.svg" alt="PERDÓN®">
+  <div class="sub"><span>Floristería 24 h</span><span>·</span><span>Madrid</span></div>
+  <div class="title">Carta de disculpas</div>
+</div>
+<div class="heart">
+  <svg viewBox="0 0 100 93" preserveAspectRatio="none"><path fill="#C8102E" d="M50,92 C38,78 2,56 1,30 C0,12 12,1 27,1 C38,1 46,8 50,18 C54,8 62,1 73,1 C88,1 100,12 99,30 C98,56 62,78 50,92 Z"/></svg>
+  <div class="menu">
+    <span class="it">Se me olvidó<small>Nº 01 · 29 €</small></span>
+    <span class="it">Llegué tarde<small>Nº 02 · 34 €</small></span>
+    <span class="it">Lo dije sin pensar<small>Nº 03 · 45 €</small></span>
+    <span class="it">Lo dije pensándolo<small>Nº 04 · 64 €</small></span>
+    <span class="it">No era lo que parecía<small>Nº 05 · 79 €</small></span>
+    <span class="it">Era lo que parecía<small>Nº 06 · 120 €</small></span>
+    <span class="it">Sin palabras<small>Nº 07 · 99 rosas · 299 €</small></span>
+  </div>
+</div>
+<div class="stamp"><svg viewBox="0 0 230 230">
+  <defs><path id="cir" d="M115,115 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs>
+  <ellipse cx="115" cy="115" rx="111" ry="111" fill="none" stroke="currentColor" stroke-width="4"/>
+  <circle cx="115" cy="115" r="68" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text font-family="Helv" font-weight="700" font-size="17" letter-spacing="2.6" fill="currentColor"><textPath href="#cir">FLORISTERÍA DE GUARDIA · MADRID · 24 H ·</textPath></text>
+  <text x="115" y="108" text-anchor="middle" font-family="Serif" font-size="33" fill="currentColor">Perdón</text>
+  <text x="115" y="140" text-anchor="middle" font-family="Helv" font-weight="700" font-size="24" fill="currentColor">00—24</text>
+</svg></div>
+<div class="foot">
+  <span>C/ de la Luna, 24 · 28004 Madrid<br>Servimos toda la noche.<br>También el 15 de febrero.</span>
+  <span class="big">Hagan<br>su pedido.</span>
+</div>
+</body></html>
