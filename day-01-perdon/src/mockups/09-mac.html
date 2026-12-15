@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="stickers.css">
+<style>
+body{width:2000px;height:1333px;position:relative;background:#000}
+.base{position:absolute;inset:0;width:2000px;height:1333px}
+.light{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 40% 35%,rgba(255,255,255,.08),rgba(0,0,0,.12) 100%);mix-blend-mode:soft-light;pointer-events:none}
+.st{filter:drop-shadow(0 1px .5px rgba(0,0,0,.45)) drop-shadow(0 3px 5px rgba(0,0,0,.18))}
+</style></head><body>
+<img class="base" src="../../assets/photo/base/portatil.jpg">
+<div id="s"></div><div class="light"></div>
+<script src="stickers.js"></script>
+<script>
+// tapa: x 216-1776, y 136-1212. El corazón tapa el logo.
+document.getElementById('s').innerHTML=[
+ st('round',{x:300,y:230,s:120,r:9}),
+ st('hora',{x:690,y:230,s:112,r:-5}),
+ st('label',{x:1380,y:250,s:118,r:6}),
+ st('heart',{x:822,y:486,s:120,r:-8}),
+ st('otravez',{x:1300,y:640,s:110,r:-12}),
+ st('oval',{x:420,y:620,s:110,r:12}),
+ st('urgente',{x:330,y:930,s:122,r:-3}),
+ st('losiento',{x:880,y:980,s:118,r:3}),
+ st('ya',{x:1530,y:900,s:124,r:-8}),
+].join('');
+</script>
+</body></html>

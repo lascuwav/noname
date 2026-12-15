@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="stickers.css">
+<style>
+body{width:1600px;height:1100px;position:relative;background:var(--negro);color:var(--roto)}
+.sheet{position:absolute;left:120px;top:110px;width:1360px;height:880px;background:#f7f5f0;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.cm{position:absolute;width:20px;height:20px}.cm:before,.cm:after{content:"";position:absolute;background:var(--cereza)}
+.cm:before{left:9px;top:0;width:1.5px;height:20px}.cm:after{top:9px;left:0;height:1.5px;width:20px}
+.hd{position:absolute;left:190px;right:190px;display:flex;justify-content:space-between;font-size:11px;color:#8a8380;text-transform:uppercase;letter-spacing:.05em}
+</style></head><body>
+<div class="hd" style="top:132px"><span>Perdón®</span><span>Hoja de pegatinas n.º 01</span><span>Vinilo troquelado</span><span>A4</span></div>
+<div class="hd" style="top:952px"><span>Day 01</span><span>Madrid</span><span>Floristería 24 h</span><span>Despegar y pegar donde haga falta</span></div>
+<div id="s"></div>
+<script src="stickers.js"></script>
+<script>
+document.getElementById('s').innerHTML=[
+ st('heart',{x:170,y:210,s:118,r:-6}),
+ st('round',{x:590,y:200,s:110,r:7}),
+ st('hora',{x:930,y:240,s:100,r:-3}),
+ st('label',{x:1190,y:220,s:100,r:5}),
+ st('losiento',{x:180,y:590,s:104,r:2}),
+ st('oval',{x:640,y:560,s:96,r:-10}),
+ st('urgente',{x:930,y:560,s:110,r:4}),
+ st('otravez',{x:220,y:790,s:96,r:-5}),
+ st('deverdad',{x:560,y:780,s:96,r:3}),
+ st('ya',{x:960,y:770,s:110,r:-4}),
+ st('round',{x:1230,y:680,s:84,r:-12}),
+].join('');
+for(const [x,y] of [[110,120],[1470,120],[110,960],[1470,960]]){const d=document.createElement('div');d.className='cm';d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d)}
+</script>
+</body></html>

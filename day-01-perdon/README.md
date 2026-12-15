@@ -19,6 +19,13 @@ Floristería abierta las 24 horas en Madrid para quien la ha cagado. Identidad, 
 | 07 Cartel rojo | Garde | Vacío rojo, foto pequeña en blanco y negro, firma enorme |
 | 08 Cartel foto | Garde / 1591 | Foto con flash a sangre, texto rojo encima, 03:47 rodeado |
 
+## Mockups (`src/mockups/`, `export/mockups/`)
+
+Fachada de noche, ramo envuelto, tote, portátil cerrado con pegatinas, tres móviles (pedido y perfil), hoja de pegatinas y camiseta. Las pegatinas son componentes (`stickers.css`, `stickers.js`) y se reutilizan.
+
+Fotos base de Pexels (licencia Pexels), tratadas: `assets/photo/base/`.
+portátil 434346 · camiseta 12039633 · tote 4068314 · fachada 32561585 · ramo 36121826. Sobre ellas se imprime la marca (multiplicar) y, en el ramo y la fachada, se retoca el color con `fachada.py` y `ramo.py` (en `src/tools/`; los resultados están en `fachada-perdon.jpg` y `ramo-perdon.jpg`).
+
 ## Sistema
 
 - **Tinta:** cereza `#C8102E`. Blanco roto `#F4EFE6` como papel, negro `#0E0B0B` como rotulador.
