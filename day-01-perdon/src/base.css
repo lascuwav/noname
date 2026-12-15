@@ -1,20 +1,18 @@
-@font-face{font-family:"Bodoni";font-weight:900;src:url(../assets/fonts/BodoniModa-96-Black.ttf)}
-@font-face{font-family:"Bodoni";font-weight:500;src:url(../assets/fonts/BodoniModa-96-Medium.ttf)}
-@font-face{font-family:"Bodoni";font-weight:500;font-style:italic;src:url(../assets/fonts/BodoniModa-96-MediumItalic.ttf)}
-@font-face{font-family:"Bodoni";font-weight:900;font-style:italic;src:url(../assets/fonts/BodoniModa-96-BlackItalic.ttf)}
-@font-face{font-family:"BodoniS";font-weight:900;src:url(../assets/fonts/BodoniModa-11-Black.ttf)}
-@font-face{font-family:"BodoniS";font-weight:600;src:url(../assets/fonts/BodoniModa-11-SemiBold.ttf)}
-@font-face{font-family:"BodoniS";font-weight:600;font-style:italic;src:url(../assets/fonts/BodoniModa-11-SemiBoldItalic.ttf)}
-.cinta{position:relative;background:var(--cereza);color:var(--roto);display:flex;align-items:center;justify-content:center;--n:.42;clip-path:polygon(0 0,100% 0,calc(100% - var(--h)*var(--n)) 50%,100% 100%,0 100%,calc(var(--h)*var(--n)) 50%);height:var(--h)}
-.cinta span{font-family:"BodoniS";font-weight:600;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;font-size:calc(var(--h)*.3);padding-left:.22em}
+/* PERDÓN® — ronda 3. Gesto a mano + información técnica diminuta + una sola tinta. */
 @font-face{font-family:"Helv";src:url(../assets/fonts/texgyreheros-regular.otf)}
 @font-face{font-family:"Helv";font-weight:700;src:url(../assets/fonts/texgyreheros-bold.otf)}
 @font-face{font-family:"HelvCn";src:url(../assets/fonts/texgyreheroscn-regular.otf)}
 @font-face{font-family:"HelvCn";font-weight:700;src:url(../assets/fonts/texgyreheroscn-bold.otf)}
+@font-face{font-family:"Serif";font-weight:600;src:url(../assets/fonts/BodoniModa-11-SemiBold.ttf)}
+@font-face{font-family:"Serif";font-weight:600;font-style:italic;src:url(../assets/fonts/BodoniModa-11-SemiBoldItalic.ttf)}
 :root{--cereza:#C8102E;--roto:#F4EFE6;--negro:#0E0B0B}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow:hidden}
 body{font-family:"Helv",sans-serif;-webkit-font-smoothing:antialiased}
-.mono{font-family:"Helv";font-size:13px;line-height:1.3;letter-spacing:.01em}
+.t{font-size:12px;line-height:1.3;letter-spacing:.01em}
+.T{text-transform:uppercase;letter-spacing:.05em}
+.s{font-family:"Serif";font-weight:600}
+.abs{position:absolute}
+img.h{display:block}
 .photo{position:relative;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}

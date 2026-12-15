@@ -1,72 +1,101 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
 <style>
-/* Hoja de etiquetas del ramo: todo lo que se pega en el celofán. */
-body{width:1920px;height:1200px;background:var(--negro);color:var(--roto);position:relative;font-family:"HelvCn"}
-.hd{position:absolute;left:48px;right:48px;top:36px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #F4EFE655;padding-bottom:12px}
-.ft{position:absolute;left:48px;right:48px;bottom:36px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border-top:1px solid #F4EFE655;padding-top:12px}
-.plus{position:absolute;font-size:26px;line-height:1;color:#F4EFE6aa;font-family:"Helv"}
-.s{position:absolute}
-/* 1. etiqueta principal */
-.main{left:90px;top:130px;width:760px;height:420px;background:var(--cereza);color:var(--roto);padding:30px 34px;display:flex;flex-direction:column}
-.main .top{display:flex;justify-content:space-between;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
-.main .name{font-family:"Bodoni";font-weight:900;font-size:96px;line-height:.86;letter-spacing:-.02em;margin-top:auto}
-.main .name i{font-weight:500;font-style:italic}
-.main .row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;border-top:1px solid #F4EFE699;padding-top:12px}
-.bars{height:44px;width:230px;background:repeating-linear-gradient(90deg,var(--roto) 0 3px,transparent 3px 5px,var(--roto) 5px 6px,transparent 6px 9px,var(--roto) 9px 13px,transparent 13px 14px,var(--roto) 14px 15px,transparent 15px 19px)}
-/* 2. hora */
-.hora{left:900px;top:130px;width:420px;height:420px;border:2px solid var(--roto);display:flex;flex-direction:column;justify-content:space-between;padding:24px 26px}
-.hora .t{font-family:"Bodoni";font-weight:900;font-size:128px;line-height:.8;letter-spacing:-.03em}
-.hora .k{display:flex;justify-content:space-between;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
-/* 3. redonda */
-.round{left:1380px;top:130px;width:420px;height:420px;border-radius:50%;background:var(--roto);color:var(--negro)}
-.round svg{width:100%;height:100%}
-/* 4. gravedad */
-.grav{left:90px;top:600px;width:560px;height:200px;background:var(--roto);color:var(--negro);padding:22px 26px;display:flex;flex-direction:column;justify-content:space-between}
-.grav .k{display:flex;justify-content:space-between;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
-.grav .sc{display:flex;gap:10px}
-.grav .sc b{flex:1;height:64px;border:2px solid var(--negro);font-family:"BodoniS";font-weight:900;font-size:34px;display:flex;align-items:center;justify-content:center}
-.grav .sc b.on{background:var(--cereza);border-color:var(--cereza);color:var(--roto)}
-/* 5. urgente */
-.urg{left:700px;top:600px;width:620px;--h:200px}
-.urg span{font-family:"Bodoni";font-weight:900;letter-spacing:.01em;font-size:86px;padding:0}
-/* 6. contenido */
-.cont{left:1380px;top:600px;width:420px;height:440px;border:2px solid var(--roto);padding:24px 26px;display:flex;flex-direction:column}
-.cont .k{font-size:15px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
-.cont .big{font-family:"Bodoni";font-weight:500;font-style:italic;font-size:58px;line-height:.95;margin-top:auto}
-.cont .arrows{font-family:"Helv";font-size:44px;letter-spacing:6px;margin-top:18px}
-/* 7. tira */
-.tira{left:90px;top:850px;width:1230px;height:190px;background:var(--roto);color:var(--cereza);display:flex;align-items:center;justify-content:space-between;padding:0 30px}
-.tira .x{font-family:"Bodoni";font-weight:900;font-size:68px;letter-spacing:-.015em;line-height:1}
-.tira .m{font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-align:right;color:var(--negro)}
+body{width:1600px;height:1100px;background:var(--roto);position:relative;color:var(--negro)}
+.k{position:absolute;overflow:hidden}
+.t12{font-size:12px;line-height:1.3}
+.x{position:absolute;width:22px;height:22px}
+.x:before,.x:after{content:"";position:absolute;background:var(--negro)}
+.x:before{left:10px;top:0;width:1px;height:22px}.x:after{top:10px;left:0;height:1px;width:22px}
+.bar{display:flex;height:46px;align-items:stretch;gap:0}
+.bar i{display:block;background:currentColor}
+.rule{border-top:1px solid currentColor}
+.mono{font-family:"Mono";font-size:12px}
+@font-face{font-family:"Mono";src:url(../assets/fonts/texgyrecursor-regular.otf)}
+@font-face{font-family:"Mono";font-weight:700;src:url(../assets/fonts/texgyrecursor-bold.otf)}
 </style></head><body>
-<div class="hd"><span>PERDÓN® / Hoja de etiquetas</span><span>Ramo Nº 04</span><span>Imprimir a una tinta + blanco</span><span>Ref. 0347</span></div>
-
-<div class="s main">
-  <div class="top"><span>PERDÓN® · Floristería 24 h</span><span>Ramo Nº 04</span></div>
-  <div class="name">Lo dije<br><i>pensándolo.</i></div>
-  <div class="row"><span>24 rosas rojas<br>Atado a las 03:47</span><div class="bars"></div><span>64,00 €</span></div>
+<!-- 1 · lazo / cinta adhesiva -->
+<div class="k" style="left:0;top:0;width:1600px;height:96px;background:var(--cereza);color:var(--negro)">
+  <div style="position:absolute;left:0;top:18px;white-space:nowrap;display:flex;gap:56px;align-items:center">
+    <img src="../assets/hand/perdon-negro.svg" style="height:58px"><span class="t12 T">Frágil · Contiene disculpas</span>
+    <img src="../assets/hand/perdon-negro.svg" style="height:58px"><span class="t12 T">No volver a hacerlo</span>
+    <img src="../assets/hand/perdon-negro.svg" style="height:58px"><span class="t12 T">Abierto 24 h · Madrid</span>
+    <img src="../assets/hand/perdon-negro.svg" style="height:58px"><span class="t12 T">Frágil · Contiene disculpas</span>
+  </div>
 </div>
+<div class="t12 T" style="position:absolute;left:40px;top:108px">01 — Cinta de cierre, 50 mm</div>
 
-<div class="s hora"><div class="k"><span>Hora</span><span>15.02</span></div><div class="t">03:47</div><div class="k"><span>Entregar</span><span>Ya</span></div></div>
+<!-- 2 · etiqueta de ramo (Milfshakes: densidad) -->
+<div class="k" style="left:40px;top:150px;width:520px;height:640px;background:#fff;padding:22px;border:1px solid var(--negro)">
+  <div style="display:flex;justify-content:space-between" class="t12 T"><span>Perdón®</span><span>Ramo n.º 0347</span></div>
+  <div class="rule" style="margin:10px 0 14px"></div>
+  <img src="../assets/hand/perdon-negro.svg" style="width:330px;margin:8px 0 18px -6px">
+  <div class="t12" style="display:grid;grid-template-columns:150px 1fr;row-gap:3px">
+    <span class="T">Contenido</span><span>12 rosas rojas, tallo largo</span>
+    <span class="T">Motivo</span><span>________________________</span>
+    <span class="T">Gravedad</span><span>□ leve &nbsp; □ media &nbsp; ■ alta &nbsp; □ no lo sé</span>
+    <span class="T">Reincidencia</span><span>□ primera vez &nbsp; ■ otra vez</span>
+    <span class="T">Hora de compra</span><span>03:47</span>
+    <span class="T">Caducidad</span><span>7 días (las rosas). Lo otro, depende.</span>
+  </div>
+  <div class="rule" style="margin:16px 0 12px"></div>
+  <div class="t12">Cortar los tallos en diagonal. Agua fría. Lejos del radiador y de las excusas.</div>
+  <div style="position:absolute;left:22px;right:22px;bottom:22px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div class="bar" id="b1"></div><div class="t12" style="text-align:right">8 413470 034701<br>Day 01 — Madrid</div>
+  </div>
+  <img src="../assets/hand/circulo-cereza.svg" style="position:absolute;left:236px;top:258px;width:126px">
+  <img src="../assets/hand/flecha-cereza.svg" style="position:absolute;left:370px;top:248px;width:70px;transform:rotate(200deg)">
+  <img src="../assets/hand/ya-cereza.svg" style="position:absolute;left:420px;top:214px;width:76px">
+  <div class="s" style="position:absolute;left:22px;top:470px;font-size:15px;font-style:italic;width:440px;line-height:1.35">Se ruega no leer la tarjeta delante del florista.<br>Firma del responsable: ______________________</div>
+</div>
+<div class="t12 T" style="position:absolute;left:40px;top:800px">02 — Etiqueta de ramo, 90 × 110 mm</div>
 
-<div class="s round"><svg viewBox="0 0 420 420">
-  <defs><path id="r" d="M210,210 m-168,0 a168,168 0 1,1 336,0 a168,168 0 1,1 -336,0"/></defs>
-  <text font-family="HelvCn" font-size="22" fill="#0E0B0B"><textPath href="#r" textLength="1040" lengthAdjust="spacing">ENTREGAR ANTES DE QUE SE DESPIERTE · PERDÓN® · MADRID ·</textPath></text>
-  <text x="210" y="250" text-anchor="middle" font-family="Bodoni" font-weight="900" font-size="104" fill="#C8102E">24 h</text>
-</svg></div>
+<!-- 3 · pegatina redonda -->
+<div class="k" style="left:620px;top:150px;width:300px;height:300px;border-radius:50%;background:var(--cereza)">
+  <img src="../assets/hand/perdon-negro.svg" style="position:absolute;left:34px;top:96px;width:232px">
+  <div class="t12 T" style="position:absolute;width:100%;top:40px;text-align:center">Día 01</div>
+  <div class="t12 T" style="position:absolute;width:100%;bottom:44px;text-align:center">Sin rencor ®</div>
+</div>
+<div class="t12 T" style="position:absolute;left:620px;top:462px">03 — Pegatina de cierre, ø 60 mm</div>
 
-<div class="s grav"><div class="k"><span>Gravedad</span><span>Marcar en tienda</span></div>
-  <div class="sc"><b>1</b><b>2</b><b>3</b><b class="on">4</b><b>5</b></div></div>
+<!-- 4 · urgente -->
+<div class="k" style="left:980px;top:150px;width:580px;height:150px;background:var(--negro);color:var(--roto)">
+  <img src="../assets/hand/urgente-cereza.svg" style="position:absolute;left:24px;top:24px;width:330px">
+  <div class="t12 T" style="position:absolute;right:20px;top:20px;text-align:right">Entrega<br>antes de que<br>se despierte</div>
+  <div class="t12 T" style="position:absolute;right:20px;bottom:18px">Moto · 30 min · Madrid centro</div>
+</div>
+<div class="t12 T" style="position:absolute;left:980px;top:310px">04 — Etiqueta de envío</div>
 
-<div class="s cinta urg"><span>Urgente</span></div>
+<!-- 5 · precinto de garantía -->
+<div class="k" style="left:980px;top:360px;width:580px;height:90px;background:#fff;border:1px solid var(--cereza);color:var(--cereza)">
+  <div class="mono" style="position:absolute;left:18px;top:14px;font-weight:700">PRECINTO DE GARANTÍA N.º 0347-B</div>
+  <div class="mono" style="position:absolute;left:18px;top:34px;width:380px">Si este sello está roto, ya lo ha abierto. Bien.</div>
+  <img src="../assets/hand/de-verdad-cereza.svg" style="position:absolute;right:20px;top:18px;width:150px">
+</div>
+<div class="t12 T" style="position:absolute;left:980px;top:460px">05 — Precinto</div>
 
-<div class="s cont"><div class="k"><span>Contenido</span><span>Frágil</span></div>
-  <div class="big">Una<br>disculpa.<br>Manipular con cuidado.</div>
-  <div class="arrows">↑↑</div></div>
+<!-- 6 · tarjeta de lazo -->
+<div class="k" style="left:620px;top:520px;width:300px;height:420px;background:var(--cereza);color:var(--negro)">
+  <div style="position:absolute;left:150px;top:22px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--roto)"></div>
+  <img src="../assets/hand/lo-siento-negro.svg" style="position:absolute;left:30px;top:130px;width:240px">
+  <div class="t12" style="position:absolute;left:22px;bottom:22px;right:22px;display:flex;justify-content:space-between"><span>Perdón®</span><span>N.º 0347</span></div>
+</div>
+<div class="t12 T" style="position:absolute;left:620px;top:950px">06 — Colgante del lazo</div>
 
-<div class="s tira"><span class="x">No se admiten devoluciones.</span><span class="m">Ni excusas.<br>PERDÓN® · Madrid</span></div>
+<!-- 7 · bolsa / sello -->
+<div class="k" style="left:980px;top:520px;width:580px;height:420px;background:var(--cereza);color:var(--negro)">
+  <img src="../assets/hand/perdon-negro.svg" style="position:absolute;left:34px;top:118px;width:512px">
+  <div class="t12 T" style="position:absolute;left:22px;top:20px">Bolsa de papel kraft rojo</div>
+  <div class="t12 T" style="position:absolute;right:22px;top:20px">Day 01</div>
+  <div class="t12" style="position:absolute;left:22px;bottom:20px;width:300px">Floristería abierta las 24 horas para quien la ha cagado. Madrid.</div>
+  <div class="t12" style="position:absolute;right:22px;bottom:20px;text-align:right">00:00 — 24:00<br>365 días</div>
+</div>
+<div class="t12 T" style="position:absolute;left:980px;top:950px">07 — Bolsa, cara frontal</div>
 
-<div class="plus" style="left:56px;top:96px">+</div><div class="plus" style="right:56px;top:96px">+</div>
-<div class="plus" style="left:56px;bottom:86px">+</div><div class="plus" style="right:56px;bottom:86px">+</div>
-<div class="ft"><span>C/ de la Luna, 24 · 28004 Madrid</span><span>Abierto 24 horas</span><span>perdon.flores</span></div>
+<div class="x" style="left:584px;top:140px"></div><div class="x" style="left:944px;top:140px"></div>
+<div class="x" style="left:584px;top:1000px"></div><div class="x" style="left:1574px;top:1000px"></div>
+<div class="t12" style="position:absolute;left:40px;bottom:36px;width:500px">Hoja de imprenta. Una tinta por pieza: cereza o negro sobre papel. El rotulador rojo es la única «segunda tinta» y siempre va encima, como corrección.</div>
+<script>
+// deterministic EAN-ish bars
+const b=document.getElementById('b1');let s=347;for(let i=0;i<46;i++){s=(s*9301+49297)%233280;const w=1+Math.floor(s/233280*3);const e=document.createElement('i');e.style.width=w+'px';e.style.marginRight=(1+((s>>3)%3))+'px';if(i%2)e.style.background='transparent';b.appendChild(e)}
+</script>
 </body></html>

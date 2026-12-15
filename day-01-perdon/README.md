@@ -1,44 +1,50 @@
 # DAY 01 — PERDÓN®
 
-Floristería abierta 24 horas en Madrid para los que la han cagado. Concepto de identidad, ronda 2. La ronda 1 se descartó entera.
+Floristería abierta las 24 horas en Madrid para quien la ha cagado. Identidad, ronda 3. Sale de `ANALISIS-REFERENCIAS.md`; las rondas 1 y 2 se descartaron.
 
 ## La idea
 
-**La cinta de corona.** En España las floristerías imprimen frases en cintas de raso para las coronas: "Tu familia no te olvida". PERDÓN® usa ese mismo formato para otro tipo de duelo: "Quien te quiere no te olvida — Casi nunca". Toda la identidad sale de ahí: el lenguaje del luto (cinta, recordatorio) aplicado a pedir perdón.
+**Un perdón escrito a mano a las 03:47.** La marca no es una tipografía: es el gesto de alguien que escribe «perdón» con rotulador, de noche y con prisa. Al lado, información técnica pequeña y exacta en Helvetica. La mano pide perdón; la tipografía da los datos.
 
-## Referencias y qué decisión toma cada una
+## Qué toma cada pieza de las referencias
 
-| Referencia | Detalle que se estudia | Decisión en PERDÓN® |
+| Pieza | Referencia | Qué se toma |
 |---|---|---|
-| Estúdio 017 · Garde | Campo rojo a sangre, una foto pequeña en blanco y negro, mínima información en las esquinas | Cartel "ventana" y portada del logo |
-| Estúdio 017 · Altar | Wordmark enorme cortado por los bordes, a una tinta | Papel de envolver |
-| Estúdio 017 · 1591 | La identidad sale de los papeles de la calle (tickets, sellos, etiquetas) | Ticket térmico y sello de goma "Pendiente de perdón" |
-| T.O.T · Casa Axis | Un rasgo concreto del sujeto se convierte en sistema | La cinta de corona como recurso gráfico |
-| T.O.T · Milfshakes | Hojas de etiquetas densas, con cruces de corte y cabeceras técnicas | Hoja de etiquetas del ramo |
-| Moodboard (Hotel Astor 1906, InterDance 92) | Banderola con texto sobre un corazón, una sola tinta roja | Forma de la cinta con cola de golondrina |
+| 01 Logo | Garde (Estúdio 017) | Firma a mano grande, campo rojo, datos diminutos en las esquinas |
+| 02 Usos | Garde / 1591 | Una tinta por pieza; el ® y los datos siempre en Helvetica |
+| 03 Papel «100 veces» | Altar (escala) + castigo escolar | 100 «perdón» a mano; la letra empeora línea a línea |
+| 04 Etiquetas | Milfshakes (T.O.T) | Hoja densa: cinta, etiqueta con casillas, pegatina, precinto, envío |
+| 05 Tarjeta | 1591 | Formulario impreso + rotulador encima: «pero» tachado |
+| 06 Ticket 03:47 | 1591 | Ticket térmico real con el círculo y el «otra vez» a rotulador |
+| 07 Cartel rojo | Garde | Vacío rojo, foto pequeña en blanco y negro, firma enorme |
+| 08 Cartel foto | Garde / 1591 | Foto con flash a sangre, texto rojo encima, 03:47 rodeado |
 
 ## Sistema
 
-- **Wordmark:** PERDÓN® en Bodoni Moda Black, corte óptico 96, con tracking cerrado para que las serifas casi se toquen. Por debajo de unos 40 mm se usa el corte óptico 11 (`perdon-small-*.svg`).
-- **Cinta:** banda con cola de golondrina en los dos extremos y texto en Bodoni de corte 11, en mayúsculas espaciadas.
-- **Color:** cereza `#C8102E` como campo principal, negro `#0E0B0B` y blanco roto `#F4EFE6`.
-- **Texto informativo:** Helvetica Neue. En la maqueta se usa TeX Gyre Heros, un clon libre.
-- **Foto:** flash duro en blanco y negro con filtro rojo, para que la rosa quede blanca y el fondo se vaya a negro.
+- **Tinta:** cereza `#C8102E`. Blanco roto `#F4EFE6` como papel, negro `#0E0B0B` como rotulador.
+- **Mano:** wordmark «perdón» y notas (`assets/hand/`), en cereza, negro y blanco roto.
+- **Tipografía:** Helvetica Neue para todo el texto (aquí con TeX Gyre Heros, sustituto libre), cuerpo 11–12 px en los tableros. Bodoni Moda solo en frases de «registro oficial», en dosis mínimas. Courier (TeX Gyre Cursor) solo en el ticket y en los precintos.
+- **Foto:** blanco y negro, flash directo, de noche.
 
-## Piezas (`export/`, a 2x)
+## Ojo: esto es una maqueta
 
-1. `01-logo.png`: wordmark a sangre sobre cereza
-2. `02-sistema.png`: tamaños, cinta y color
-3. `03-papel-envolver.png`: papel de seda a una tinta con la cinta
-4. `04-etiquetas.png`: hoja de etiquetas del ramo
-5. `05-tarjeta-recordatorio.png`: tarjeta de disculpas en formato recordatorio, "En memoria de mi orgullo"
-6. `06-ticket-0347.png`: ticket térmico del 15/02/2027 a las 03:47
-7. `07-cartel-ventana.png`: MUPI "Para los que la han cagado."
-8. `08-cartel-cinta.png`: MUPI con la cinta "Quien te quiere no te olvida — Casi nunca"
+- **La letra es una simulación.** `src/scrawl.js` traza las letras de una fuente de un solo trazo (Hershey/EMS Felix) con un rotulador simulado (`perfect-freehand`), y varía tamaño, inclinación y temblor en cada letra. Sirve para validar la dirección. La versión final debería ser un «perdón» real: escrito por Juan o por alguien del equipo con rotulador, escaneado y vectorizado.
+- **Las fotos son de stock** (Unsplash, tratadas en B/N con flash y grano): `rosa-vaso.jpg` (1518895949257) y `rosas-masa.jpg` (1494972308805). Hay que sustituirlas por una sesión propia de noche con flash directo: ramos en mostrador, manos, el ticket, la tienda a las 03:47.
+- **Helvetica Neue** necesita licencia. Aquí se usa TeX Gyre Heros.
+- Los datos del ticket (precios, códigos, coordenadas) son inventados.
 
-## Producción
+## Archivos
 
-- **Fotos:** son de stock de Unsplash, tratadas para la maqueta. Para la versión final hay que hacer una sesión propia con flash directo.
-- **Datos:** la dirección, el NIF, el teléfono y el dominio son ficticios.
-- **Wordmark:** `node src/build-wordmark.js` genera la versión grande y `node src/build-wordmark.js small` la pequeña. Necesitan `opentype.js`.
-- **Renderizado:** `node src/render.js src/<pieza>.html export/<pieza>.png <ancho> <alto> 2`.
+```
+ANALISIS-REFERENCIAS.md   análisis que fija la dirección
+assets/hand/              marcas a mano (SVG): perdon, 03:47, lo siento, pero, de verdad, otra vez, círculo, tachón, flecha…
+assets/photo/             fotos tratadas (stock, provisionales)
+assets/fonts/             Heros, Heros Cn, Cursor, Bodoni Moda 11
+src/0X-*.html             piezas
+src/scrawl.js             motor de escritura a mano
+src/build-hand.js         genera assets/hand/ (semillas fijas)
+src/render.js             exporta HTML → PNG (Playwright)
+export/                   PNG a 2x
+```
+
+Regenerar: `cd src && npm i && node build-hand.js && node render.js 01-logo.html ../export/01-logo.png 1600 1000 2`.

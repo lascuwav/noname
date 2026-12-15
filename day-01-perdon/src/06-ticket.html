@@ -1,55 +1,56 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
 <style>
-/* Ticket térmico, 80 mm, 15/02 a las 03:47. Plano, recto, a escala grande. */
-body{width:1200px;height:1800px;background:var(--cereza);display:flex;align-items:center;justify-content:center;position:relative}
-.t{width:660px;background:#F6F4EF;color:#1b1919;padding:50px 42px 46px;font-family:"HelvCn";font-size:23px;line-height:1.36;letter-spacing:.02em;text-transform:uppercase;position:relative;
-  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 12px repeat-x}
-.logo{width:380px;display:block;margin:0 auto 18px;filter:grayscale(1) brightness(.2)}
-.c{text-align:center}
-hr{border:0;border-top:2px dashed #1b1919;margin:16px 0}
-.l{display:flex;justify-content:space-between;gap:16px}
-.s{padding-left:28px;font-size:19px;color:#444;text-transform:none}
-.tot{font-family:"HelvCn";font-weight:700;font-size:44px;line-height:1.1}
-.hora{font-family:"HelvCn";font-weight:700;font-size:96px;line-height:.9;text-align:center;letter-spacing:-.01em;margin:14px 0 4px}
-.bar{height:84px;margin:20px auto 8px;width:500px;background:repeating-linear-gradient(90deg,#1b1919 0 3px,transparent 3px 5px,#1b1919 5px 6px,transparent 6px 10px,#1b1919 10px 14px,transparent 14px 15px,#1b1919 15px 17px,transparent 17px 22px,#1b1919 22px 23px,transparent 23px 25px)}
-.stamp{position:absolute;right:46px;top:905px;white-space:nowrap;transform:rotate(-7deg);color:var(--cereza);mix-blend-mode:multiply;opacity:.9;border:4px solid var(--cereza);padding:10px 18px 8px;text-align:center;
-  -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>")}
-.stamp::before{content:"";position:absolute;inset:4px;border:1.5px solid var(--cereza)}
-.stamp b{display:block;font-family:"BodoniS";font-weight:900;font-size:40px;line-height:1;letter-spacing:.02em;text-transform:none}
-.stamp span{font-family:"HelvCn";font-weight:700;font-size:15px;letter-spacing:.2em}
-.cap{position:absolute;bottom:40px;font-size:14px;color:var(--roto)}
+@font-face{font-family:"Mono";src:url(../assets/fonts/texgyrecursor-regular.otf)}
+@font-face{font-family:"Mono";font-weight:700;src:url(../assets/fonts/texgyrecursor-bold.otf)}
+body{width:1200px;height:1500px;background:var(--cereza);position:relative;color:var(--negro)}
+.wrap{position:absolute;left:390px;top:150px;width:420px;transform:scale(1.42);transform-origin:50% 0}
+.tk{position:relative;width:420px;background:#FAF9F5;padding:34px 30px 46px;font-family:"Mono";font-size:15px;line-height:1.38;color:#1b1918;
+}
+.c{text-align:center}.b{font-weight:700}
+.row{display:flex;justify-content:space-between}
+hr{border:0;border-top:1px dashed #1b1918;margin:10px 0}
+.big{font-size:22px}
+.t12{font-size:12px;line-height:1.3;font-family:"Helv"}
 </style></head><body>
-<div class="t">
-  <img class="logo" src="../assets/logo/perdon-small-negro.svg" alt="PERDÓN®">
-  <div class="c">Floristería 24 h<br>C/ de la Luna, 24 · 28004 Madrid<br>NIF B00000347</div>
+<div class="wrap"><div class="tk">
+  <div class="c b big">PERDÓN®</div>
+  <div class="c">DAY 01 · FLORISTERÍA 24 H<br>MADRID</div>
   <hr>
-  <div class="l"><span>Factura simplificada</span><span>Nº 0347</span></div>
-  <div class="l"><span>15/02/2027</span><span>Caja 1 · Rocío</span></div>
-  <div class="hora">03:47</div>
+  <div class="row"><span>15/02/2027</span><span id="h">03:47:12</span></div>
+  <div class="row"><span>TICKET</span><span>N.º 0347</span></div>
+  <div class="row"><span>ATENDIDO POR</span><span>TURNO DE NOCHE</span></div>
   <hr>
-  <div class="l"><span>Ramo Nº 04</span><span>64,00</span></div>
-  <div class="s">"Lo dije pensándolo" · 24 rosas rojas</div>
-  <div class="l"><span>Cinta impresa</span><span>6,00</span></div>
-  <div class="s">"Quien te quiere no te olvida. Casi nunca."</div>
-  <div class="l"><span>Recordatorio</span><span>0,00</span></div>
-  <div class="s">Lo pagas de otra manera</div>
-  <div class="l"><span>Entrega urgente</span><span>12,00</span></div>
-  <div class="s">Antes de que se despierte</div>
-  <div class="l"><span>Plus nocturno</span><span>4,00</span></div>
+  <div class="row"><span>12 ROSAS ROJAS</span><span>48,00</span></div>
+  <div class="row"><span>PAPEL "100 VECES"</span><span>4,00</span></div>
+  <div class="row"><span>TARJETA DISCULPAS</span><span>3,50</span></div>
+  <div class="row"><span>LAZO</span><span>0,00</span></div>
+  <div class="row"><span>RECARGO NOCTURNO</span><span>9,00</span></div>
+  <div class="row"><span>SUPL. REINCIDENCIA</span><span>12,00</span></div>
   <hr>
-  <div class="l tot"><span>Total</span><span>86,00 €</span></div>
-  <div class="l"><span>Base imponible</span><span>71,07</span></div>
-  <div class="l"><span>IVA 21 %</span><span>14,93</span></div>
-  <div class="l"><span>Tarjeta **** 0347</span><span>Aceptada</span></div>
+  <div class="row b big"><span>TOTAL</span><span>76,50 €</span></div>
+  <div class="row"><span>TARJETA ****0347</span><span>IVA INCL.</span></div>
   <hr>
-  <div class="l"><span>Gravedad</span><span>4 / 5</span></div>
+  <div class="row"><span>MOTIVO DECLARADO</span><span>—</span></div>
+  <div class="row"><span>GRAVEDAD ESTIMADA</span><span>ALTA</span></div>
+  <div class="row"><span>PLAZO DE PERDÓN</span><span>3-5 DÍAS</span></div>
   <hr>
-  <div class="c">No se admiten devoluciones.<br>Ni excusas.</div>
-  <div class="bar"></div>
-  <div class="c" style="font-size:16px;letter-spacing:.3em">0347 1502 2027</div>
-  <div class="c" style="margin-top:14px">Abierto 24 h · También el 15 de febrero</div>
-  <div class="stamp"><b>Pendiente de perdón</b><span>Revisar por la mañana</span></div>
+  <div class="c">NO SE ADMITEN DEVOLUCIONES.<br>NI EXCUSAS.<br><br>GRACIAS. SUERTE.</div>
+  <div style="display:flex;justify-content:center;margin-top:18px;height:54px" id="bc"></div>
+  <div class="c" style="font-size:12px;margin-top:4px">0347 1502 2027 0347</div>
 </div>
-<div class="cap" style="left:56px">Ticket térmico · 80 mm</div>
-<div class="cap" style="right:56px">15.02.2027 — 03:47</div>
+<!-- rotulador encima, sobre el papel -->
+<img src="../assets/hand/circulo-negro.svg" style="position:absolute;left:270px;top:108px;width:140px;transform:rotate(-5deg)">
+<img src="../assets/hand/hora-0347-negro.svg" style="position:absolute;left:436px;top:40px;width:150px">
+<img src="../assets/hand/flecha-negro.svg" style="position:absolute;left:400px;top:316px;width:70px;transform:rotate(180deg)">
+<img src="../assets/hand/otra-vez-negro.svg" style="position:absolute;left:474px;top:300px;width:128px">
+</div>
+<div class="t12 T" style="position:absolute;left:40px;top:40px">Perdón®</div>
+<div class="t12 T" style="position:absolute;right:40px;top:40px;text-align:right">Ticket de compra</div>
+<div class="t12" style="position:absolute;left:40px;bottom:40px;width:300px">Papel térmico 80 mm. Se imprime de verdad a la hora de la compra. El 15 de febrero es el día después.</div>
+<div class="t12 T" style="position:absolute;right:40px;bottom:40px">N.º 0347</div>
+<script>
+const b=document.getElementById('bc');let s=1502;for(let i=0;i<64;i++){s=(s*9301+49297)%233280;const e=document.createElement('i');e.style.cssText='display:block;height:100%;width:'+(1+s%3)+'px;margin-right:'+(1+(s>>4)%3)+'px;background:'+(i%2?'transparent':'#1b1918');b.appendChild(e)}
+const tk=document.querySelector('.tk'),H=tk.offsetHeight,pts=['0 0','100% 0'];
+for(let x=420;x>=0;x-=10)pts.push(x+'px '+(H-(x/10%2?0:7))+'px');tk.style.clipPath='polygon('+pts.join(',')+')';
+</script>
 </body></html>
