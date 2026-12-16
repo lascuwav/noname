@@ -14,66 +14,42 @@
    "x": 0,
    "y": 0,
    "w": 1600,
-   "h": 900,
+   "h": 1000,
    "title": "01 · Marca"
-  },
-  "Horas.dc.html": {
-   "x": 1680,
-   "y": 0,
-   "w": 1600,
-   "h": 900,
-   "title": "06 · 24 h"
   },
   "Campo.dc.html": {
    "x": 0,
-   "y": 1020,
-   "w": 900,
-   "h": 1200,
+   "y": 1120,
+   "w": 1080,
+   "h": 1350,
    "title": "02 · Campo"
   },
   "Ticket.dc.html": {
-   "x": 980,
-   "y": 1020,
-   "w": 900,
-   "h": 1200,
+   "x": 1160,
+   "y": 1120,
+   "w": 1080,
+   "h": 1350,
    "title": "03 · Ticket"
   },
-  "Sello.dc.html": {
-   "x": 1960,
-   "y": 1020,
-   "w": 900,
-   "h": 1200,
-   "title": "04 · Sello"
-  },
-  "Etiquetas.dc.html": {
-   "x": 2940,
-   "y": 1020,
-   "w": 900,
-   "h": 1200,
-   "title": "05 · Etiquetas"
-  },
   "Excusas.dc.html": {
-   "x": 3920,
-   "y": 1020,
-   "w": 900,
-   "h": 1200,
-   "title": "07 · Excusas"
+   "x": 2320,
+   "y": 1120,
+   "w": 1080,
+   "h": 1350,
+   "title": "04 · Excusas"
   },
   "CienVeces.dc.html": {
-   "x": 4900,
-   "y": 1020,
-   "w": 900,
-   "h": 1200,
-   "title": "08 · Cien veces"
+   "x": 3480,
+   "y": 1120,
+   "w": 1080,
+   "h": 1350,
+   "title": "05 · Cien veces"
   }
  },
  "order": [
   "Main.dc.html",
-  "Horas.dc.html",
   "Campo.dc.html",
   "Ticket.dc.html",
-  "Sello.dc.html",
-  "Etiquetas.dc.html",
   "Excusas.dc.html",
   "CienVeces.dc.html"
  ],
@@ -83,7 +59,7 @@
    "y": -300,
    "text": "PERDÓN® — Perdón registrado.",
    "kind": "title1",
-   "maxW": 5800
+   "maxW": 4560
   }
  },
  "designSystems": []

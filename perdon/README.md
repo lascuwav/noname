@@ -1,19 +1,21 @@
 # PERDÓN® — Perdón registrado
 
-Six posters for PERDÓN®, a 24 h florist in Madrid, in the manner of Estúdio 017.
+Five posters for PERDÓN®, a 24 h florist in Madrid. They translate Estúdio 017's **Altar°** system to our brand.
 
-**Idea:** the ® read literally. Every apology is *registered*: it gets a number, a time and a seal.
+**From Altar to PERDÓN®**
+| Altar° | PERDÓN® |
+|---|---|
+| Ultra-heavy display wordmark + brush script, both huge at the bottom | `perdón` in Climate Crisis + `perdón` in Mr Dafoe |
+| Altar° (degree mark) | PERDÓN® (registered mark) |
+| Dense justified uppercase manifesto | Spanish manifesto in Inter Tight 600 |
+| Centred headlines with braces: {RITUAL} MEETS RESISTANCE. | ABIERTO TODAS LAS HORAS. {TAMBIÉN} ESA. / LA HORA {NO} DEFINE EL PERDÓN. |
+| Ⓐ Ⓛ Ⓣ Ⓐ Ⓡ circled letters, small or huge and cropped | Ⓟ Ⓔ Ⓡ Ⓓ Ⓞ Ⓝ |
+| (NM) badge | (MAD) badge |
+| Trail-run data over motion-blur photography | The 03:47 apology run: hour, distance, roses, pulse, temperature, delivery time |
+| Hang tags shot on black; catalogue page in a plastic sleeve | Red and paper hang tags; the receipt as a spec page in a sleeve |
 
-**System**
-- Wordmark: PERDÓN in Archivo (width 125, weight 900) with a light ® set high, as in DRS Company.
-- Emblem: a rose seen from above, drawn inside the ® ring.
-- One ink per poster: Rojo `#D7191F`, Papel `#EEECE6`, Negro `#121212`.
-- Small text in Inter Tight and JetBrains Mono: serial numbers, times, coordinates.
-- Vernacular objects carry the voice: a gift tag, a receipt, a seal with laurels, a sticker sheet, a timeline.
-- Fine grain on the ink field. The type stays sharp.
-- A hand over the print, as 017 does: blue ballpoint notes ("esta noche.", "ni una.", "también esa.", "aceptado.") and red marker cross-outs.
-- Repetition as texture (the word written 100 times), corner registration dots, and stuck-on labels.
+Colours: Rojo `#D0241B`, Negro `#0B0B0B`, Papel `#ECEAE5`. Fine film grain. Tight margins (18 px).
 
-**Posters:** 01 Marca (1600×900) · 02 Campo · 03 Ticket · 04 Sello · 05 Etiquetas (900×1200) · 06 24 h (1600×900) · 07 Excusas · 08 Cien veces (900×1200)
+**Posters:** 01 Marca (1600×1000) · 02 Campo · 03 Ticket · 04 Excusas · 05 Cien veces (1080×1350)
 
-Build: `python3 src/build.py` writes `canvas/*.dc.html` and `preview/*.html`. `proofs/` holds the rendered PNGs.
+Build: `python3 src/build2.py` writes `canvas/*.dc.html` and `preview/*.html`. `proofs/` holds the rendered PNGs. The night image is drawn in SVG (`src/night.py`); swap in real photography when you have it.
