@@ -51,6 +51,20 @@
    "w": 900,
    "h": 1200,
    "title": "05 · Etiquetas"
+  },
+  "Excusas.dc.html": {
+   "x": 3920,
+   "y": 1020,
+   "w": 900,
+   "h": 1200,
+   "title": "07 · Excusas"
+  },
+  "CienVeces.dc.html": {
+   "x": 4900,
+   "y": 1020,
+   "w": 900,
+   "h": 1200,
+   "title": "08 · Cien veces"
   }
  },
  "order": [
@@ -59,7 +73,9 @@
   "Campo.dc.html",
   "Ticket.dc.html",
   "Sello.dc.html",
-  "Etiquetas.dc.html"
+  "Etiquetas.dc.html",
+  "Excusas.dc.html",
+  "CienVeces.dc.html"
  ],
  "notes": {
   "t": {
@@ -67,7 +83,7 @@
    "y": -300,
    "text": "PERDÓN® — Perdón registrado.",
    "kind": "title1",
-   "maxW": 3840
+   "maxW": 5800
   }
  },
  "designSystems": []

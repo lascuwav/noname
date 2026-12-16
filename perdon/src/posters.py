@@ -15,8 +15,8 @@ A=f'''<div style="position: relative; width: 1600px; height: 900px; background: 
 Madrid, España</p>
 <p class="mo" style="white-space: pre-line">40°25′01″N
 3°42′13″O</p>
-<p class="mo" style="white-space: pre-line">Nº 000.347
-03:47 h CET</p>
+<div style="position: relative"><p class="mo" style="white-space: pre-line">Nº 000.347
+03:47 h CET</p>{pen_loop(3,-11)}<div style="position: absolute; left: 30px; top: 50px">{pen_text("esta noche.", 28, -7)}</div></div>
 <div style="display: flex; flex-direction: column; gap: 4px">{barcode(132, 34, INK)}<p class="mo" style="font-size: 10px">8 437000 347 001</p></div>
 </div>
 <div style="position: absolute; left: 48px; right: 48px; top: 150px; height: 1.5px; background: {RED}"></div>
@@ -25,7 +25,9 @@ Madrid, España</p>
 (01)  Rosas rojas
 (02)  Tarjeta escrita a mano
 (03)  Entrega en mano</p>
-<h1 style="position: absolute; left: 38px; bottom: 96px; margin: 0">{wordmark(266, RED)}</h1>
+<h1 style="position: absolute; left: 38px; bottom: 96px; margin: 0; filter: url(#arough)">{wordmark(266, RED)}</h1>
+{rough_filter("arough", 3, 0.6)}
+{corner_dots(INK)}
 {corner_row([("Perdón registrado.","left"),("Floristería 24 h","left"),("Madrid","left"),("Abierto todas las horas","right")], INK, bottom=44)}
 {grain("paper","a")}
 </div>'''
@@ -41,13 +43,14 @@ Madrid</p></div>
 <div style="position: absolute; left: 14px; top: 84px; width: 12px; height: 12px; border-radius: 50%; background: {RED}; box-shadow: inset 0 1px 2px rgba(0,0,0,0.4)"></div>
 <div style="display: flex; justify-content: space-between; align-items: flex-start">{wordmark(17, RED)}<p class="mo" style="font-size: 10px">Nº 000347</p></div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<p class="mo" style="font-size: 11px; display: flex; gap: 10px"><span style="width: 36px">PARA</span><span style="flex: 1; border-bottom: 1px solid {INK}"></span></p>
-<p class="mo" style="font-size: 11px; display: flex; gap: 10px"><span style="width: 36px">DE</span><span style="flex: 1; border-bottom: 1px solid {INK}"></span></p></div>
+<p class="mo" style="font-size: 11px; display: flex; gap: 10px"><span style="width: 36px">PARA</span><span style="flex: 1; border-bottom: 1px solid {INK}; position: relative; height: 13px"><span style="position: absolute; left: 14px; bottom: -2px">{pen_text("Marta", 26, -4)}</span></span></p>
+<p class="mo" style="font-size: 11px; display: flex; gap: 10px"><span style="width: 36px">DE</span><span style="flex: 1; border-bottom: 1px solid {INK}; position: relative; height: 13px"><span style="position: absolute; left: 20px; bottom: -2px">{pen_text("Dani. Lo siento.", 22, -3)}</span></span></p></div>
 <div style="display: flex; justify-content: space-between; align-items: flex-end"><p class="mo" style="font-size: 10px; white-space: pre-line">03:47 h
 Rosas rojas ×12</p>{emblem(30, RED, 6)}</div>
 </div>
 <p class="mi" style="position: absolute; left: 0; right: 0; top: 700px; text-align: center; color: #fff">Perdón registrado.</p>
 {corner_row([("Abierto 24 h.\nLos perdones no tienen horario.","left"),("40°25′N 3°42′O\nNº 000347","right")], '#FFFFFF', bottom=40, pad=40)}
+{corner_dots("#FFFFFF")}
 {grain("red","b")}
 </div>'''
 P['Campo']=('PERDÓN® — Campo',900,1200,B)
@@ -71,7 +74,7 @@ ABIERTO TODAS LAS HORAS</p></div>
 {dash}
 {line('TICKET','Nº 000347')}{line('HORA','03:47')}{line('CAJA','01')}
 {dash}
-{line('12  ROSAS ROJAS','')}{line(' 1  TARJETA, A MANO','')}{line(' 1  ENTREGA EN MANO','')}{line(' 0  EXCUSAS','')}
+{line('12  ROSAS ROJAS','')}{line(' 1  TARJETA, A MANO','')}{line(' 1  ENTREGA EN MANO','')}<p class="mo" style="font-size: 15px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; white-space: pre"><span style="position: relative"> 0  EXCUSAS{pen_loop(5,-9)}</span><span>{pen_text("ni una.", 26, -8)}</span></p>
 {dash}
 <p class="mo" style="font-size: 23px; font-weight: 700; display: flex; justify-content: space-between"><span>TOTAL</span><span>1 PERDÓN®</span></p>
 {dash}
@@ -86,6 +89,7 @@ QUE SALGA BIEN.</p>
 </div>
 <svg aria-hidden="true" width="0" height="0" style="position: absolute"><filter id="crough"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="3"></feDisplacementMap></filter></svg>
 {corner_row([("Floristería 24 h","left"),("Nº 000347","left"),("Madrid","right")], '#BDBDBD', bottom=40, pad=40)}
+{corner_dots("#8A8A8A")}
 {grain("black","c")}
 </div>'''
 P['Ticket']=('PERDÓN® — Ticket',900,1200,C)
@@ -105,8 +109,10 @@ Madrid, España</p></div>
 <p class="mi" style="color: {RED}; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px">Selección oficial</p>
 <h1 style="margin: 0; font-family: Archivo, sans-serif; font-variation-settings: 'wdth' 125; font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: -0.02em; white-space: pre-line">Mejor perdón
 de madrugada</h1>
-<p class="mi">Madrid, 03:47 h</p></div>
+<p class="mi">Madrid, 03:47 h</p>
+<div style="margin-top: 18px">{pen_text("aceptado.", 52, -7)}</div></div>
 {corner_row([("Nº 000347","left"),("Perdón registrado.","right")], INK, bottom=40, pad=40)}
+{corner_dots(INK)}
 {grain("paper","d")}
 </div>'''
 P['Sello']=('PERDÓN® — Sello',900,1200,D)
@@ -124,7 +130,7 @@ lleva su etiqueta.</p></div>
 <div style="position: absolute; left: 70px; top: 170px; width: 760px; height: 860px">
 {st(0,10,430,160, wordmark(70, RED), f'background: #F7F5F0; border-radius: 6px', -2)}
 {st(480,0,210,210, emblem(150, RED, 5), 'background: #F7F5F0; border-radius: 50%', 0)}
-{st(10,226,300,104, f'<p style="{AR}; font-size: 40px; color: {INK}">FRÁGIL</p><p class="mi" style="margin-top: 8px">Contiene un perdón.</p>', 'background: #F7F5F0; border-radius: 10px', 1.5)}
+{st(0,226,350,104, f'<p style="{AR}; font-size: 40px; color: {INK}">FRÁGIL</p><p class="mi" style="margin-top: 8px">Contiene un perdón.</p><div style="position: absolute; right: 2px; top: 24px">{pen_text("mucho.", 23, -12)}</div>', 'background: #F7F5F0; border-radius: 10px', 1.5)}
 {st(350,262,370,74, f'<p style="{AR}; font-size: 26px; color: #fff">ENTREGAR EN MANO</p>', f'background: {INK}; border-radius: 37px', -3)}
 {st(0,376,170,170, f'<p style="{AR}; font-size: 44px; color: {RED}">24 H</p>', f'background: #F7F5F0; border-radius: 50%; border: 5px solid {RED}', 0)}
 {st(200,402,180,96, f'<p class="mi" style="font-weight: 600; letter-spacing: 0.18em">MADRID</p>', 'background: #F7F5F0; border-radius: 50%', -6)}
@@ -134,6 +140,7 @@ lleva su etiqueta.</p></div>
 {st(410,730,330,96, f'<p class="mi" style="font-weight: 600; white-space: pre-line; text-align: center">Perdón registrado.\nNo se aceptan devoluciones.</p>', 'background: #F7F5F0; border-radius: 48px', -2)}
 </div>
 {corner_row([("Floristería 24 h · Madrid","left"),("Nº 000348","right")], '#FFFFFF', bottom=40, pad=40)}
+{corner_dots("#FFFFFF")}
 {grain("red","e")}
 </div>'''
 P['Etiquetas']=('PERDÓN® — Etiquetas',900,1200,E)
@@ -165,7 +172,46 @@ Madrid, España</p>
 <div style="position: absolute; left: {L}px; top: {Y}px; width: {Wd}px; height: 1.5px; background: {INK}"></div>
 {''.join(ticks)}{''.join(mk)}
 <p class="mo" style="position: absolute; left: {L}px; top: {Y+70}px; font-size: 11px; opacity: 0.75">Registro de perdones · Madrid · horas CET</p>
+<div style="position: absolute; left: 372px; top: 150px">{pen_text("también esa.", 46, -6)}</div>
+{pen_arrow(420, 214, 300, 300, -40)}
+{corner_dots(INK)}
 {corner_row([("Perdón registrado.","left"),("Los perdones no tienen horario.","right")], INK, bottom=44)}
 {grain("paper","f")}
 </div>'''
 P['Horas']=('PERDÓN® — 24 h',1600,900,F)
+
+excuses=['SE ME FUE LA HORA.','NO VI TU MENSAJE.','ME QUEDÉ SIN BATERÍA.','NO ERA PARA TANTO.','FUE SIN QUERER.']
+ex=''.join(f'<p style="position: relative; display: inline-block; margin: 0; font: 700 54px/1.04 \'Inter Tight\', sans-serif; letter-spacing: -0.025em; color: {INK}">{t}{scribble(RED, seed=i*7+3)}</p>' for i,t in enumerate(excuses))
+G=f'''<div style="position: relative; width: 900px; height: 1200px; background: {PAPER}; overflow: hidden; color: {INK}">
+<div style="position: absolute; left: 48px; right: 48px; top: 48px; display: flex; justify-content: space-between; align-items: flex-start">
+{wordmark(30, RED)}
+<p class="mi" style="text-align: right; white-space: pre-line">Floristería 24 h
+Madrid, España</p></div>
+<div style="position: absolute; left: 0; right: 0; top: 230px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">{ex}</div>
+<div style="position: absolute; left: 0; right: 0; top: 720px; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<h1 style="margin: 0">{wordmark(124, RED)}</h1>
+<p class="mi" style="font-size: 15px">Sin excusas. Con flores.</p></div>
+<div style="position: absolute; left: 560px; top: 372px; transform: rotate(7deg); background: {RED}; color: #fff; padding: 12px 16px 11px; box-shadow: 0 1px 0 rgba(0,0,0,0.15), 0 10px 18px rgba(0,0,0,0.18); display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-family: Archivo, sans-serif; font-variation-settings: \'wdth\' 125; font-weight: 900; font-size: 24px; line-height: 0.9; letter-spacing: -0.02em">ABIERTO 24 H</p>
+<p class="mo" style="font-size: 10px; color: #fff">FLORISTERÍA · MADRID · Nº 000347</p></div>
+{corner_dots(INK)}
+{corner_row([("Perdón registrado.","left"),("Abierto todas las horas. También esa.","right")], INK, bottom=48)}
+{grain("paper","g")}
+</div>'''
+P['Excusas']=('PERDÓN® — Excusas',900,1200,G)
+
+cells=''.join(f'<span class="wm" style="font-size: 34px; color: {INK}">PERDÓN</span>' for _ in range(100))
+H=f'''<div style="position: relative; width: 900px; height: 1200px; background: {RED}; overflow: hidden; color: #fff">
+<div style="position: absolute; left: 40px; right: 40px; top: 40px; display: flex; justify-content: space-between">
+<p class="mi" style="color: #fff">Cien veces por escrito.</p><p class="mo" style="color: #fff">Nº 000101</p></div>
+<div style="position: absolute; left: 40px; right: 40px; top: 92px; bottom: 92px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(25, minmax(0, 1fr)); align-items: center; justify-items: start; filter: url(#hrough)">{cells}</div>
+{rough_filter("hrough", 2.4, 0.8)}
+<div style="position: absolute; left: 230px; top: 470px; width: 440px; transform: rotate(-4deg); background: #F7F5F0; color: {INK}; box-sizing: border-box; padding: 22px 26px 22px; box-shadow: 0 1px 0 rgba(0,0,0,0.15), 0 22px 40px rgba(50,0,0,0.45); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">{wordmark(20, RED)}<p class="mo" style="font-size: 11px">Nº 101</p></div>
+<p style="margin: 0; font-family: Archivo, sans-serif; font-variation-settings: \'wdth\' 125; font-weight: 900; font-size: 58px; line-height: 0.88; letter-spacing: -0.035em; color: {RED}">A LA<br>CARA.</p>
+<div style="display: flex; justify-content: space-between; align-items: flex-end"><p class="mi" style="white-space: pre-line">La 101, en persona.
+Con rosas y sin excusas.</p>{emblem(40, RED, 6)}</div></div>
+{corner_row([("Floristería 24 h · Madrid","left"),("La 101, a la cara.","right")], "#FFFFFF", bottom=40, pad=40)}
+{grain("red","h")}
+</div>'''
+P['CienVeces']=('PERDÓN® — Cien veces',900,1200,H)
